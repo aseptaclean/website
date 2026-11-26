@@ -90,7 +90,7 @@ export const launchIndexableExceptions = {} as const;
 // 2026-09-15 decision above — it did not exist yet on that date.
 export const launchLandingPaths = [
   "/estate-cleanout-san-jose/assessment/",
-  "/hoarding-cleanup-san-jose/assessment/",
+  "/hoarding-cleanup-santa-clara-san-mateo-counties/",
   "/rodent-dropping-cleanup-san-jose/assessment/"
 ] as const;
 

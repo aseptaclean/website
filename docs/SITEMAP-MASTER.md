@@ -34,7 +34,7 @@ Their thank-you pages remain `noindex, follow` and outside the sitemap.
 
 | Route | Brief | Indexation | Notes |
 | --- | --- | --- | --- |
-| `/hoarding-cleanup-san-jose/assessment/` | `page-briefs/PPC-HOARDING-SAN-JOSE.md` | `index, follow`, in `sitemap.xml` | Owner SEO update 2026-09-15 |
+| `/hoarding-cleanup-santa-clara-san-mateo-counties/` | Locked v13 reference bundle | `index, follow`, in `sitemap.xml` | The former `/hoarding-cleanup-san-jose/assessment/` returns 404 with or without the trailing slash. |
 | `/estate-cleanout-san-jose/assessment/` | `aseptaclean-estate-landing-page.md` | `index, follow`, in `sitemap.xml` | Owner SEO update 2026-09-15 |
 | `/rodent-dropping-cleanup-san-jose/assessment/` | `docs/Aseptaclean_Rodent_Landing_Page_Copy.md` | `index, follow`, in `sitemap.xml` | Rodent PPC landing page, built 2026-09-16, after the 2026-09-15 SEO decision — brought under the same decision 2026-09-17 (owner-confirmed) since it is the same kind of page as the other two rows. One scoped difference from the other two: the intake form sits at the bottom of the page, not in the hero (owner design instruction, `docs/05-CURRENT-DECISIONS.md`, 2026-09-16) |
 | `/private-residence-reset/` | `08-PRIVATE-RESIDENCE-RESET-BUILD-SPEC.md` | Existing noindex state unchanged | Outside this update |
