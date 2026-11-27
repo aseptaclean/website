@@ -392,11 +392,7 @@ const endpointAvailable = Boolean(
       const offerType =
         (form.elements.namedItem("offer_type") as HTMLInputElement | null)?.value ?? "";
       const photoInput = form.elements.namedItem("property_media[]") as HTMLInputElement | null;
-      const trackingPayload = (
-        event: string,
-        detail: Record<string, string | number | boolean> = {}
-      ) => ({
-        event,
+      const trackingPayload = (detail: Record<string, unknown> = {}) => ({
         form_id: form.id,
         page_path: pagePath,
         ...(offerType ? { offer_type: offerType } : {}),
@@ -406,10 +402,10 @@ const endpointAvailable = Boolean(
         event: string,
         detail: Record<string, string | number | boolean> = {}
       ) => {
-        (window as Window & { dataLayer?: unknown[] }).dataLayer ??= [];
-        (window as Window & { dataLayer?: unknown[] }).dataLayer!.push(
-          trackingPayload(event, detail)
-        );
+        const gate = (window as Window & {
+          aseptaAnalytics?: { record: (name: string, payload?: Record<string, unknown>) => boolean };
+        }).aseptaAnalytics;
+        gate?.record(event, trackingPayload(detail));
       };
       const containerLoaded = () => {
         const containers = (window as Window & { google_tag_manager?: Record<string, unknown> })
@@ -421,11 +417,11 @@ const endpointAvailable = Boolean(
         detail: Record<string, string | number | boolean>
       ) =>
         new Promise<void>((resolve) => {
-          (window as Window & { dataLayer?: unknown[] }).dataLayer ??= [];
+          const gate = (window as Window & {
+            aseptaAnalytics?: { record: (name: string, payload?: Record<string, unknown>) => boolean };
+          }).aseptaAnalytics;
           if (!containerLoaded()) {
-            (window as Window & { dataLayer?: unknown[] }).dataLayer!.push(
-              trackingPayload(event, detail)
-            );
+            gate?.record(event, trackingPayload(detail));
             resolve();
             return;
           }
@@ -437,11 +433,12 @@ const endpointAvailable = Boolean(
             resolve();
           };
           const timer = window.setTimeout(settle, 1000);
-          (window as Window & { dataLayer?: unknown[] }).dataLayer!.push({
-            ...trackingPayload(event, detail),
+          const recorded = gate?.record(event, trackingPayload({
+            ...detail,
             eventTimeout: 1000,
             eventCallback: settle
-          });
+          }));
+          if (!recorded) settle();
         });
       const claimLead = (code: string) => {
         if (!code) return false;

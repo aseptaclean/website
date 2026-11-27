@@ -5,11 +5,11 @@
 // conversion in GA4. That is invisible in source review and obvious here.
 //
 // Checks, over EVERY emitted HTML page:
-//   1. exactly one GTM container installation per page that carries one at all
+//   1. exactly one GTM loader and no consent-bypassing noscript iframe per page
 //   2. no second GA4 base tag anywhere — no gtag.js loader, no `gtag('config', 'G-…')`
 //   3. one AW-18340008320 config uses that existing loader and is Advertising-consent-gated
 //   4. no native Ads conversion/send_to exists without the real conversion label
-//   5. the container sits in <head>, and its <noscript> immediately after <body>
+//   5. the container sits in <head>
 //   6. every route built from the shared layouts carries the container and Ads destination
 //
 // Usage: node scripts/analytics-tagging-check.mjs [distDir]
@@ -57,7 +57,7 @@ const missingContainer = [];
 const duplicateContainer = [];
 const ungated = [];
 const notInHead = [];
-const noscriptMisplaced = [];
+const noscriptPresent = [];
 const ga4BaseTag = [];
 const rawMeasurementId = [];
 const missingAdsDestination = [];
@@ -79,9 +79,10 @@ for (const file of files) {
   }
   withContainer.push(rel);
 
-  if (loaderCount !== 1 || noscriptCount !== 1) {
+  if (loaderCount !== 1) {
     duplicateContainer.push(`${rel} (loader×${loaderCount}, noscript×${noscriptCount})`);
   }
+  if (noscriptCount !== 0) noscriptPresent.push(`${rel} (noscript×${noscriptCount})`);
 
   // Termly reads `[data-categories]`. `data-type` is not a Termly attribute and would leave the
   // script inert at type="text/plain" forever.
@@ -113,13 +114,6 @@ for (const file of files) {
     }
   }
 
-  // "Immediately after the opening <body>" — nothing but whitespace between them.
-  const bodyOpen = html.indexOf("<body");
-  const bodyTagEnd = html.indexOf(">", bodyOpen) + 1;
-  const afterBody = html.slice(bodyTagEnd, bodyTagEnd + 400);
-  if (!/^\s*<noscript>\s*<iframe[^>]*googletagmanager\.com\/ns\.html/.test(afterBody)) {
-    noscriptMisplaced.push(`${rel} → ${afterBody.slice(0, 80).replace(/\s+/g, " ")}`);
-  }
 }
 
 for (const file of files) {
@@ -143,7 +137,7 @@ check(
 );
 check(
   duplicateContainer.length === 0,
-  "exactly one container installation per page (one loader, one noscript)",
+  "exactly one container loader per page",
   duplicateContainer.slice(0, 5).join("; ")
 );
 check(
@@ -157,9 +151,9 @@ check(
   notInHead.slice(0, 5).join(", ")
 );
 check(
-  noscriptMisplaced.length === 0,
-  "the <noscript> iframe is immediately after the opening <body>",
-  noscriptMisplaced.slice(0, 3).join("; ")
+  noscriptPresent.length === 0,
+  "no GTM noscript iframe can bypass consent when JavaScript is disabled",
+  noscriptPresent.slice(0, 3).join("; ")
 );
 check(
   ga4BaseTag.length === 0,

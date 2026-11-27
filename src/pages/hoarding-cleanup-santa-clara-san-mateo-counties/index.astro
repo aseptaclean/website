@@ -1,0 +1,107 @@
+---
+// Locked hoarding campaign landing page, private-preview version 13.
+// The checksum-verified reference bundle is preserved byte-for-byte in
+// src/reference/hoarding-landing-v13/ (source) and public/assets/hoarding-landing-v13/ (binary
+// assets). This route adapts the bundle for Astro and applies the owner-approved hero inset.
+import Analytics from "@components/Analytics.astro";
+import AnalyticsHead from "@components/AnalyticsHead.astro";
+import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
+import SeoHead from "@components/SeoHead.astro";
+import { isLaunchPublicPath } from "@data/launchArchitecture";
+import { site } from "@data/site";
+import referenceHtml from "../../reference/hoarding-landing-v13/index.html?raw";
+import referenceJs from "../../reference/hoarding-landing-v13/page.js?raw";
+import lockedReferenceCss from "../../reference/hoarding-landing-v13/styles.css?raw";
+
+const route = "/hoarding-cleanup-santa-clara-san-mateo-counties/";
+const assetBase = "/assets/hoarding-landing-v13";
+const referenceBody = referenceHtml.match(/<body>([\s\S]*?)<script src="page\.js"><\/script><\/body>/)?.[1];
+if (!referenceBody) throw new Error("Unable to extract the locked v13 page body");
+
+const bodyHtml = referenceBody.replace(
+  /src="(aseptaclean-logo\.png|family-photo\.webp|matthew-ruiz\.webp|room\.webp)"/g,
+  `src="${assetBase}/$1"`
+).replace(
+  '<a href="https://aseptaclean.com/privacy/">Privacy</a>\n</nav>',
+  '<a href="https://aseptaclean.com/privacy/">Privacy</a><button type="button" class="termly-display-preferences">Cookie Preferences</button>\n</nav>'
+);
+const referenceCss = lockedReferenceCss
+  .replaceAll("url('inter.woff2')", `url('${assetBase}/inter.woff2')`)
+  .replaceAll("url('room.webp')", `url('${assetBase}/room.webp')`);
+const termlyConsent = site.integrations.termly;
+const hiddenFromLaunch = !isLaunchPublicPath(route);
+const title = "Hoarding Cleanup in San Jose, South Bay & Peninsula | Aseptaclean";
+const description =
+  "If you can’t reach the stove, use the shower, or get through a room without stepping over things, you can call with the house as it is. You decide what stays.";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {termlyConsent.consentEnabled && (
+      <script
+        is:inline
+        id={termlyConsent.websiteUuid}
+        src={termlyConsent.consentScriptUrl}
+        data-name="termly-embed-banner"
+      />
+    )}
+    <AnalyticsHead />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#122840" />
+    <link rel="icon" type="image/png" sizes="512x512" href={site.business.siteIconUrl} />
+    <link rel="apple-touch-icon" href={site.business.siteIconUrl} />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href={`${assetBase}/inter.woff2`}
+      crossorigin
+    />
+    <SeoHead
+      title={title}
+      description={description}
+      canonicalPath={route}
+      noindex={hiddenFromLaunch}
+      structuredDataEnabled={!hiddenFromLaunch}
+    />
+    <style is:global set:html={referenceCss}></style>
+    <style is:inline>
+      /* Only the space above the hero content changes from the locked reference. */
+      #hoarding-campaign main > .hero {
+        padding-block-start: clamp(40px, 4vw, 60px);
+      }
+      #hoarding-campaign .foot .termly-display-preferences {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+    </style>
+  </head>
+  <body id="hoarding-campaign">
+    <AnalyticsNoscript />
+    <Fragment set:html={bodyHtml} />
+    <script is:inline set:html={referenceJs}></script>
+    <Analytics />
+    <script is:inline>
+      // The prior campaign form emitted conversion-intent events itself. The locked page sends
+      // assessment requests to /contact/, so retain that intent signal on its approved CTAs.
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("a");
+        if (!link || link.href !== "https://aseptaclean.com/contact/") return;
+        window.aseptaAnalytics?.record("handoff_plan_click", {
+          page_path: window.location.pathname,
+          offer_type: "handoff_reset",
+          link_location: link.closest("section[id]")?.id || "page"
+        });
+      });
+    </script>
+  </body>
+</html>

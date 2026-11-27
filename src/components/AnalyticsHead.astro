@@ -31,9 +31,9 @@
 // a way that can allow an ungated loader, so the manual gate below remains required. Do not remove
 // it to "make the tag fire", and do not add a competing consent-default implementation here.
 //
-// The bare `dataLayer` initialiser is not a tracker and is not gated: it allocates an array. It
-// runs first so events raised before the container loads are queued rather than lost, and are
-// replayed by GTM if — and only if — consent is later granted.
+// No pre-consent queue exists. Site events go through `window.aseptaAnalytics.record`, which
+// drops them unless Analytics consent is currently granted. This deliberately prevents a click
+// or page-view signal from being saved before consent and replayed after a later approval.
 //
 // GOOGLE ADS DESTINATION — no second loader and no conversion event.
 // `AW-18340008320` is configured through the already-installed Google tag by queueing one
@@ -62,11 +62,140 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 ---
 
 {
+  consentEnabled && (gtmId || gaId || googleAdsId) && (
+    <script is:inline data-categories="essential">
+      (() => {
+        const analyticsCookie = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$))/;
+        const advertisingCookie = /^(?:_gac_|_gcl_|FLC$|IDE$|test_cookie$)/;
+        const optionalCookie = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gac_|_gcl_|FLC$|IDE$|test_cookie$)/;
+        const optionalStorage = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gac_|_gcl_)/;
+        let consent = { analytics: false, advertising: false };
+        let termlyAttached = false;
+        let withdrawalTimer = 0;
+
+        const normalize = (value) => {
+          const state = value?.consentState || value;
+          const categories = Array.isArray(state?.categories)
+            ? state.categories
+            : Array.isArray(value?.categories)
+              ? value.categories
+              : null;
+          return {
+            analytics: categories ? categories.includes("analytics") : state?.analytics === true,
+            advertising: categories ? categories.includes("advertising") : state?.advertising === true
+          };
+        };
+
+        const expireCookie = (name) => {
+          const hostname = location.hostname;
+          const labels = hostname.split(".");
+          const domains = ["", hostname, `.${hostname}`];
+          if (labels.length > 2) domains.push(`.${labels.slice(-2).join(".")}`);
+          for (const domain of new Set(domains)) {
+            const domainPart = domain ? `; Domain=${domain}` : "";
+            document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domainPart}`;
+          }
+        };
+
+        const clearOptionalState = () => {
+          for (const item of document.cookie.split(";")) {
+            const name = decodeURIComponent(item.split("=")[0]?.trim() || "");
+            if (optionalCookie.test(name)) expireCookie(name);
+          }
+          for (const storage of [localStorage, sessionStorage]) {
+            for (let index = storage.length - 1; index >= 0; index -= 1) {
+              const key = storage.key(index);
+              if (key && optionalStorage.test(key)) storage.removeItem(key);
+            }
+          }
+          delete window.dataLayer;
+          delete window.gtag;
+        };
+
+        const clearDeniedCookies = (next) => {
+          for (const item of document.cookie.split(";")) {
+            const name = decodeURIComponent(item.split("=")[0]?.trim() || "");
+            if (
+              (!next.analytics && analyticsCookie.test(name)) ||
+              (!next.advertising && advertisingCookie.test(name))
+            ) {
+              expireCookie(name);
+            }
+          }
+        };
+
+        const applyConsent = (value, initial = false) => {
+          const next = normalize(value);
+          const withdrewAnalytics = consent.analytics && !next.analytics;
+          const withdrewAdvertising = consent.advertising && !next.advertising;
+          const withdrew = withdrewAnalytics || withdrewAdvertising;
+          consent = next;
+          clearDeniedCookies(next);
+          if (!withdrew && withdrawalTimer) {
+            clearTimeout(withdrawalTimer);
+            withdrawalTimer = 0;
+          }
+          if (withdrew) {
+            if (initial) {
+              clearOptionalState();
+              return;
+            }
+            clearTimeout(withdrawalTimer);
+            withdrawalTimer = setTimeout(() => {
+              const confirmed = normalize(window.Termly?.getConsentState?.() || consent);
+              consent = confirmed;
+              if (
+                (withdrewAnalytics && !confirmed.analytics) ||
+                (withdrewAdvertising && !confirmed.advertising)
+              ) {
+                clearOptionalState();
+                location.reload();
+              }
+            }, 300);
+          }
+        };
+
+        window.aseptaAnalytics = {
+          record(event, detail = {}) {
+            if (!consent.analytics || typeof event !== "string" || !event) return false;
+            window.dataLayer ||= [];
+            window.dataLayer.push({ event, ...detail });
+            return true;
+          },
+          getConsent() {
+            return { ...consent };
+          }
+        };
+
+        const attachTermly = () => {
+          if (termlyAttached || !window.Termly?.getConsentState) return false;
+          termlyAttached = true;
+          applyConsent(window.Termly.getConsentState(), true);
+          if (typeof window.Termly.on === "function") {
+            window.Termly.on("consent", (data) => applyConsent(data));
+            window.Termly.on("initialized", () =>
+              applyConsent(window.Termly.getConsentState(), true)
+            );
+          }
+          setInterval(() => applyConsent(window.Termly.getConsentState()), 500);
+          return true;
+        };
+
+        if (!attachTermly()) {
+          let attempts = 0;
+          const timer = setInterval(() => {
+            attempts += 1;
+            if (attachTermly() || attempts >= 100) clearInterval(timer);
+          }, 100);
+        }
+      })();
+    </script>
+  )
+}
+
+{
   consentEnabled && gtmId && (
-    <>
-      <script is:inline set:html="window.dataLayer=window.dataLayer||[];" />
-      <script is:inline type="text/plain" data-categories="analytics" set:html={gtmSnippet} />
-    </>
+    <script is:inline type="text/plain" data-categories="analytics" set:html={gtmSnippet} />
   )
 }
 
