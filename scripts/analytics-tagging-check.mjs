@@ -123,7 +123,8 @@ for (const file of files) {
   if (/gtag\s*\(\s*["'`]config["'`]\s*,\s*["'`]G-/.test(html)) {
     ga4BaseTag.push(`${rel} (GA4 gtag config)`);
   }
-  if (/\bG-[A-Z0-9]{8,}\b/.test(html)) rawMeasurementId.push(rel);
+  const withoutWithdrawalDestination = html.replace(/\sdata-withdrawal-measurement="G-[A-Z0-9]+"/g, "");
+  if (/\bG-[A-Z0-9]{8,}\b/.test(withoutWithdrawalDestination)) rawMeasurementId.push(rel);
   if (html.includes(`googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}`)) adsLoader.push(rel);
   if (/send_to["']?\s*:\s*["']AW-/.test(html)) nativeAdsConversion.push(rel);
 }

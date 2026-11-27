@@ -53,6 +53,9 @@ const gaId = site.integrations.analytics.gaId;
 const gtmId = site.integrations.analytics.gtmId;
 const googleAdsId = site.integrations.analytics.googleAdsId;
 const consentEnabled = site.integrations.termly.consentEnabled;
+// This identifies the GA4 destination inside the current GTM container for withdrawal only.
+// It does not load or configure another Google tag.
+const withdrawalMeasurementId = gaId || (gtmId === "GTM-WSSQ62BN" ? "G-40K4ETN1NX" : "");
 
 const gtmSnippet = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`;
 
@@ -63,7 +66,7 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 
 {
   consentEnabled && (gtmId || gaId || googleAdsId) && (
-    <script is:inline data-categories="essential">
+    <script is:inline data-categories="essential" data-withdrawal-measurement={withdrawalMeasurementId}>
       (() => {
         const analyticsCookie = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$))/;
         const advertisingCookie = /^(?:_gac_|_gcl_|FLC$|IDE$|test_cookie$)/;
@@ -72,6 +75,27 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
         let consent = { analytics: false, advertising: false };
         let termlyAttached = false;
         let withdrawalTimer = 0;
+        let analyticsWithdrawalPending = false;
+        const measurementId = document.currentScript?.dataset.withdrawalMeasurement;
+        const disableAnalytics = (disabled) => {
+          if (measurementId) window[`ga-disable-${measurementId}`] = disabled;
+        };
+
+        // Termly commits asynchronously and can reload as soon as it finishes. Stop the
+        // existing GA4 destination before the save handler runs or its timer can flush a hit.
+        document.addEventListener("click", (event) => {
+          if (!consent.analytics) return;
+          const button = event.composedPath().find((node) => node instanceof HTMLButtonElement);
+          if (!button) return;
+          const termlyButton = Array.from(button.classList).some((name) => name.startsWith("termly-styles-"));
+          const analyticsToggle = document.querySelector('input[type="checkbox"][name="analytics"]');
+          const reject = button.matches(".t-declineAllButton, .t-declineButton");
+          const saveWithoutAnalytics = termlyButton && button.textContent.trim() === "Save and Finish" &&
+            analyticsToggle instanceof HTMLInputElement && !analyticsToggle.checked;
+          if (!reject && !saveWithoutAnalytics) return;
+          analyticsWithdrawalPending = true;
+          disableAnalytics(true);
+        }, true);
 
         const normalize = (value) => {
           const state = value?.consentState || value;
@@ -129,6 +153,10 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
           const withdrewAnalytics = consent.analytics && !next.analytics;
           const withdrewAdvertising = consent.advertising && !next.advertising;
           const withdrew = withdrewAnalytics || withdrewAdvertising;
+          if (!next.analytics || !consent.analytics) {
+            analyticsWithdrawalPending = false;
+            disableAnalytics(!next.analytics);
+          }
           consent = next;
           clearDeniedCookies(next);
           if (!withdrew && withdrawalTimer) {
@@ -157,7 +185,7 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 
         window.aseptaAnalytics = {
           record(event, detail = {}) {
-            if (!consent.analytics || typeof event !== "string" || !event) return false;
+            if (!consent.analytics || analyticsWithdrawalPending || typeof event !== "string" || !event) return false;
             window.dataLayer ||= [];
             window.dataLayer.push({ event, ...detail });
             return true;
