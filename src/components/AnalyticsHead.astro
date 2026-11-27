@@ -66,7 +66,12 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 
 {
   consentEnabled && (gtmId || gaId || googleAdsId) && (
-    <script is:inline data-categories="essential" data-withdrawal-measurement={withdrawalMeasurementId}>
+    <script
+      is:inline
+      data-categories="essential"
+      data-withdrawal-measurement={withdrawalMeasurementId}
+      data-production-domain={new URL(site.urls.site).hostname}
+    >
       (() => {
         const analyticsCookie = /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$))/;
         const advertisingCookie = /^(?:_gac_|_gcl_|FLC$|IDE$|test_cookie$)/;
@@ -77,6 +82,7 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
         let withdrawalTimer = 0;
         let analyticsWithdrawalPending = false;
         const measurementId = document.currentScript?.dataset.withdrawalMeasurement;
+        const productionDomain = document.currentScript?.dataset.productionDomain;
         const disableAnalytics = (disabled) => {
           if (measurementId) window[`ga-disable-${measurementId}`] = disabled;
         };
@@ -110,12 +116,18 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
           };
         };
 
+        // A deployment's GA cookies can belong to the Pages project's domain. pages.dev
+        // itself is a public suffix. Include the host-only and current-host variants too.
+        const hostname = location.hostname;
+        const cookieDomains = new Set(["", hostname]);
+        for (const domain of [productionDomain, "aseptaclean.pages.dev"]) {
+          if (domain && (hostname === domain || hostname.endsWith(`.${domain}`))) {
+            cookieDomains.add(domain);
+          }
+        }
+
         const expireCookie = (name) => {
-          const hostname = location.hostname;
-          const labels = hostname.split(".");
-          const domains = ["", hostname, `.${hostname}`];
-          if (labels.length > 2) domains.push(`.${labels.slice(-2).join(".")}`);
-          for (const domain of new Set(domains)) {
+          for (const domain of cookieDomains) {
             const domainPart = domain ? `; Domain=${domain}` : "";
             document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${domainPart}`;
           }
