@@ -24,6 +24,9 @@ const bodyHtml = referenceBody.replace(
 ).replace(
   "The number of rooms, how full they are and the size of the furniture affect how much the crew has to lift, haul and dispose of.",
   "The number of rooms, how full they are and the size of the furniture affect how much our crew lifts and removes and how much a third-party hauler transports and disposes of."
+).replace(
+  '<a href="https://aseptaclean.com/privacy/">Privacy</a>\n</nav>',
+  '<a href="https://aseptaclean.com/privacy/">Privacy</a><button type="button" class="termly-display-preferences">Cookie Preferences</button>\n</nav>'
 );
 const referenceCss = lockedReferenceCss
   .replaceAll("url('inter.woff2')", `url('${assetBase}/inter.woff2')`)
@@ -72,6 +75,17 @@ const description =
       #hoarding-campaign main > .hero {
         padding-block-start: clamp(40px, 4vw, 60px);
       }
+      #hoarding-campaign .foot .termly-display-preferences {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+        font: inherit;
+        padding: 0;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
     </style>
   </head>
   <body id="hoarding-campaign">
@@ -85,9 +99,7 @@ const description =
       document.addEventListener("click", (event) => {
         const link = event.target.closest("a");
         if (!link || link.href !== "https://aseptaclean.com/contact/") return;
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: "handoff_plan_click",
+        window.aseptaAnalytics?.record("handoff_plan_click", {
           page_path: window.location.pathname,
           offer_type: "handoff_reset",
           link_location: link.closest("section[id]")?.id || "page"

@@ -21,7 +21,10 @@
 ---
 
 <script>
-  window.dataLayer = window.dataLayer || [];
+  type AseptaAnalytics = {
+    record: (event: string, detail?: Record<string, string>) => boolean;
+  };
+  const analytics = (window as Window & { aseptaAnalytics?: AseptaAnalytics }).aseptaAnalytics;
 
   const pagePath = window.location.pathname;
   const offer =
@@ -33,8 +36,7 @@
         : "handoff_reset";
 
   const record = (event: string, detail: Record<string, string> = {}) => {
-    window.dataLayer?.push({
-      event,
+    analytics?.record(event, {
       page_path: pagePath,
       offer_type: offer,
       ...detail

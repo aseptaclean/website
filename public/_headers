@@ -1,0 +1,11 @@
+/*
+  Cache-Control: public, no-transform
+
+# Keep the Cloudflare project hostname and every branch/version preview out of search results.
+# The production custom hostname remains indexable; Cloudflare also adds this header to preview
+# deployments by default, so these explicit rules are defense in depth for every pages.dev alias.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
