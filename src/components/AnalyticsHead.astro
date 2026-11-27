@@ -87,6 +87,34 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
           if (measurementId) window[`ga-disable-${measurementId}`] = disabled;
         };
 
+        // GA4 enhanced measurement can queue a scroll event before the visitor saves and
+        // flush it through keepalive fetch during unloading, even with ga-disable set.
+        // Intercept only GA collectors, leaving form, security and consent requests alone.
+        const dropAnalyticsRequest = (input) => {
+          if (consent.analytics && !analyticsWithdrawalPending) return false;
+          try {
+            const url = new URL(input instanceof Request ? input.url : input, location.href);
+            return (url.hostname === "google-analytics.com" || url.hostname.endsWith(".google-analytics.com")) &&
+              /^\/(?:g\/|j\/|mp\/)?collect\/?$/.test(url.pathname);
+          } catch {
+            return false;
+          }
+        };
+        const fetchRequest = window.fetch;
+        if (typeof fetchRequest === "function") {
+          window.fetch = function (input, options) {
+            if (dropAnalyticsRequest(input)) return Promise.resolve(new Response(null, { status: 204 }));
+            return fetchRequest.call(this, input, options);
+          };
+        }
+        const sendBeacon = navigator.sendBeacon;
+        if (typeof sendBeacon === "function") {
+          navigator.sendBeacon = function (url, data) {
+            if (dropAnalyticsRequest(url)) return true;
+            return sendBeacon.call(this, url, data);
+          };
+        }
+
         // Termly commits asynchronously and can reload as soon as it finishes. Stop the
         // existing GA4 destination before the save handler runs or its timer can flush a hit.
         document.addEventListener("click", (event) => {
