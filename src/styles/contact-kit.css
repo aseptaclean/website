@@ -392,7 +392,7 @@
 #ac-contact-page #contact-form .hero-form__field select,
 #ac-contact-page #contact-form .hero-form__field textarea { font-weight: 600; }
 #ac-contact-page #contact-form select { appearance: auto; background-image: none; }
-#ac-contact-page #contact-form .hero-form__consent input { width: 18px; height: 18px; padding: 0; margin: 3px 0 0; }
+#ac-contact-page #contact-form .hero-form__consent input { width: 24px; height: 24px; padding: 0; margin: 0; }
 #ac-contact-page #contact-form .hero-form__consent span { min-width: 0; }
 #ac-contact-page footer .contact-legal-links a { color: #1c355e; }
 

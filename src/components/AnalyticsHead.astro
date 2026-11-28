@@ -6,12 +6,14 @@
 // Termly's own blocking requires. Nothing else in `src/` may load a Google tag; the sitewide
 // behavioural events live in Analytics.astro and only push to `dataLayer`.
 //
-// EXACTLY ONE LOADER INSTALLATION, ENFORCED IN CODE.
+// EXACTLY ONE LOADER INSTALLATION PER PAGE, ENFORCED IN CODE.
 // `gtmId` and `gaId` are mutually exclusive below. When a container is configured, the container
 // is the only base tag and GA4 is configured as a tag INSIDE it; the standalone gtag.js branch
 // then cannot render, so there is no window in which two GA4 base tags both emit `page_view`.
 // The gtag.js branch is retained only as the fallback for a deployment that has a measurement ID
-// but no container. Setting both is a configuration error, not a supported state.
+// but no container. The two estate campaign routes fail closed with no Google loader because both
+// the published container and its connected Google tag currently misfire an Ads conversion on
+// ordinary page views with Advertising consent denied.
 //
 // CONSENT — Termly gates the container, not a consent-mode signal.
 // The container carries Termly's documented manual-blocking pair: `type="text/plain"` plus
@@ -53,13 +55,24 @@ const gaId = site.integrations.analytics.gaId;
 const gtmId = site.integrations.analytics.gtmId;
 const googleAdsId = site.integrations.analytics.googleAdsId;
 const consentEnabled = site.integrations.termly.consentEnabled;
+// Preview network evidence shows the live container and its connected GA4 Google tag both emit a
+// page-view Ads conversion on these routes even when Advertising consent is denied. Suppress every
+// Google loader on this narrow scope until that remote configuration is repaired.
+const suppressedGooglePaths = new Set([
+  "/estate-cleanout-san-jose/assessment/",
+  "/estate-cleanout-san-jose/assessment/thank-you/"
+]);
+const suppressGoogleTags = suppressedGooglePaths.has(Astro.url.pathname);
+const directGaId = !suppressGoogleTags && !gtmId ? gaId : "";
 // This identifies the GA4 destination inside the current GTM container for withdrawal only.
 // It does not load or configure another Google tag.
-const withdrawalMeasurementId = gaId || (gtmId === "GTM-WSSQ62BN" ? "G-40K4ETN1NX" : "");
+const withdrawalMeasurementId = suppressGoogleTags
+  ? ""
+  : directGaId || (gtmId === "GTM-WSSQ62BN" ? "G-40K4ETN1NX" : "");
 
 const gtmSnippet = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});`;
 
-const gtagSnippet = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(gaId)},{anonymize_ip:true});`;
+const gtagSnippet = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config',${JSON.stringify(directGaId)},{anonymize_ip:true});`;
 
 const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('config',${JSON.stringify(googleAdsId)},{send_page_view:false});`;
 ---
@@ -262,19 +275,19 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 }
 
 {
-  consentEnabled && gtmId && (
+  consentEnabled && gtmId && !suppressGoogleTags && (
     <script is:inline type="text/plain" data-categories="analytics" set:html={gtmSnippet} />
   )
 }
 
 {
-  consentEnabled && gaId && !gtmId && (
+  consentEnabled && directGaId && !suppressGoogleTags && (
     <>
       <script
         is:inline
         type="text/plain"
         data-categories="analytics"
-        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`}
+        src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(directGaId)}`}
         async
       />
       <script is:inline type="text/plain" data-categories="analytics" set:html={gtagSnippet} />
@@ -283,7 +296,7 @@ const googleAdsConfigSnippet = `window.dataLayer=window.dataLayer||[];window.gta
 }
 
 {
-  consentEnabled && googleAdsId && (gtmId || gaId) && (
+  consentEnabled && googleAdsId && !suppressGoogleTags && (gtmId || directGaId) && (
     <script
       is:inline
       type="text/plain"

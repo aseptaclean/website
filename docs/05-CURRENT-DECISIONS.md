@@ -1,5 +1,20 @@
 # Current owner decisions — 2026-09-04
 
+## 2026-11-27 — privacy-safe legal policies and current campaign form identities
+
+The three public legal pages render Termly's current published policy HTML at build time instead
+of loading the provider policy iframe in a visitor's browser. This preserves the provider wording
+and hosted/email fallbacks while preventing the policy viewer from initiating tracking outside
+the site's consent boundary. The estate and rodent assessment campaign identities are the IDs of
+their actual rendered forms (`estate-approved-lead-form` and `rodent-approved-lead-form`); thank-you
+recovery and return links use those same identities. This retires the stale
+`request-walkthrough` and `rodent-form` campaign identifiers. Preview testing also proved that
+the live GTM container independently emits an advertising conversion on ordinary views of the
+estate assessment and thank-you routes. Its connected GA4 Google tag emits the same conversion
+when loaded directly. Those two routes therefore fail closed with no Google measurement loader
+until the remote Google configuration is repaired. Full evidence and remaining human verification
+are in `docs/WCAG-2.2-AUDIT-2026-11-27.md`.
+
 1. Main copy is aseptaclean-all-website-copy.md; trauma uses its dedicated supplemental source.
 2. Visual direction is 70% ClearPath / 30% 911 Bio Clean, as shown in the supplied PDF.
 3. Scope is twelve pages, enumerated in SITEMAP-MASTER.md.

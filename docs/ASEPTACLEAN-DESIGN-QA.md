@@ -1,5 +1,28 @@
 # Aseptaclean design-spec QA record
 
+## 2026-11-27 — hoarding campaign pricing correction
+
+The owner approved `$2,500–$30,000+ per project.` for the pricing section on
+`/hoarding-cleanup-santa-clara-san-mateo-counties/`. The Astro route applies the correction
+to the imported body and preserves the locked reference bytes. Chromium found the corrected
+range exactly once on the [Cloudflare preview](https://860e3d24.aseptaclean.pages.dev/hoarding-cleanup-santa-clara-san-mateo-counties/#cost)
+at 1440, 820, 390, and 320 CSS pixels and at 720 CSS pixels, the effective viewport for
+200% zoom on a 1440px window. The checked widths had no horizontal overflow. Pricing
+captures are in `artifacts/hoarding-2026-11-27-preview/*-pricing.png`. Full-page captures
+with neighboring sections are in `artifacts/hoarding-landing-v13/*--implementation.png`.
+The preview consent matrix passed all 24 checks. Human keyboard, real screen-reader, and
+live Turnstile and delivery checks remain pending. Production remains on hold.
+
+## 2026-11-27 — WCAG 2.2 A/AA audit remediation
+
+The prior production audit's 50-page inventory was reconciled to GitHub `main` at
+`1ec09d3288170ee796a134a0b06c7789e2a223ca`. Shared legal-policy rendering, control target size,
+mobile CTA contrast, campaign contrast, SMS links/contrast, and estate/rodent campaign form
+identities were repaired. `npm run qa:wcag22` covers desktop/mobile initial and open states, all
+50 routes at 320px, representative 200% text resizing, and a true HTTP 404 experience. Final
+results and the explicit screen-reader/Turnstile limitations are recorded in
+`docs/WCAG-2.2-AUDIT-2026-11-27.md`. Production release remains unauthorized.
+
 Required by `docs/ASEPTACLEAN-DESIGN-SPEC.md` §1/§12. Route/viewport results, actual measured hero
 heights, screenshot paths, interaction/build checks, unresolved failures, and confirmation nothing
 was deployed. Written 2026-09-18. Verification ran against `npm run build:local`'s `dist/` output,

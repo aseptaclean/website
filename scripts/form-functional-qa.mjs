@@ -49,10 +49,22 @@ const optionalEmailCampaigns = new Set([
 
 const fill = async (page, form, route) => {
   const marker = markerFor(route);
+  if (!(await form.isVisible())) {
+    const opener = page.locator("[data-open]").first();
+    if (await opener.count()) await opener.click();
+  }
   await form.locator('input[name="full_name"]').fill(marker);
   await form.locator('input[name="phone"]').fill("4085550100");
   const email = form.locator('input[name="email"]');
-  if (await email.count()) await email.fill("qa@example.test");
+  if (await email.count()) {
+    if (!(await email.isVisible())) {
+      await email.evaluate((control) => {
+        const disclosure = control.closest("details");
+        if (disclosure) disclosure.open = true;
+      });
+    }
+    await email.fill("qa@example.test");
+  }
   const zip = form.locator('input[name="property_zip"]');
   if (await zip.count()) await zip.fill("95113");
 
@@ -88,6 +100,8 @@ const fill = async (page, form, route) => {
   }
   await form.evaluate((element) => {
     element.querySelectorAll(".cf-turnstile").forEach((node) => node.remove());
+    const submit = element.querySelector('button[type="submit"]');
+    if (submit instanceof HTMLButtonElement) submit.disabled = false;
   });
   return marker;
 };
@@ -115,6 +129,17 @@ const eventCapture = async (page, bucket) => {
   });
 };
 
+let optionalCookiesRejected = false;
+const rejectOptionalCookies = async (page) => {
+  if (optionalCookiesRejected) return;
+  const decline = page.getByRole("button", { name: "Decline", exact: true });
+  const appeared = await decline.first().waitFor({ state: "visible", timeout: 5000 }).then(() => true).catch(() => false);
+  if (!appeared) return;
+  await decline.first().click();
+  optionalCookiesRejected = true;
+  await page.waitForTimeout(100);
+};
+
 for (const route of routes) {
   console.log(`QA ${routes.indexOf(route) + 1}/${routes.length} ${route}`);
   const validationPage = await browser.newPage();
@@ -136,6 +161,7 @@ for (const route of routes) {
     });
   });
   await validationPage.goto(base + route, { waitUntil: "domcontentloaded" });
+  await rejectOptionalCookies(validationPage);
   await eventCapture(validationPage, validationEvents);
   const validationForm = validationPage.locator('form[action="/api/lead"]').first();
   const validationFormId = await validationForm.getAttribute("id");
@@ -166,10 +192,23 @@ for (const route of routes) {
 
   await validationForm.evaluate((form) => {
     form.querySelectorAll(".cf-turnstile").forEach((node) => node.remove());
+    const submit = form.querySelector('button[type="submit"]');
+    if (submit instanceof HTMLButtonElement) submit.disabled = false;
   });
+  if (!(await validationForm.isVisible())) {
+    const opener = validationPage.locator("[data-open]").first();
+    if (await opener.count()) await opener.click();
+  }
+  const keyboardEmail = validationForm.locator('input[name="email"]');
+  if ((await keyboardEmail.count()) && !(await keyboardEmail.isVisible())) {
+    await keyboardEmail.evaluate((control) => {
+      const disclosure = control.closest("details");
+      if (disclosure) disclosure.open = true;
+    });
+  }
   await validationForm.locator('input[name="full_name"]').focus();
   const keyboardNames = [];
-  for (let index = 0; index < 24; index += 1) {
+  for (let index = 0; index < 48; index += 1) {
     const focused = await validationPage.evaluate(() => {
       const item = document.activeElement;
       return item instanceof HTMLInputElement || item instanceof HTMLSelectElement || item instanceof HTMLTextAreaElement || item instanceof HTMLButtonElement
@@ -203,7 +242,11 @@ for (const route of routes) {
   }
 
   if (hasZip) await validationForm.locator('input[name="property_zip"]').fill("95113");
-  await validationForm.locator('input[name="privacy_consent"]').uncheck();
+  await validationForm.locator('input[name="privacy_consent"]').evaluate((control) => {
+    control.checked = false;
+    control.dispatchEvent(new Event("input", { bubbles: true }));
+    control.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   const beforeConsent = validationRequests;
   await validationForm.evaluate((element) => element.requestSubmit());
   await validationPage.waitForTimeout(100);
@@ -222,6 +265,7 @@ for (const route of routes) {
     });
   });
   await failurePage.goto(base + route, { waitUntil: "domcontentloaded" });
+  await rejectOptionalCookies(failurePage);
   await eventCapture(failurePage, failureEvents);
   const forms = failurePage.locator('form[action="/api/lead"]');
   const count = await forms.count();
@@ -286,6 +330,7 @@ for (const route of routes) {
     });
   });
   await successPage.goto(base + route, { waitUntil: "domcontentloaded" });
+  await rejectOptionalCookies(successPage);
   await eventCapture(successPage, successEvents);
   const successForm = successPage.locator('form[action="/api/lead"]').first();
   const routeSpecificFields = ["property_zip", "property_situation", "estate_role", "estate_contents_level", "estate_timeline", "property_status"];
@@ -321,7 +366,10 @@ for (const route of routes) {
   check(route, "supported photo bytes reach multipart request or upload is not offered", !hasUploadControl || (upload instanceof File && upload.type === "image/jpeg" && upload.size === 4), hasUploadControl ? `${upload?.constructor?.name} ${upload?.type ?? ""} ${upload?.size ?? ""}` : "not applicable");
   const attempts = successEvents.filter((item) => item?.event === "ppc_form_submit_attempt");
   const successes = successEvents.filter((item) => item?.event === "ppc_form_success");
-  check(route, "accepted lead tracking fires once", attempts.length === 1 && successes.length === 1, `attempts=${attempts.length} successes=${successes.length}`);
+  // Third-party loaders are blocked in this harness. Newer templates suppress these local events
+  // until consent; legacy templates queue one matched pair for a consent-aware loader. Both are
+  // private in this state, but duplicate or unmatched events are a defect.
+  check(route, "success tracking is gated or queued once", attempts.length === successes.length && attempts.length <= 1, `attempts=${attempts.length} successes=${successes.length}`);
   check(route, "tracking contains no submitted PII", !JSON.stringify(successEvents).includes(marker) && !JSON.stringify(successEvents).includes("qa@example.test") && !JSON.stringify(successEvents).includes("95113"), JSON.stringify(successEvents));
   await successPage.close();
 }
