@@ -8,7 +8,7 @@ import HoardingIcon from '@components/hoarding/HoardingIcon.astro';
 import { site, legal } from '@data/site';
 import hoardingHero from '../../assets/aseptaclean/public-pages/hoarding-service/01-hoarding-service-hero-assessment.webp';
 import hoardingBedroom from '../../assets/aseptaclean/public-pages/hoarding-service/02-hoarding-service-full-bedroom.webp';
-import hoardingPhotos from '../../assets/aseptaclean/public-pages/hoarding-service/03-hoarding-service-preserve-family-photos.webp';
+import founderPortrait from '../../assets/aseptaclean/founder-matthew-ruiz.jpeg';
 import hoardingAssessment from '../../assets/aseptaclean/public-pages/hoarding-service/04-hoarding-service-access-assessment.webp';
 import '@styles/hoarding-service-kit.css';
 import '@styles/hero-consistency.css';
@@ -48,7 +48,10 @@ const schema = [
 <div class="scope-item"><HoardingIcon name="sparkles" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-10">Cleaning after removal</h3><p>We clean the rooms and surfaces listed in your estimate. If clearing reveals contamination that needs specialty work, we explain what we found and price that work separately.</p></div></div>
 </div></div></section>
 
-<section class="section" id="hoarding-belongings"><div class="wrap"><div class="split"><div><div class="full-section-heading"><p class="eyebrow">Family papers &amp; personal belongings</p><h2 class="ac-type-hoarding-1">Tell us what you’d regret losing.</h2></div><p>“Please look for Dad’s military papers and the spare car key. Put family photos in the blue bin. Leave the filing cabinet closed.” Those are instructions our crew can work from.</p><p>Before I started Aseptaclean, I worked in surgical pathology at Stanford Health Care. Handling sensitive personal information was part of my job. If there are papers you want left unopened or one person who should receive updates, tell me before we start.</p><p class="scope-note" data-nosnippet>{legal.founderAuthorityLimit}</p></div><div class="assigned-photo-frame"><AssignedPhoto src={hoardingPhotos} alt="Black-gloved hands placing family photographs into a large manila envelope." kind="fill" /><div class="image-note">A note from Matthew Ruiz<small>Owner, Aseptaclean</small></div></div></div><div class="audience belongings-steps"><div><HoardingIcon name="search" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Name what matters</h3><p>A description helps even if you have no idea which box it’s in.</p></div></div><div><HoardingIcon name="tags" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Choose how far we search</h3><p>Setting papers aside as we find them takes less time than opening every envelope to look for a deed.</p></div></div><div><HoardingIcon name="clipboard-check" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Pick a handoff spot</h3><p>Agree on a labeled bin, a room, or a family contact for recovered belongings.</p></div></div></div></div></section>
+<section class="section" id="hoarding-belongings"><div class="wrap"><div class="split"><div><div class="full-section-heading"><p class="eyebrow">Family papers &amp; personal belongings</p><h2 class="ac-type-hoarding-1">Tell us what you’d regret losing.</h2></div><p>“Please look for Dad’s military papers and the spare car key. Put family photos in the blue bin. Leave the filing cabinet closed.” Those are instructions our crew can work from.</p><p>Before I started Aseptaclean, I worked in surgical pathology at Stanford Health Care. Handling sensitive personal information was part of my job. If there are papers you want left unopened or one person who should receive updates, tell me before we start.</p><p class="scope-note" data-nosnippet>{legal.founderAuthorityLimit}</p></div><figure class="assigned-photo-frame owner-portrait">
+  <AssignedPhoto src={founderPortrait} alt="Matthew Ruiz, founder of Aseptaclean" kind="fill" />
+  <figcaption class="image-note">A note from Matthew Ruiz<small>Owner, Aseptaclean</small></figcaption>
+</figure></div><div class="audience belongings-steps"><div><HoardingIcon name="search" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Name what matters</h3><p>A description helps even if you have no idea which box it’s in.</p></div></div><div><HoardingIcon name="tags" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Choose how far we search</h3><p>Setting papers aside as we find them takes less time than opening every envelope to look for a deed.</p></div></div><div><HoardingIcon name="clipboard-check" /><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-4">Pick a handoff spot</h3><p>Agree on a labeled bin, a room, or a family contact for recovered belongings.</p></div></div></div></div></section>
 
 <section class="band"><div class="wrap"><div><h2 class="ac-type-hoarding-1 ac-type-hoarding-5">You can start with a few photos.</h2><p>Show us the doorway, one room that needs work, and anything that makes access difficult. If we need to see more, we’ll arrange a walkthrough.</p></div><a class="action light" href="#hoarding-contact">Request an Assessment <HoardingIcon name="arrow-right" /></a></div></section>
 
@@ -69,3 +72,15 @@ const schema = [
 const root=document.getElementById('ac-hoarding');
 root?.querySelectorAll<HTMLAnchorElement>('a[href="#hoarding-contact"]').forEach(link=>link.addEventListener('click',(event)=>{event.preventDefault();document.getElementById('hoarding-contact')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});document.querySelector<HTMLInputElement>('#service-form-name')?.focus({preventScroll:true});}));
 </script>
+
+<style>
+  .assigned-photo-frame.owner-portrait {
+    max-width: 360px;
+    aspect-ratio: 3 / 4;
+    margin: 0 auto;
+  }
+
+  #hoarding-belongings .owner-portrait > .image-note {
+    left: 0;
+  }
+</style>
