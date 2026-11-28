@@ -27,6 +27,7 @@
     "qa:gate6": "node scripts/gate6-copy-trace.mjs",
     "qa:seo": "node scripts/city-seo-guards.mjs",
     "qa:current": "node scripts/current-site-verification.mjs",
+    "qa:wcag22": "node scripts/wcag22-site-audit.mjs",
     "qa:copy": "node scripts/copy-fidelity-audit.mjs",
     "qa:copy:browser": "node scripts/locked-copy-browser-check.mjs",
     "qa:launch": "node scripts/launch-architecture-check.mjs",

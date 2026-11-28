@@ -11,9 +11,9 @@
 //     rendered as a large empty gap above the fallback card whenever the provider script was
 //     blocked or slow.
 //
-// PROVIDER CONTENT IS PRESERVED EXACTLY. The embed element, its `data-id`, the policy script URL
-// and the hosted-URL and mailto fallbacks are unchanged from the previous implementation — this
-// is a wrapper change only. Nothing here authors or substitutes legal text.
+// PROVIDER WORDING IS PRESERVED. The published policy is fetched at build time instead of being
+// placed in Termly's tracking-capable iframe; the hosted-URL and mailto fallbacks remain. Nothing
+// here authors or substitutes legal text.
 //
 // Consumer-facing copy contains no build notes: the previous lede ("This page is an integration
 // surface for Aseptaclean's provider-controlled policy document…") was implementation commentary
@@ -37,6 +37,45 @@ const { label, canonicalPath, seoTitle, seoDescription, policyId, hostedUrl, hea
   Astro.props;
 
 const contactEmail = site.business.privacyContact || site.business.email;
+
+// Termly's iframe loads analytics from inside the provider document, outside this site's consent
+// boundary. Fetch the same published policy as static HTML while Astro builds so visitors can read
+// it after rejecting optional tracking. Reject active document markup, discard provider-global
+// styles, and preserve all policy wording.
+let policyHtml = "";
+if (policyId) {
+  try {
+    const response = await fetch(
+      `https://app.termly.io/api/v1/consumer/policies/${encodeURIComponent(policyId)}/content`
+    );
+    if (!response.ok) throw new Error(`Termly returned HTTP ${response.status}`);
+    const payload = await response.json() as { content?: unknown };
+    if (typeof payload.content !== "string" || !payload.content.trim()) {
+      throw new Error("Termly returned no published policy content");
+    }
+    if (/<(?:script|iframe|object|embed|base|meta|link)\b/i.test(payload.content)) {
+      throw new Error("Termly policy response contained active document markup");
+    }
+    policyHtml = payload.content
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+      .replace(/<h1\b/gi, "<h2")
+      .replace(/<\/h1>/gi, "</h2>")
+      .replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, (match, innerHtml) => {
+        const renderedText = innerHtml
+          .replace(/<[^>]+>/g, "")
+          .replace(/&(?:nbsp|#160);/gi, " ")
+          .trim();
+        return renderedText ? match : innerHtml;
+      })
+      .replace(/<a\b([^>]*\btarget=["']_blank["'][^>]*)>/gi, (match, attributes) =>
+        /\brel\s*=/.test(attributes)
+          ? match
+          : `<a${attributes} rel="noopener noreferrer">`
+      );
+  } catch (error) {
+    throw new Error(`Unable to load published Termly policy ${policyId}`, { cause: error });
+  }
+}
 
 const schema = [
   {
@@ -68,11 +107,8 @@ const schema = [
       </nav>
       <h1 id={headingId} class="ac-type-h1-band legal__title">{label}</h1>
 
-      {policyId ? (
-        <div class="legal__policy">
-          <div {...{ name: "termly-embed" }} data-id={policyId} data-type="iframe"></div>
-          <script is:inline src={site.integrations.termly.policyScriptUrl} async></script>
-        </div>
+      {policyHtml ? (
+        <div class="legal__policy legal__policy-content" set:html={policyHtml}></div>
       ) : (
         <div class="legal__policy legal__policy--pending">
           <p>
@@ -98,7 +134,7 @@ const schema = [
           )}
           <a href={`mailto:${contactEmail}`}>Email {contactEmail}</a>
         </p>
-        {policyId && (
+        {policyId && !policyHtml && (
           <noscript>
             <p>
               JavaScript is disabled, so the embedded policy cannot load.
@@ -143,13 +179,79 @@ const schema = [
      the provider was blocked. Provider-required iframe behaviour is untouched. */
   .legal__policy {
     min-width: 0;
+    max-width: 100%;
     border-top: 1px solid var(--ac-color-line);
     padding-top: 28px;
+    overflow-wrap: anywhere;
   }
 
   .legal__policy :global(iframe) {
     width: 100%;
     border: 0;
+  }
+
+  .legal__policy-content :global([data-custom-class="title"]) {
+    margin: 0 0 16px;
+    color: var(--ac-color-navy-950);
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .legal__policy-content :global([data-custom-class="subtitle"]) {
+    color: var(--ac-color-ink-600);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .legal__policy-content :global([data-custom-class="heading_1"]) {
+    display: inline-block;
+    margin-top: 28px;
+    color: var(--ac-color-navy-950);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .legal__policy-content :global([data-custom-class="heading_2"]) {
+    color: var(--ac-color-navy-950);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .legal__policy-content :global([data-custom-class="body_text"]),
+  .legal__policy-content :global([data-custom-class="link"]) {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  .legal__policy-content :global([data-custom-class="body_text"]),
+  .legal__policy-content :global([data-custom-class="body_text"] [style*="color"]) {
+    color: var(--ac-color-ink-700) !important;
+  }
+
+  .legal__policy-content :global(a) {
+    color: var(--ac-color-navy-800);
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .legal__policy-content :global(ul) {
+    padding-inline-start: 1.5rem;
+  }
+
+  .legal__policy-content :global(table) {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .legal__policy-content :global(*) {
+    box-sizing: border-box;
+    max-width: 100%;
   }
 
   .legal__policy--pending p,

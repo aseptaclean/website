@@ -52,11 +52,11 @@
 .approved-landing .lp-process li:last-child { padding-bottom:0; }
 .approved-landing .lp-process li::before { content:""; position:absolute; left:22px; top:44px; bottom:0; width:2px; background:#8dadc6; }
 .approved-landing .lp-process li:last-child::before { display:none; }
-.approved-landing .lp-process li > span { height:46px; width:46px; flex:none; background:#6c92b0; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:16px; font-weight:600; z-index:1; }
+.approved-landing .lp-process li > span { height:46px; width:46px; flex:none; background:#456f90; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:16px; font-weight:600; z-index:1; }
 .approved-landing .lp-process li h3 { padding-top:3px; }
 .approved-landing .lp-process li p { font-size:15px; margin-top:4px; }
 .approved-landing > .lp-pricing { padding-block:32px; background:#f0f3f6; }
-.approved-landing .lp-pricing .lp-eyebrow { color:#60748a; margin-bottom:10px; }
+.approved-landing .lp-pricing .lp-eyebrow { color:#526574; margin-bottom:10px; }
 .approved-landing .lp-pricing__lead { margin-top:9px; }
 .approved-landing .lp-pricing__cards { display:grid; gap:14px; margin-top:22px; }
 .approved-landing .lp-pricing__cards article { border:1px solid #c8d3dd; border-radius:5px; background:var(--lp-paper); padding:20px; }
@@ -127,7 +127,7 @@
 
 @media (max-width:359px) {
   .approved-landing .lp-container, .approved-landing-header .lp-container, .approved-landing-footer .lp-container { padding-inline:16px; }
-  .approved-landing h1 { font-size:32px; }
+  .approved-landing h1 { font-size:36px; }
   .approved-landing-header .lp-logo { width:142px; }
   .approved-landing h2 { font-size:25px; }
 }

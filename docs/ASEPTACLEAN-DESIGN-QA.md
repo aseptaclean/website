@@ -1,5 +1,15 @@
 # Aseptaclean design-spec QA record
 
+## 2026-11-27 — WCAG 2.2 A/AA audit remediation
+
+The prior production audit's 50-page inventory was reconciled to GitHub `main` at
+`1ec09d3288170ee796a134a0b06c7789e2a223ca`. Shared legal-policy rendering, control target size,
+mobile CTA contrast, campaign contrast, SMS links/contrast, and estate/rodent campaign form
+identities were repaired. `npm run qa:wcag22` covers desktop/mobile initial and open states, all
+50 routes at 320px, representative 200% text resizing, and a true HTTP 404 experience. Final
+results and the explicit screen-reader/Turnstile limitations are recorded in
+`docs/WCAG-2.2-AUDIT-2026-11-27.md`. Production release remains unauthorized.
+
 Required by `docs/ASEPTACLEAN-DESIGN-SPEC.md` §1/§12. Route/viewport results, actual measured hero
 heights, screenshot paths, interaction/build checks, unresolved failures, and confirmation nothing
 was deployed. Written 2026-09-18. Verification ran against `npm run build:local`'s `dist/` output,
