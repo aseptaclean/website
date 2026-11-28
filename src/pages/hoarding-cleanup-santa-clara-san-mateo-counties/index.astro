@@ -2,7 +2,7 @@
 // Locked hoarding campaign landing page, private-preview version 13.
 // The checksum-verified reference bundle is preserved byte-for-byte in
 // src/reference/hoarding-landing-v13/ (source) and public/assets/hoarding-landing-v13/ (binary
-// assets). This route adapts the bundle for Astro and applies the owner-approved hero inset.
+// assets). This route applies approved production adjustments to the imported reference.
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
@@ -21,6 +21,9 @@ if (!referenceBody) throw new Error("Unable to extract the locked v13 page body"
 const bodyHtml = referenceBody.replace(
   /src="(aseptaclean-logo\.png|family-photo\.webp|matthew-ruiz\.webp|room\.webp)"/g,
   `src="${assetBase}/$1"`
+).replaceAll(
+  "$2,500–$30,000 per project.",
+  "$2,500–$30,000+ per project."
 ).replace(
   "The number of rooms, how full they are and the size of the furniture affect how much the crew has to lift, haul and dispose of.",
   "The number of rooms, how full they are and the size of the furniture affect how much our crew lifts and removes and how much a third-party hauler transports and disposes of."

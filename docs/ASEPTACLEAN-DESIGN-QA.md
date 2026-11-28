@@ -1,5 +1,18 @@
 # Aseptaclean design-spec QA record
 
+## 2026-11-27 — hoarding campaign pricing correction
+
+The owner approved `$2,500–$30,000+ per project.` for the pricing section on
+`/hoarding-cleanup-santa-clara-san-mateo-counties/`. The Astro route applies the correction
+to the imported body and preserves the locked reference bytes. Chromium found the corrected
+range exactly once on the [Cloudflare preview](https://860e3d24.aseptaclean.pages.dev/hoarding-cleanup-santa-clara-san-mateo-counties/#cost)
+at 1440, 820, 390, and 320 CSS pixels and at 720 CSS pixels, the effective viewport for
+200% zoom on a 1440px window. The checked widths had no horizontal overflow. Pricing
+captures are in `artifacts/hoarding-2026-11-27-preview/*-pricing.png`. Full-page captures
+with neighboring sections are in `artifacts/hoarding-landing-v13/*--implementation.png`.
+The preview consent matrix passed all 24 checks. Human keyboard, real screen-reader, and
+live Turnstile and delivery checks remain pending. Production remains on hold.
+
 ## 2026-11-27 — WCAG 2.2 A/AA audit remediation
 
 The prior production audit's 50-page inventory was reconciled to GitHub `main` at

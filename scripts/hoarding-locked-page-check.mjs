@@ -118,6 +118,10 @@ for (const viewport of viewports) {
   record(`${viewport.label} images load`, actual.result.imageFailures.length === 0, actual.result.imageFailures);
   record(`${viewport.label} one locked H1`, actual.result.h1 === "Get your home cleared and cleaned without sorting through it all yourself.", actual.result.h1);
   record(`${viewport.label} all 17 FAQs`, actual.result.faqCount === 17, actual.result.faqCount);
+  const ranges = actual.result.statusText.match(/\$2,500–\$30,000\+?/g);
+  record(`${viewport.label} corrected project range appears once`,
+    ranges?.length === 1 && ranges[0] === "$2,500–$30,000+" &&
+    (await actual.page.locator("#cost .lead").innerText()) === "$2,500–$30,000+ per project.", ranges);
   record(`${viewport.label} assessment CTAs target Contact`, actual.result.contactLinks.length === 6 && actual.result.contactLinks.every((href) => href === "https://aseptaclean.com/contact/"), actual.result.contactLinks);
   record(`${viewport.label} click-to-call targets`, actual.result.phoneLinks.length === 4 && actual.result.phoneLinks.every((href) => href === "tel:+14087857588"), actual.result.phoneLinks);
 
@@ -128,10 +132,9 @@ for (const viewport of viewports) {
     const approvedText = reference.result.statusText.trim().replace(
       "the crew has to lift, haul and dispose of.",
       "our crew lifts and removes and how much a third-party hauler transports and disposes of."
-    );
-    record(`${viewport.label} rendered copy matches reference with the published hauling clarification`, implementationText === approvedText);
-    record(`${viewport.label} four pricing factors and approved project range`, await actual.page.locator("#cost li").count() === 4 &&
-      (await actual.page.locator("#cost").innerText()).includes("$2,500–$30,000 per project."));
+    ).replaceAll("$2,500–$30,000 per project.", "$2,500–$30,000+ per project.");
+    record(`${viewport.label} rendered copy matches reference with the approved copy adjustments`, implementationText === approvedText);
+    record(`${viewport.label} four pricing factors`, await actual.page.locator("#cost li").count() === 4);
     record(`${viewport.label} FAQ copy matches reference`, JSON.stringify(actual.result.faq) === JSON.stringify(reference.result.faq));
     record(`${viewport.label} CTA geometry relative to its section and styles match reference`, JSON.stringify(actual.result.buttons) === JSON.stringify(reference.result.buttons), {
       implementation: actual.result.buttons,
