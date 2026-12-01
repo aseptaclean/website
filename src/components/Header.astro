@@ -1,10 +1,11 @@
 ---
+import LandingBrand from "@components/ac/LandingBrand.astro";
 import { launchPrimaryNavLinks } from "@data/launchArchitecture";
 import { site } from "@data/site";
 import ServiceDisclosure from "@components/ServiceDisclosure.astro";
 
-interface Props { homepage?: boolean; }
-const { homepage = false } = Astro.props;
+interface Props { homepage?: boolean; landingBrand?: boolean; }
+const { homepage = false, landingBrand = false } = Astro.props;
 
 const normalizePath = (value: string) => {
   const path = value.split(/[?#]/, 1)[0] || "/";
@@ -33,12 +34,12 @@ const isServicesLink = (label: string) => label === "Services";
 <nav class="site-nav" aria-label="Primary navigation" data-homepage={homepage || undefined}>
   <div class="site-nav__inner">
     <a class="site-nav__logo" href="/" aria-current={isCurrent("/") ? "page" : undefined}>
-      <img
+      {landingBrand ? <LandingBrand /> : <img
         src={site.business.logoUrl}
         alt={`${site.business.name} — home`}
         width="900"
         height="215"
-      />
+      />}
     </a>
 
     <div class="site-nav__desktop">
@@ -78,12 +79,12 @@ const isServicesLink = (label: string) => label === "Services";
       <div class="mobile-nav__drawer">
         <div class="mobile-nav__top">
           <a href="/" aria-current={isCurrent("/") ? "page" : undefined}>
-            <img
+            {landingBrand ? <LandingBrand /> : <img
               src={site.business.logoUrl}
               alt={`${site.business.name} — home`}
               width="900"
               height="215"
-            />
+            />}
           </a>
         </div>
 

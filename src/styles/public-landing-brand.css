@@ -1,0 +1,108 @@
+/* Shared with the regional service page's approved palette and type scale.
+   The public pages keep their service navigation, photos, forms, and section order. */
+body.landing-brand {
+  --landing-ink: #152e49;
+  --landing-copy: #354e62;
+  --landing-blue: #214776;
+  --landing-tint: #edf3f7;
+  --landing-line: #d4dfe7;
+}
+.landing-brand #main-content .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(42px, 6vw, 85px) max(5%, calc((100% - 1120px) / 2));
+  min-height: 0;
+  background: #f7fafd;
+  color: var(--landing-ink);
+}
+.landing-brand #main-content .hero::before,
+.landing-brand #main-content .hero::after { content: none; }
+.landing-brand #main-content .hero > .assigned-photo--hero {
+  position: static;
+  grid-area: 1 / 2;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 5px;
+  opacity: 1;
+}
+.landing-brand #main-content .hero > .wrap {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-block-size: 0;
+  padding: 0;
+  margin: 0;
+}
+.landing-brand #main-content .hero h1 {
+  font-size: clamp(2.65rem, 4vw, 4.7rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  text-wrap: balance;
+  color: var(--landing-ink);
+}
+.landing-brand #main-content .hero h1 :is(span,em) { color: inherit; white-space: normal; }
+.landing-brand #main-content .hero p.body {
+  margin-block: 20px 0;
+  max-inline-size: 65ch;
+  color: var(--landing-copy);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+.landing-brand #main-content .hero .eyebrow { color: var(--landing-copy); }
+.landing-brand #main-content .section { padding-block: clamp(42px, 6vw, 80px); }
+.landing-brand #main-content .warm { background: var(--landing-tint); }
+.landing-brand #main-content :is(.section,.quiet,.band) h2 {
+  font-size: clamp(2rem, 3.1vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.landing-brand #main-content .scope-item {
+  background: white;
+  border-top: 3px solid #6894b2;
+  padding: clamp(16px, 2vw, 24px);
+}
+.landing-brand #main-content .action {
+  border-radius: 30px;
+  padding: 13px 24px;
+  font-weight: 700;
+}
+.landing-brand #main-content :is(.hero,.section,.quiet) .action:not(.outline) {
+  color: white;
+  background: var(--landing-blue);
+  border-color: var(--landing-blue);
+}
+.landing-brand #main-content .hero .action.outline {
+  color: var(--landing-blue);
+  background: transparent;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.landing-brand #main-content .action:not(.outline):hover { background: #102b4c; color: white; }
+body.landing-brand :is(header,.site-nav) img[src$="aseptaclean-header.webp"] {
+  display: block;
+  width: clamp(180px, 21vw, 260px);
+  max-width: 100%;
+  height: auto;
+}
+body.landing-brand footer:has(img[src$="aseptaclean-footer.webp"]) {
+  background: #142f4d;
+  color: white;
+  padding-block: 42px 18px;
+}
+body.landing-brand footer img[src$="aseptaclean-footer.webp"] { width: 255px; max-width: 100%; height: auto; }
+@media(max-width: 850px) {
+  .landing-brand #main-content .hero { grid-template-columns: 1fr; }
+  .landing-brand #main-content .hero > .wrap { grid-area: 1 / 1; }
+  .landing-brand #main-content .hero > .assigned-photo--hero { grid-area: 2 / 1; max-height: 320px; }
+  .landing-brand #main-content .hero-copy { text-align: center; align-items: center; margin-inline: auto; }
+  .landing-brand #main-content .hero .actions { justify-content: center; }
+}
+@media(max-width: 650px) {
+  body.landing-brand :is(header,.site-nav) img[src$="aseptaclean-header.webp"] { width: clamp(150px, 46vw, 200px); }
+}

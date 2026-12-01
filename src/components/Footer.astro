@@ -1,4 +1,5 @@
 ---
+import LandingBrand from "@components/ac/LandingBrand.astro";
 // Owner-approved 2026-09-03 launch footer: brand/contact plus the four public services,
 // company/action links, and legal/consent utilities. Retained marketing routes are intentionally
 // absent because the footer is a sitewide discovery and crawl surface.
@@ -10,8 +11,8 @@
 import { launchServiceLinks } from "@data/launchArchitecture";
 import { legal, site } from "@data/site";
 
-interface Props { homepage?: boolean; }
-const { homepage = false } = Astro.props;
+interface Props { homepage?: boolean; landingBrand?: boolean; }
+const { homepage = false, landingBrand = false } = Astro.props;
 
 const year = new Date().getFullYear();
 const phoneHref = site.business.phoneUri;
@@ -29,14 +30,14 @@ const termlyConsentEnabled = site.integrations.termly.consentEnabled;
               on decode. Settled rendering is unchanged; the shift is gone.
               I3 — `loading="lazy"`: the footer mark is below the fold on every route, and it was
               the only remaining eagerly-fetched image on an otherwise image-free site. */}
-          <img
+          {landingBrand ? <LandingBrand footer /> : <img
             src={site.business.logoReversedUrl}
             alt={`${site.business.name} — home`}
             width="900"
             height="215"
             loading="lazy"
             decoding="async"
-          />
+          />}
         </a>
         {/* Owner-approved shared business positioning, 2026-09-19. */}
         <p class="foot__tagline">

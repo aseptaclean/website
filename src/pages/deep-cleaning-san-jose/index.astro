@@ -1,4 +1,6 @@
 ---
+import "@styles/public-landing-brand.css";
+import LandingBrand from "@components/ac/LandingBrand.astro";
 // Page-specific owner-approved kit installed from detailed-deep-approved-fragment.html.
 // The canonical route and metadata remain the existing route's values; shared production
 // navigation, consent, analytics and lead handling replace only the mockup's demo behavior.
@@ -33,11 +35,11 @@ const schema = [
 ];
 ---
 
-<BaseLayout title="Detailed Deep Cleaning in San Jose | Aseptaclean" description="Detailed deep cleaning for homes that need more than a standard cleaning checklist — heavy kitchen and bathroom buildup, neglected detail, move-in and move-out resets." canonicalPath="/deep-cleaning-san-jose/" schema={schema} showMobileCta={false} detailedKit>
+<BaseLayout landingBrand title="Detailed Deep Cleaning in San Jose | Aseptaclean" description="Detailed deep cleaning for homes that need more than a standard cleaning checklist — heavy kitchen and bathroom buildup, neglected detail, move-in and move-out resets." canonicalPath="/deep-cleaning-san-jose/" schema={schema} showMobileCta={false} detailedKit>
   <DetailedHeader slot="header" />
   <footer slot="footer">
     <div class="wrap"><div class="footergrid">
-      <div><a class="brand" href="/" aria-label="Aseptaclean — home"><img src={site.business.logoReversedUrl} width="900" height="215" alt="Aseptaclean" /></a><p>Specialty property cleanup.<br />A clear path forward.</p><p><a href={site.business.phoneUri}>Call {site.business.phone}</a></p><p>Available 7 AM–7 PM</p></div>
+      <div><a class="brand" href="/" aria-label="Aseptaclean — home"><LandingBrand footer /></a><p>Specialty property cleanup.<br />A clear path forward.</p><p><a href={site.business.phoneUri}>Call {site.business.phone}</a></p><p>Available 7 AM–7 PM</p></div>
       <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Detailed Deep Cleaning</h3><div class="footlinks"><a href="#detailed-scope">Cleaning Services</a><a href="#detailed-belongings">Surfaces &amp; Belongings</a><a href="#detailed-process">Our Process</a><a href="#detailed-faq">Common Questions</a></div></div>
       <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Get in Touch</h3><div class="footlinks"><a href="#detailed-contact">Request an Assessment</a><a href="#detailed-area">Service Area</a><a href={site.business.phoneUri}>Call {site.business.phone}</a></div></div>
       <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Serving</h3><div class="footlinks"><a href="#detailed-area">South Bay</a><a href="#detailed-area">Peninsula</a></div></div>

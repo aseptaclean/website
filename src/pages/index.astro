@@ -1,4 +1,5 @@
 ---
+import "@styles/public-landing-brand.css";
 // Homepage-only kit v1.2. Wording: kit/01-APPROVED-COPY.md; visual: reference/home-preview.html.
 import BaseLayout from "@layouts/BaseLayout.astro";
 import AcCompactForm from "@components/ac/AcCompactForm.astro";
@@ -30,7 +31,7 @@ const schema = homeKitServices.map((card, index) => ({
   areaServed: site.location.cities.map(name => ({ "@type": "City", name }))
 }));
 ---
-<BaseLayout title="Aseptaclean | Biohazard Remediation & Specialty Property Cleanup"
+<BaseLayout landingBrand title="Aseptaclean | Biohazard Remediation & Specialty Property Cleanup"
  description="Aseptaclean provides biohazard remediation and specialty property cleanup in San Jose and surrounding areas, including trauma, hoarding, and rodent waste cleanup."
  canonicalPath="/" schema={schema} showMobileCta={false} homeKit>
  <HomeHeader slot="header" />

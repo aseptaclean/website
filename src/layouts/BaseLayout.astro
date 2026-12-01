@@ -15,6 +15,7 @@ import "@styles/global.css";
 import interFontUrl from "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 interface Props {
+  landingBrand?: boolean;
   contactKit?: boolean;
   homeKit?: boolean;
   estateKit?: boolean;
@@ -31,6 +32,7 @@ interface Props {
 }
 
 const {
+  landingBrand = false,
   contactKit = false,
   homeKit = false,
   estateKit = false,
@@ -99,7 +101,7 @@ const isHome = Astro.url.pathname === "/";
       structuredDataEnabled={!hiddenFromLaunch}
     />
   </head>
-  <body id={contactKit ? "ac-contact-page" : detailedKit ? "ac-detailed" : extremeKit ? "ac-extreme" : traumaKit ? "ac-trauma" : hoardingKit ? "ac-hoarding" : estateKit ? "ac-estate" : homeKit ? "ac-home-locked-mockup" : undefined} class:list={{ "has-mobile-cta": showMobileCta, "ac-site": true, "ac-home": isHome }}>
+  <body id={contactKit ? "ac-contact-page" : detailedKit ? "ac-detailed" : extremeKit ? "ac-extreme" : traumaKit ? "ac-trauma" : hoardingKit ? "ac-hoarding" : estateKit ? "ac-estate" : homeKit ? "ac-home-locked-mockup" : undefined} class:list={{ "has-mobile-cta": showMobileCta, "landing-brand": landingBrand, "ac-site": true, "ac-home": isHome }}>
     {/* ac-site (on this <body>) — docs/ASEPTACLEAN-DESIGN-SPEC.md §7/§12.4: the read-only DOM
         measurement helper requires a `.ac-site` root to exist. Added as a marker class alongside
         the site's existing layout classes rather than loading the spec's parallel CSS block
@@ -122,7 +124,7 @@ const isHome = Astro.url.pathname === "/";
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <slot name="footer"><Footer homepage={isHome} /></slot>
+    <slot name="footer"><Footer homepage={isHome} landingBrand={landingBrand} /></slot>
     {showMobileCta && <MobileCTA />}
     <Analytics />
   </body>
