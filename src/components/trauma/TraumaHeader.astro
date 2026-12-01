@@ -1,4 +1,5 @@
 ---
+import LandingBrand from "@components/ac/LandingBrand.astro";
 import { site } from '@data/site';
 import ServiceDisclosure from '@components/ServiceDisclosure.astro';
 import TraumaIcon from './TraumaIcon.astro';
@@ -11,7 +12,7 @@ const links = [
 <div class="utility"><div class="wrap"><span>Specialty property cleanup · South Bay &amp; Peninsula</span><span>Available 7 AM–7 PM</span></div></div>
 <header class="trauma-kit-header">
  <div class="wrap navrow">
-  <a class="brand" href="/" aria-label="Aseptaclean — home"><img src={site.business.logoUrl} width="900" height="215" alt="Aseptaclean" /></a>
+  <a class="brand" href="/" aria-label="Aseptaclean — home"><LandingBrand /></a>
   <nav aria-label="Main navigation">
    <div class="service-nav"><ServiceDisclosure id="trauma-desktop" /></div>
    {links.map(link => <a href={link.href}>{link.label}</a>)}

@@ -1,0 +1,12 @@
+---
+interface Props { footer?: boolean }
+const { footer = false } = Astro.props;
+---
+<img
+  src={footer ? "/assets/brand/aseptaclean-footer.webp" : "/assets/brand/aseptaclean-header.webp"}
+  width="2048"
+  height={footer ? 684 : 682}
+  alt="AseptaClean — Biohazard &amp; Hoarding Cleanup"
+  loading={footer ? "lazy" : "eager"}
+  decoding="async"
+/>
