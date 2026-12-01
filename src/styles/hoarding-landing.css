@@ -1,0 +1,120 @@
+/* Approved landing page styles, scoped to the regional service page. */
+#ac-hoarding #service-copy { --ink:#152e49; --blue:#214776; --line:#d4dfe7; --tint:#edf3f7; font:16px/1.55 "Inter Variable",Arial,sans-serif; color:var(--ink)}
+#ac-hoarding #service-copy * { box-sizing:border-box}
+#ac-hoarding #service-copy img { display:block; max-width:100%}
+#ac-hoarding #service-copy a { color:var(--blue)}
+#ac-hoarding #service-copy .hc-container,#ac-hoarding #service-copy .hc-wrap { width:min(1120px,90%); margin:auto}
+#ac-hoarding #service-copy h1,#ac-hoarding #service-copy h2,#ac-hoarding #service-copy h3,#ac-hoarding #service-copy p,#ac-hoarding #service-copy blockquote,#ac-hoarding #service-copy dl,#ac-hoarding #service-copy dd { margin:0}
+#ac-hoarding #service-copy h1,#ac-hoarding #service-copy h2,#ac-hoarding #service-copy h3 { line-height:1.08; letter-spacing:-.045em; text-wrap:balance}
+#ac-hoarding #service-copy h1 { font-size:clamp(2.65rem,4vw,4.7rem); font-weight:800}
+#ac-hoarding #service-copy h2 { font-size:clamp(2rem,3.1vw,3rem)}
+#ac-hoarding #service-copy h3 { font-size:1.35rem}
+#ac-hoarding #service-copy p { color:#354e62}
+#ac-hoarding #service-copy :focus-visible { outline:3px solid #bd7722; outline-offset:3px}
+#ac-hoarding #service-copy .hc-opening { background:var(--tint); padding:38px 0}
+#ac-hoarding #service-copy .hc-hero-grid { display:grid; grid-template-columns:1fr 2.2fr 1fr; gap:clamp(14px,3vw,48px); align-items:center; text-align:center}
+#ac-hoarding #service-copy .hc-overline { font-size:.85rem; text-transform:uppercase; font-weight:730; letter-spacing:.12em; margin:0 0 10px}
+#ac-hoarding #service-copy .hc-hero-grid h1+p { margin:17px auto; max-width:45ch; font-size:1.1rem}
+#ac-hoarding #service-copy .hc-btn { display:inline-block; margin-top:8px; background:var(--blue); color:#fff; border-radius:30px; padding:13px 24px; text-decoration:none; font-weight:700}
+#ac-hoarding #service-copy .hc-btn:hover { background:#102b4c}
+#ac-hoarding #service-copy .hc-proof { display:grid; grid-template-columns:repeat(3,1fr); padding:28px 0; gap:25px}
+#ac-hoarding #service-copy .hc-proof strong { padding:4px 12px; border-left:3px solid #6894b2}
+#ac-hoarding #service-copy .hc-stars { color:#895f1c; letter-spacing:2px}
+#ac-hoarding #service-copy .hc-faq h2 { text-align:center; margin-bottom:32px}
+#ac-hoarding #service-copy .hc-faq { max-width:800px}
+#ac-hoarding #service-copy details { border-bottom:1px solid var(--line)}
+#ac-hoarding #service-copy summary { display:flex; justify-content:space-between; gap:15px; cursor:pointer; font-weight:650; padding:16px 0; list-style:none}
+#ac-hoarding #service-copy summary::-webkit-details-marker { display:none}
+#ac-hoarding #service-copy summary:after { content:'+'}
+#ac-hoarding #service-copy details[open] summary:after { content:'−'}
+#ac-hoarding #service-copy details p { padding-bottom:17px}
+
+@media(max-width:800px) { #ac-hoarding #service-copy .hc-hero-grid { grid-template-columns:1fr}
+#ac-hoarding #service-copy .hc-opening { padding-block:32px}
+#ac-hoarding #service-copy .hc-hero-grid h1 { max-width:18ch; margin:auto}
+#ac-hoarding #service-copy .hc-proof { gap:12px}
+#ac-hoarding #service-copy .hc-proof strong { font-size:.94rem}
+}
+
+@media(max-width:540px) { #ac-hoarding #service-copy .hc-proof { grid-template-columns:1fr; gap:7px; padding-block:20px}
+#ac-hoarding #service-copy .hc-proof strong { padding-block:0}
+}
+
+#ac-hoarding #service-copy .hc-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px}
+#ac-hoarding #service-copy .hc-phone,#ac-hoarding #service-copy .hc-endcall { font-weight:650}
+#ac-hoarding #service-copy .hc-review { max-width:770px; text-align:center; padding:42px 0 64px}
+#ac-hoarding #service-copy .hc-review h2 { font-size:clamp(1.65rem,3vw,2.3rem)}
+#ac-hoarding #service-copy .hc-review .hc-stars { margin:14px 0 8px}
+#ac-hoarding #service-copy .hc-review blockquote { font:1.28rem/1.55 Georgia,serif}
+#ac-hoarding #service-copy .hc-review .hc-by { margin-top:10px}
+
+#ac-hoarding #service-copy .hc-wash { background:var(--tint)}
+#ac-hoarding #service-copy .hc-split,#ac-hoarding #service-copy .hc-closer { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(28px,5vw,74px)}
+#ac-hoarding #service-copy .hc-split,#ac-hoarding #service-copy .hc-pad { padding-block:clamp(42px,6vw,80px)}
+#ac-hoarding #service-copy .hc-split img { width:100%; height:clamp(280px,30vw,430px); object-fit:cover; border-radius:5px}
+#ac-hoarding #service-copy .hc-split p,#ac-hoarding #service-copy .hc-closer p { margin:16px 0}
+#ac-hoarding #service-copy .hc-pad h2 { max-width:30ch; margin-inline:auto; text-align:center}
+#ac-hoarding #service-copy .hc-cards,#ac-hoarding #service-copy .hc-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:23px; margin:32px 0}
+#ac-hoarding #service-copy .hc-cards article { background:white; border-top:3px solid #6894b2; padding:24px}
+#ac-hoarding #service-copy .hc-cards p,#ac-hoarding #service-copy .hc-steps p { margin-top:10px}
+#ac-hoarding #service-copy .hc-steps { list-style:none; counter-reset:step; padding:0}
+#ac-hoarding #service-copy .hc-steps li { counter-increment:step; border-top:1px solid var(--line); padding-top:12px}
+#ac-hoarding #service-copy .hc-steps li:before { content:counter(step) '.'; color:var(--blue); display:block; font-weight:750; margin-bottom:10px}
+#ac-hoarding #service-copy .hc-pad>.hc-wrap>.hc-btn,#ac-hoarding #service-copy .hc-steps+.hc-btn { display:table; margin:20px auto 0}
+#ac-hoarding #service-copy .hc-faq h2 { margin-bottom:28px}
+#ac-hoarding #service-copy .hc-faq .hc-btn { margin-top:22px}
+#ac-hoarding #service-copy .hc-closer h2 { text-align:left}
+#ac-hoarding #service-copy .hc-endbox { background:var(--tint); padding:28px}
+#ac-hoarding #service-copy .hc-endbox ul { padding:0; list-style:none}
+#ac-hoarding #service-copy .hc-endbox li { margin:8px 0}
+#ac-hoarding #service-copy .hc-endbox li:before { content:'✓ '; color:var(--blue)}
+#ac-hoarding #service-copy .hc-endcall,#ac-hoarding #service-copy .hc-endbox small { display:block; margin-top:12px}
+
+@media(max-width:800px) { #ac-hoarding #service-copy .hc-split,#ac-hoarding #service-copy .hc-closer { grid-template-columns:1fr}
+#ac-hoarding #service-copy .hc-split img { height:250px}
+#ac-hoarding #service-copy .hc-cards { grid-template-columns:1fr 1fr}
+#ac-hoarding #service-copy .hc-reverse img { order:-1}
+}
+
+@media(max-width:580px) { #ac-hoarding #service-copy .hc-cards,#ac-hoarding #service-copy .hc-steps { grid-template-columns:1fr}
+#ac-hoarding #service-copy .hc-cards,#ac-hoarding #service-copy .hc-steps { gap:15px}
+#ac-hoarding #service-copy .hc-review { padding-block:32px 40px}
+#ac-hoarding #service-copy .hc-review blockquote { font-size:1.1rem}
+#ac-hoarding #service-copy .hc-actions .hc-phone { padding:8px}
+}
+#ac-hoarding #service-copy .hc-opening { background:#f7fafd; padding-block:clamp(42px,6vw,85px)}
+#ac-hoarding #service-copy .hc-opening .hc-hero-grid { display:block}
+#ac-hoarding #service-copy .hc-opening h1 { max-width:24ch; margin-inline:auto}
+#ac-hoarding #service-copy .hc-opening h1+p { max-width:65ch; margin:20px auto}
+#ac-hoarding #service-copy .hc-opening .hc-actions { gap:20px}
+
+@media(max-width:650px) { #ac-hoarding #service-copy .hc-opening .hc-actions { gap:10px}
+}
+
+
+#ac-hoarding #service-copy .hc-opening .hc-overline { text-transform:none}
+
+#ac-hoarding .regional-header {
+  background: #fff;
+  border-bottom: 1px solid #dce7ef;
+}
+#ac-hoarding .regional-header .brand img {
+  width: clamp(180px, 21vw, 260px);
+  max-width: none;
+  height: auto;
+}
+#ac-hoarding #regional-footer {
+  background: #142f4d;
+  padding: 42px 0 18px;
+}
+#ac-hoarding #regional-footer .brand img {
+  width: 255px;
+  max-width: 100%;
+  height: auto;
+}
+#ac-hoarding #regional-footer .legal {
+  border-color: #50667a;
+}
+@media (max-width: 650px) {
+  #ac-hoarding .regional-header .brand img { width: clamp(150px, 46vw, 200px); }
+}
