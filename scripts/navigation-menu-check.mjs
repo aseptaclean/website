@@ -7,7 +7,7 @@ const outputDir = process.env.QA_OUTPUT_DIR || "output/navigation-qa";
 
 const publicRoutes = [
   "/",
-  "/hoarding-cleanup-san-jose/",
+  "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
   "/extreme-cleaning-san-jose/",
   "/deep-cleaning-san-jose/",
   "/crime-scene-trauma-cleanup-san-jose/",
@@ -27,7 +27,7 @@ const campaignRoutes = [
 ];
 
 const expectedServices = [
-  ["Hoarding Cleanup", "/hoarding-cleanup-san-jose/"],
+  ["Hoarding Cleanup", "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"],
   ["Extreme Cleaning", "/extreme-cleaning-san-jose/"],
   ["Detailed Deep Cleaning", "/deep-cleaning-san-jose/"],
   ["Crime Scene & Trauma", "/crime-scene-trauma-cleanup-san-jose/"],

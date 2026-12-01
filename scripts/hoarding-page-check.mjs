@@ -1,4 +1,4 @@
-// HOARDING CLEANUP PAGE verification — /hoarding-cleanup-san-jose/.
+// HOARDING CLEANUP PAGE verification — /hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/.
 //
 // Built 2026-08-26 for the gold-standard service-page rebuild (docs/30-WEBSITE-MASTER-SPEC.md
 // §20, §20A, §21). Measures the route against the OLD/NEW audit table the task requires, runs
@@ -16,7 +16,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 const BASE = process.env.BASE_URL || "http://localhost:4321";
-const ROUTE = process.env.ROUTE || "/hoarding-cleanup-san-jose/";
+const ROUTE = process.env.ROUTE || "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/";
 const LABEL = process.env.LABEL || "rebuild";
 const OUT = path.join("artifacts/hoarding-page", LABEL);
 

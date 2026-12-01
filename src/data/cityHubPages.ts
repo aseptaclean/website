@@ -42,7 +42,7 @@ const featuredServices = [
     name: "Hoarding Cleanup",
     description:
       "Decision-led clearing and cleanup with uncertain items held for review rather than automatically discarded.",
-    parentHref: "/hoarding-cleanup-san-jose/"
+    parentHref: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"
   },
   {
     service: "estate-cleanout",

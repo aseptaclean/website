@@ -781,7 +781,7 @@ export const serviceOneLiners: Record<string, string> = {
   "/rodent-dropping-cleanup-san-jose/": "Contained interior areas",
   "/pigeon-dropping-cleanup-san-jose/": "Accessible exterior surfaces",
   "/property-cleanouts-san-jose/": "Full-contents clearing under one scope",
-  "/hoarding-cleanup-san-jose/": "Sorted, approved, documented",
+  "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/": "Sorted, approved, documented",
   "/estate-cleanout-san-jose/": "Heirs, executors, real deadlines",
   // 2026-08-21: was "Approved, lawful disposal", which reads as a disposal service Aseptaclean
   // performs. Kept in step with the same label's `note` in megaNav (src/data/site.ts).

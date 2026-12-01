@@ -11,7 +11,7 @@
 import { chromium } from "playwright-core";
 
 const BASE = process.env.BASE_URL || "http://localhost:4321";
-const ROUTE = "/hoarding-cleanup-san-jose/";
+const ROUTE = "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/";
 const chromePath =
   process.env.CHROME_PATH ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";

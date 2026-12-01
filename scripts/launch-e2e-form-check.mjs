@@ -67,8 +67,8 @@ const SURFACES = [
   },
   {
     key: "service-page",
-    label: "Service page (/hoarding-cleanup-san-jose/)",
-    url: "/hoarding-cleanup-san-jose/",
+    label: "Service page (/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/)",
+    url: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
     formSelector: "#service-form",
     formId: "service-form",
     type: "A",

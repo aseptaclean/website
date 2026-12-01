@@ -1,0 +1,124 @@
+---
+// Public hoarding service page only. Keep the separate campaign route outside this file.
+import BaseLayout from '@layouts/BaseLayout.astro';
+import AssignedPhoto from '@components/ac/AssignedPhoto.astro';
+import AcCompactForm from '@components/ac/AcCompactForm.astro';
+import HoardingHeader from '@components/hoarding/HoardingHeader.astro';
+import HoardingIcon from '@components/hoarding/HoardingIcon.astro';
+import { site, legal } from '@data/site';
+import hoardingBedroom from '../../assets/aseptaclean/public-pages/hoarding-service/02-hoarding-service-full-bedroom.webp';
+import cleaningPhoto from '../../assets/aseptaclean/detailed-deep-cleaning-kitchen.png';
+import '@styles/hoarding-service-kit.css';
+import '@styles/hero-consistency.css';
+import '@styles/assigned-photos.css';
+import '@styles/public-page-rhythm.css';
+
+const faq = [
+  [
+    "How much does hoarding cleanup cost?",
+    "Projects range from $2,500 to $30,000+. The price depends on how much we need to sort and haul away, how easy it is to reach each room, and how much cleaning the home needs. The walkthrough is free. You’ll get a written price before you book."
+  ],
+  [
+    "Do I need to sort through the house before you come?",
+    "No. You can leave the home as it is. If there’s something you want us to look for, like a set of keys or family papers, tell us what you know. You don’t have to know exactly where it is."
+  ],
+  [
+    "Can you do the cleanup if I live out of town?",
+    "Yes. Someone you trust can let us in, or we can use a lockbox you set up. We’ll go over the plan with you by phone before the work starts and send photos of the finished rooms."
+  ],
+  [
+    "What if my family still wants to go through some things?",
+    "We can leave a piece of furniture, a closet, or a whole room alone. Tell us which parts of the home your family is ready to clear. We’ll write that down so the crew knows where to work."
+  ],
+  [
+    "Can you clean up blood, feces, or animal waste?",
+    "Yes. We handle blood, feces, urine, pet waste, and rodent droppings. If we find a mess we couldn’t see during the walkthrough and it needs work outside your plan, we’ll explain the cost and ask you before we do that work."
+  ],
+  [
+    "What if I need the home cleared by a certain date?",
+    "Tell us your deadline when you reach out. Once we’ve seen the home, we can tell you how long the work should take and whether we can finish by that date."
+  ]
+] as const;
+const counties = ['Santa Clara', 'San Mateo', 'Marin', 'Santa Cruz', 'Monterey'];
+const schema = [
+  { '@type': 'Service', name: 'Hoarding Cleanup in the Bay Area', serviceType: 'Hoarding cleanup', provider: { '@id': new URL('/#business', site.urls.site).href }, areaServed: counties.map(county => ({ '@type': 'AdministrativeArea', name: county + ' County, California' })) },
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.urls.home }, { '@type': 'ListItem', position: 2, name: 'Hoarding Cleanup', item: new URL('/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/', site.urls.site).href }] },
+  { '@type': 'FAQPage', mainEntity: faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }
+];
+---
+<BaseLayout title="Hoarding Cleanup in the Bay Area | Aseptaclean" description="Get help clearing and cleaning a Bay Area home, even if you live far away. Tell us what to keep and get a written cleanup plan and price before you book." canonicalPath="/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" schema={schema} showMobileCta={false} hoardingKit>
+<HoardingHeader slot="header" region="Bay Area" />
+<footer slot="footer"><div class="wrap"><div class="footergrid"><div><a class="brand" href="/"><img src={site.business.logoReversedUrl} width="900" height="215" alt="Aseptaclean" /></a><p>Specialized property cleanup.<br/>A clear path forward.</p><p><a href={site.business.phoneUri}>Call {site.business.phone}</a></p></div><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-9">Hoarding Cleanup</h3><div class="footlinks"><a href="#hoarding-scope">Cleanup Services</a><a href="#hoarding-belongings">Belongings &amp; Contents</a><a href="#hoarding-process">Our Process</a><a href="#hoarding-pricing">Your Quote</a></div></div><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-9">Get in Touch</h3><div class="footlinks"><a href="#hoarding-contact">Request an Assessment</a><a href="#hoarding-faq">Common Questions</a><a href={site.business.phoneUri}>Call {site.business.phone}</a></div></div><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-9">Serving</h3><div class="footlinks"><a href="#hoarding-area">Counties we serve</a></div></div></div><div class="legal"><span>© 2026 Aseptaclean. All rights reserved.</span><div class="legal-links"><a href={site.urls.privacyPolicy}>Privacy Policy</a><a href={site.urls.terms}>Terms &amp; Conditions</a><a href={site.urls.cookiePolicy}>Cookie Policy</a><button class="termly-display-preferences" type="button">Cookie Preferences</button></div></div></div><div class="wrap legal-notes"><p data-nosnippet>{legal.scopeDisclaimer}</p><p data-nosnippet>Disposal and transport are handled by a City-authorized hauler engaged for the project.</p><p data-nosnippet>Aseptaclean may clean accepted conditions left behind after an appropriately licensed pest operator has confirmed the active pest issue is resolved. Aseptaclean does not inspect for, identify, exclude, trap, or treat pests.</p><p data-nosnippet>Cleaning only — not a decontamination, sterilization, or health-safety determination.</p></div></footer>
+
+<div id="service-copy">
+<section id="hoarding-top" class="hc-opening"><div class="hc-container hc-hero-grid"><div><p class="hc-overline">Hoarding Cleanup in the Bay Area</p><h1>Get the whole home cleared and cleaned without having to manage the job yourself.</h1><p>Had enough of dealing with the house? Tell our owner what you want to keep. He’ll take it from there with one crew to sort through the rooms, haul out what can go, and clean up while you’re away.</p><div class="hc-actions"><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a> <a class="hc-phone" href="tel:+14087857588">Call (408) 785-7588</a></div></div></div></section>
+<section class="hc-proof hc-container" aria-label="What you can expect"><strong>✓ A cleanup plan for your home</strong><strong>✓ One crew from start to finish</strong><strong>✓ Photos when the job is done</strong></section>
+<section class="hc-review hc-wrap" aria-label="Google review"><h2>I especially appreciated how easy he made everything.</h2><p class="hc-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“I wasn’t able to be there in person, but he and his team handled the work without needing much involvement from me. The quality of the cleaning was excellent, and the whole experience was much less stressful than I anticipated.”</blockquote><p class="hc-by">— Google review</p></section>
+<div class="hc-wash"><section id="hoarding-belongings" class="hc-wrap hc-split"><AssignedPhoto src={hoardingBedroom} alt="Bedroom filled with clothes and household belongings." /><div><h2>You don’t have to get the house ready for us.</h2><p>When you’re the one sorting each room, booking a pickup, and finding someone to clean afterward, the job is still yours. You can hand it over sooner.</p><p>Show us what you want to keep and what we can clear. We’ll put your instructions in writing. One crew will sort through the rooms, haul things away, and clean without you having to be there. We’ll send photos when the work is done.</p><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a></div></section></div>
+<section id="work" class="hc-wrap hc-split hc-reverse"><div><h2>One crew to clear the home and clean what’s underneath.</h2><p>We set aside what you want to keep, haul out what can go, and clean the rooms we clear. If there’s blood, feces, urine, pet waste, or rodent droppings, we can clean that up, too.</p><p>Before we start, you’ll get a written plan that shows what we’ll do and what it will cost. If we find a mess we couldn’t see at first, we’ll show you what we found and give you a price. You decide before we do the extra work.</p><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a></div><AssignedPhoto src={cleaningPhoto} alt="Kitchen cleaning detail." /></section>
+<section id="hoarding-scope" class="hc-wash hc-pad"><div class="hc-wrap"><h2>You can leave the whole cleanup to one crew</h2><div class="hc-cards" id="services">
+<article><h3>Can’t make it to the house?</h3><p>If someone can meet us there, they can let us in. If the house has a lockbox, we can use that, too. We’ll take a look, then call you to talk through what you’d like us to do.</p></article>
+<article><h3>Know what’s included before you book</h3><p>We’ll give you a written plan that says which rooms we’ll clear, what we’ll clean, and what it will cost. If we find extra work, we’ll check with you on the price before we do it.</p></article>
+<article><h3>Tell us what you want to keep</h3><p>You may know there are family photos or important papers in the house, even if you’re not sure where. Tell us what to look for. We’ll set aside what we find in a spot you choose.</p></article>
+<article><h3>One crew handles the hauling and cleaning</h3><p>Once we’ve sorted through the belongings and hauled out what can go, we stay to clean. You won’t have to book a second crew or come back to let the cleaners in.</p></article>
+<article><h3>We can clean up blood and waste, too</h3><p>Some messes only come into view once a room is clear. If there’s blood, feces, urine, pet waste, or rodent droppings, we can handle that part of the cleanup, too.</p></article>
+<article><h3>See how we left each room</h3><p>When we’re done, we’ll send you photos of the rooms we worked on. You can see how the home looks without making another trip.</p></article></div><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a></div></section>
+<section id="first-call" class="hc-wrap hc-pad"><h2>Get the home cleared and cleaned in 3 steps</h2><ol id="hoarding-process" class="hc-steps">
+<li><h3>Set up a free walkthrough</h3><p>Call or fill out the form. We’ll find a time to see the home. If you can’t be there, someone can let us in, or we can use a lockbox.</p></li>
+<li><h3>See the plan and price before you book</h3><p>Tell us what you want to keep and which rooms need work. We’ll write down what we’ll remove, what we’ll clean, and what it will cost. Once you’re ready, we’ll set a date.</p></li>
+<li><h3>Leave the cleanup to us</h3><p>On the day of the job, we’ll set aside what you asked us to keep, haul out what can go, and clean the rooms in your plan. You can be away while we work. We’ll send photos when we’re done.</p></li></ol><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a></section>
+<section id="hoarding-faq" class="hc-wash hc-pad"><div class="hc-wrap hc-faq" id="questions"><h2>Questions about hoarding cleanup</h2><div id="hoarding-pricing">
+<details id="cost" open><summary>How much does hoarding cleanup cost?</summary><p>Projects range from $2,500 to $30,000+. The price depends on how much we need to sort and haul away, how easy it is to reach each room, and how much cleaning the home needs. The walkthrough is free. You’ll get a written price before you book.</p></details>
+<details><summary>Do I need to sort through the house before you come?</summary><p>No. You can leave the home as it is. If there’s something you want us to look for, like a set of keys or family papers, tell us what you know. You don’t have to know exactly where it is.</p></details>
+<details><summary>Can you do the cleanup if I live out of town?</summary><p>Yes. Someone you trust can let us in, or we can use a lockbox you set up. We’ll go over the plan with you by phone before the work starts and send photos of the finished rooms.</p></details>
+<details><summary>What if my family still wants to go through some things?</summary><p>We can leave a piece of furniture, a closet, or a whole room alone. Tell us which parts of the home your family is ready to clear. We’ll write that down so the crew knows where to work.</p></details>
+<details><summary>Can you clean up blood, feces, or animal waste?</summary><p>Yes. We handle blood, feces, urine, pet waste, and rodent droppings. If we find a mess we couldn’t see during the walkthrough and it needs work outside your plan, we’ll explain the cost and ask you before we do that work.</p></details>
+<details><summary>What if I need the home cleared by a certain date?</summary><p>Tell us your deadline when you reach out. Once we’ve seen the home, we can tell you how long the work should take and whether we can finish by that date.</p></details><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a></div></div></section>
+<section class="hc-wrap hc-closer hc-pad"><div><h2>Before you spend another weekend at the house, find out what it would take to clear it.</h2><p>Leave the home as it is. We’ll take a look, talk through what you want to keep, and give you a written plan and price. If you have a date in mind, tell us. We’ll let you know what we can finish by then.</p></div><div class="hc-endbox"><ul><li>You choose what stays.</li><li>One crew handles the sorting, hauling, and cleaning.</li><li>You can be away and see the finished rooms in photos.</li></ul><a class="hc-btn" href="#hoarding-contact">Request a Free Walkthrough</a> <a class="hc-endcall" href="tel:+14087857588">Or call (408) 785-7588.</a><small>You decide whether to book after you see the plan and price.</small></div></section>
+</div>
+<section class="section" id="hoarding-contact"><div class="wrap"><div class="formwrap"><p class="eyebrow">Contact Aseptaclean</p><h2 id="hoarding-form-title" class="center ac-type-hoarding-1">Tell us about the property.</h2><p>Start with the rooms that need attention, anything we should look for or leave alone, and any date you’re working toward. Photos are optional. A room overview is enough to start. Please keep personal documents out of the picture.</p><AcCompactForm formId="service-form" entryRoute="/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/#service-form" preselectRoute="/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" tone="light" headingId="hoarding-form-title" kit hoardingKit /></div></div></section>
+<section class="section warm" id="hoarding-area"><div class="wrap coverage"><div><p class="eyebrow">Service area</p><h2 class="ac-type-hoarding-1">Counties we serve</h2><p>Live somewhere else? Give us the ZIP code of the home you need cleared. We can plan the work with you by phone.</p></div><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-7">Bay Area</h3><ul>{counties.slice(0, 3).map(county => <li>{county} County</li>)}</ul></div><div><h3 class="ac-type-hoarding-2 ac-type-hoarding-7">Central Coast</h3><ul>{counties.slice(3).map(county => <li>{county} County</li>)}</ul></div></div></section>
+</BaseLayout>
+<script>
+const root=document.getElementById('ac-hoarding');
+root?.querySelectorAll<HTMLAnchorElement>('a[href="#hoarding-contact"]').forEach(link=>link.addEventListener('click',(event)=>{event.preventDefault();document.getElementById('hoarding-contact')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});document.querySelector<HTMLInputElement>('#service-form-name')?.focus({preventScroll:true});}));
+</script>
+
+<style>
+  #service-copy { --tint: #f3f8fb; --navy: #183f66; color: #152e49; }
+  #service-copy :is(.hc-wrap,.hc-container) { width: min(1120px,90%); margin-inline: auto; }
+  #service-copy :is(h1,h2,h3,p,blockquote) { margin: 0; }
+  #service-copy :is(h1,h2,h3) { text-wrap: balance; line-height: 1.12; }
+  #service-copy h1 { max-width: 24ch; margin-inline: auto; font-size: clamp(2.25rem,4.2vw,4rem); }
+  #service-copy h2 { font-size: clamp(1.75rem,3.2vw,2.75rem); }
+  #service-copy h3 { font-size: 1.25rem; }
+  #service-copy p { line-height: 1.55; }
+  .hc-opening,.hc-wash,.hc-endbox { background: var(--tint); }
+  .hc-opening,.hc-pad,.hc-split { padding-block: clamp(2.5rem,5vw,5rem); }
+  .hc-opening,.hc-proof,.hc-review { text-align: center; }
+  #service-copy .hc-overline { margin-bottom: 1rem; font-weight: 700; }
+  #service-copy h1+p { max-width: 64ch; margin: 1.25rem auto; font-size: 1.12rem; }
+  .hc-actions,.hc-proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 2rem; }
+  .hc-proof { padding-block: 2rem; }
+  #service-copy .hc-btn { display: inline-block; padding: .8rem 1.4rem; margin-block: .6rem; color: white; background: var(--navy); border-radius: 2rem; font-weight: 700; text-decoration: none; }
+  .hc-phone,.hc-endcall { color: var(--navy); font-weight: 650; }
+  #service-copy .hc-review { max-width: 760px; padding-block: 2rem 4rem; }
+  #service-copy .hc-stars { color: #815800; margin: .85rem auto; }
+  #service-copy blockquote { margin-bottom: 1rem; font-size: 1.18rem; }
+  .hc-split,.hc-closer { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; gap: clamp(2rem,5vw,5rem); }
+  .hc-split :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  #service-copy :is(.hc-split,.hc-closer) p { margin-block: 1rem; }
+  .hc-cards,.hc-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-block: 2rem; }
+  .hc-cards article,.hc-endbox { padding: 1.5rem; }
+  .hc-cards article { background: white; border-top: 3px solid #7196ae; }
+  #service-copy :is(.hc-cards,.hc-steps) p { margin-top: .75rem; }
+  .hc-steps { padding-left: 1.5rem; }
+  .hc-steps li { padding-right: 1rem; }
+  #service-copy .hc-faq { max-width: 840px; }
+  .hc-faq details { border-bottom: 1px solid #c6d5df; }
+  .hc-faq summary { padding-block: 1rem; font-weight: 700; cursor: pointer; }
+  .hc-faq details p { padding-bottom: 1rem; }
+  .hc-endbox :is(small,.hc-endcall) { display: block; margin-block: .75rem; }
+  @media(max-width: 800px) { .hc-split,.hc-closer { grid-template-columns: 1fr; } .hc-cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+  @media(max-width: 600px) { .hc-cards,.hc-steps { grid-template-columns: 1fr; } .hc-proof { flex-direction: column; align-items: start; text-align: left; } }
+</style>

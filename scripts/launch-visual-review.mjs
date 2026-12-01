@@ -16,7 +16,7 @@ const chromePath =
 const ROUTES = [
   { path: "/", label: "home" },
   { path: "/services/", label: "services-hub" },
-  { path: "/hoarding-cleanup-san-jose/", label: "svc-hoarding" },
+  { path: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/", label: "svc-hoarding" },
   { path: "/extreme-cleaning-san-jose/", label: "svc-extreme" },
   { path: "/deep-cleaning-san-jose/", label: "svc-deep-cleaning" },
   { path: "/crime-scene-trauma-cleanup-san-jose/", label: "svc-trauma" },

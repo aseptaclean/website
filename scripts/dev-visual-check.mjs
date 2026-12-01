@@ -14,7 +14,7 @@ const targets = [
   { path: "/deep-cleaning-san-jose/", label: "deep-cleaning" },
   { path: "/extreme-cleaning-san-jose/", label: "extreme-cleaning" },
   { path: "/rodent-dropping-cleanup-san-jose/", label: "rodent" },
-  { path: "/hoarding-cleanup-san-jose/", label: "hoarding" }
+  { path: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/", label: "hoarding" }
 ];
 
 const widths = [

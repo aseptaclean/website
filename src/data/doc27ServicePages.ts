@@ -366,7 +366,7 @@ export const extremeCleaningPage: Doc27ServicePage = {
   // Whether animal-waste may be advertised from an indexable page is an owner/COI call, not
   // a copy call; restore the doc 27 set once §21 clears.
   related: [
-    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" },
+    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
     { label: "Estate Cleanouts", href: "/estate-cleanout-san-jose/" },
     { label: "Crime Scene & Trauma Cleanup", href: "/crime-scene-trauma-cleanup-san-jose/" }
   ]
@@ -429,7 +429,7 @@ export const crimeScenePage: Doc27ServicePage = {
   ],
   related: [
     { label: "Severe Property Cleanup", href: "/extreme-cleaning-san-jose/" },
-    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" }
+    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" }
   ]
 } as const;
 
@@ -649,13 +649,13 @@ export const propertyCleanoutsPage: Doc27ServicePage = {
   ],
   related: [
     { label: "Estate Cleanouts", href: "/estate-cleanout-san-jose/" },
-    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" },
+    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
     { label: "Debris Removal", href: "/debris-removal-san-jose/" }
   ]
 } as const;
 
 export const hoardingPage: Doc27ServicePage = {
-  slug: "/hoarding-cleanup-san-jose/",
+  slug: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
   gate: null,
   complianceClause: null,
   indexable: true,
@@ -796,7 +796,7 @@ export const estatePage: Doc27ServicePage = {
   related: [
     { label: "Debris Removal", href: "/debris-removal-san-jose/" },
     { label: "Move-In & Move-Out Cleaning", href: "/move-out-cleaning-san-jose/" },
-    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" }
+    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" }
   ],
   // docs/19-SYSTEM-AND-SITEMAP.md §2 linking rules name this link explicitly: "Checklist ←
   // estate page + footer + every letter." It was the one specified inbound link the build never
@@ -887,7 +887,7 @@ export const debrisRemovalPage: Doc27ServicePage = {
   // (route-audit failure mode #2). Restore doc 27 §14.4's set when those two are promoted.
   related: [
     { label: "Estate Cleanouts", href: "/estate-cleanout-san-jose/" },
-    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" },
+    { label: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
     { label: "Complex Property Cleanup", href: "/property-clearing/" }
   ]
 } as const;
