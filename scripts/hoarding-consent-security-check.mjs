@@ -42,7 +42,7 @@ const state = (page) => page.evaluate(() => ({
   sessionStorage: Object.keys(sessionStorage)
 }));
 
-const assessment = (page) => page.locator('a.btn[href="https://aseptaclean.com/contact/"]').first();
+const assessment = (page) => page.locator('a.btn[href="https://aseptaclean.com/contact/#contact-form"]').first();
 const preventNavigation = (page) => page.evaluate(() => {
   window.addEventListener("click", (event) => {
     if (event.target?.closest?.("a")) event.preventDefault();
@@ -56,7 +56,7 @@ const preventNavigation = (page) => page.evaluate(() => {
   record("fresh visit sends no optional Google or Cloudflare beacon request", run.google.length === 0, run.google);
   record("fresh visit starts analytics and advertising denied", current.gate?.analytics === false && current.gate?.advertising === false, current.gate);
   record("fresh visit exposes no site event queue", !current.dataLayer.some((item) => item?.event === "handoff_plan_click"), current.dataLayer);
-  record("fresh visit keeps assessment and phone links usable", await assessment(run.page).getAttribute("href") === "https://aseptaclean.com/contact/" && await run.page.locator('a[href="tel:+14087857588"]').count() > 0);
+  record("fresh visit keeps assessment and phone links usable", await assessment(run.page).getAttribute("href") === "https://aseptaclean.com/contact/#contact-form" && await run.page.locator('a[href="tel:+14087857588"]').count() > 0);
   await run.context.close();
 }
 
@@ -119,12 +119,12 @@ const preventNavigation = (page) => page.evaluate(() => {
   const failed = await visit({ termlyUnavailable: true });
   const failedState = await state(failed.page);
   record("Termly unavailable keeps optional tracking off", failed.google.length === 0 && failedState.gate?.analytics === false, { google: failed.google, gate: failedState.gate });
-  record("Termly unavailable keeps conversion links usable", await assessment(failed.page).getAttribute("href") === "https://aseptaclean.com/contact/");
+  record("Termly unavailable keeps conversion links usable", await assessment(failed.page).getAttribute("href") === "https://aseptaclean.com/contact/#contact-form");
   await failed.context.close();
 
   const disabled = await visit({ javaScriptEnabled: false });
   record("JavaScript disabled makes no Google noscript request", disabled.google.length === 0, disabled.google);
-  record("JavaScript disabled keeps phone and assessment links usable", await assessment(disabled.page).getAttribute("href") === "https://aseptaclean.com/contact/" && await disabled.page.locator('a[href="tel:+14087857588"]').count() > 0);
+  record("JavaScript disabled keeps phone and assessment links usable", await assessment(disabled.page).getAttribute("href") === "https://aseptaclean.com/contact/#contact-form" && await disabled.page.locator('a[href="tel:+14087857588"]').count() > 0);
   await disabled.context.close();
 }
 
