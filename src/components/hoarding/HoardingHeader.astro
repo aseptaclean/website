@@ -3,12 +3,14 @@ import { site } from '@data/site';
 import ServiceDisclosure from '@components/ServiceDisclosure.astro';
 import HoardingIcon from './HoardingIcon.astro';
 // Current owner instruction preserves existing destinations, including About and Contact.
+interface Props { region?: string }
+const { region = 'South Bay & Peninsula' } = Astro.props;
 const links = [
  {label:'What We Do', href:'#hoarding-scope'}, {label:'Our Process', href:'#hoarding-process'},
  {label:'Your Quote', href:'#hoarding-pricing'}, {label:'FAQs', href:'#hoarding-faq'}, {label:'Contact', href:'#hoarding-contact'}
 ];
 ---
-<div class="utility"><div class="wrap"><span>Specialty property cleanup · South Bay &amp; Peninsula</span><span>Hoarding Cleanup</span></div></div>
+<div class="utility"><div class="wrap"><span>Specialty property cleanup · {region}</span><span>Hoarding Cleanup</span></div></div>
 <header class="hoarding-kit-header">
  <div class="wrap navrow">
   <a class="brand" href="/" aria-label="Aseptaclean — home"><img src={site.business.logoUrl} width="900" height="215" alt="Aseptaclean" /></a>
