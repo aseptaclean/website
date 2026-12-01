@@ -348,7 +348,7 @@ for (const route of routes) {
   check(route, "all common fields reach the rendered request", submitted && ["full_name", "phone", "email", "property_detail", "entry_route", "submitted_from", "privacy_consent", "idempotency_key"].every((key) => submitted.has(key)), submittedKeys.join(", "));
   check(route, "rendered service, role, condition and timeline fields reach the request", submitted && renderedRouteFields.every((key) => submitted.has(key)), `rendered=${renderedRouteFields.join(", ")} submitted=${submittedKeys.join(", ")}`);
   const expectedSituations = {
-    "/hoarding-cleanup-san-jose/": "Hoarding or heavy clutter",
+    "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/": "Hoarding or heavy clutter",
     "/hoarding-cleanup-san-jose/assessment/": "Hoarding or heavy clutter",
     "/rodent-dropping-cleanup-san-jose/": "Rodent droppings or animal waste",
     "/rodent-dropping-cleanup-san-jose/assessment/": "Rodent droppings or animal waste",

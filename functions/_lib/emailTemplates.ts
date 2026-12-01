@@ -54,7 +54,7 @@ export const serviceLabelFor = (lead: LeadRecord) => {
   if (lead.data.offer_type === "private_residence_reset") return "Private Residence Reset";
   const page = sourcePage(lead);
   if (page.startsWith("/estate-cleanout-san-jose/")) return "Estate Cleanout";
-  if (page.startsWith("/hoarding-cleanup-san-jose/")) return "Hoarding Cleanup";
+  if (page.startsWith("/hoarding-cleanup-san-jose/") || page.startsWith("/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/")) return "Hoarding Cleanup";
   if (page.startsWith("/extreme-cleaning-san-jose/")) return "Extreme Cleaning";
   if (page.startsWith("/deep-cleaning-san-jose/")) return "Detailed Deep Cleaning";
   if (page.startsWith("/crime-scene-trauma-cleanup-san-jose/")) {

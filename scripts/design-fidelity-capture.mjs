@@ -9,7 +9,7 @@ if (!baselineDist) throw new Error("Set BASELINE_DIST to the built 9751691 dist 
 const targets = [
   ["home", "/"],
   ["services", "/services/"],
-  ["hoarding", "/hoarding-cleanup-san-jose/"],
+  ["hoarding", "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"],
   ["severe", "/extreme-cleaning-san-jose/"],
   ["rodent", "/rodent-dropping-cleanup-san-jose/"],
   ["detailed", "/deep-cleaning-san-jose/"],

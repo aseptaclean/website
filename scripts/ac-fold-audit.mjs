@@ -27,7 +27,7 @@ const chromePath =
 // The eight photographic-hero pages named in profile §4 / §7.
 const PHOTO_HERO_PAGES = [
   ["/", "01-home", "photo_form"],
-  ["/hoarding-cleanup-san-jose/", "02-hoarding", "photo_form"],
+  ["/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/", "02-hoarding", "photo_form"],
   ["/extreme-cleaning-san-jose/", "03-extreme", "photo_form"],
   ["/deep-cleaning-san-jose/", "04-deep-cleaning", "photo_form"],
   ["/crime-scene-trauma-cleanup-san-jose/", "05-trauma", "photo_form"],

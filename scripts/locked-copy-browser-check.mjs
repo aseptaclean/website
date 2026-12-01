@@ -14,7 +14,7 @@ const widths = [320, 360, 375, 390, 430, 768, 1024, 1280, 1440];
 const routes = [
   "/",
   "/services/",
-  "/hoarding-cleanup-san-jose/",
+  "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
   "/extreme-cleaning-san-jose/",
   "/deep-cleaning-san-jose/",
   "/crime-scene-trauma-cleanup-san-jose/",
@@ -35,7 +35,7 @@ const expectedNavLabels = ["Services", "About", "Contact"];
 // The five service routes still have to be reachable — from the Services dropdown, not the
 // top-level nav. Asserted separately below.
 const expectedServicePaths = [
-  "/hoarding-cleanup-san-jose/",
+  "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
   "/extreme-cleaning-san-jose/",
   "/deep-cleaning-san-jose/",
   "/crime-scene-trauma-cleanup-san-jose/",

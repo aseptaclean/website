@@ -77,7 +77,7 @@ export const serviceDefinitions: Readonly<Record<ServiceSlug, ServiceDefinition>
     slug: "hoarding-cleanup",
     name: "Hoarding Cleanup",
     serviceType: "Hoarding cleanup",
-    parentHref: "/hoarding-cleanup-san-jose/",
+    parentHref: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
     opening: {
       heading: "The hardest part isn't the volume.",
       paragraphs: [

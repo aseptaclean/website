@@ -16,7 +16,7 @@
 // `sitemap.xml` — all three now include it via this one entry, and the page becomes indexable as
 // a side effect of joining `launchPrimaryPaths` below.
 export const launchServiceLinks = [
-  { label: "Hoarding Cleanup", navLabel: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" },
+  { label: "Hoarding Cleanup", navLabel: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
   { label: "Extreme Cleaning", navLabel: "Extreme Cleaning", href: "/extreme-cleaning-san-jose/" },
   {
     label: "Detailed Deep Cleaning",

@@ -91,7 +91,7 @@ export const home = {
       title: "Hoarding Cleanup",
       description:
         "Hoarding cleanup is not just about removing things. Important belongings may be mixed into the clutter. Rooms may no longer be accessible. Years of buildup may be hidden underneath accumulated material.",
-      href: "/hoarding-cleanup-san-jose/"
+      href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"
     },
     {
       // Display name per docs/20-COPY-MAP.md. Source block: "Severe Property Cleanup".
@@ -300,7 +300,7 @@ export const servicesHub = {
         "Properties requiring sorting before cleaning"
       ],
       linkLabel: "Learn About Hoarding Cleanup",
-      href: "/hoarding-cleanup-san-jose/"
+      href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"
     },
     {
       // Display name per docs/20-COPY-MAP.md §3.1. The source's closing sentence
@@ -437,7 +437,7 @@ export const servicesHub = {
 
   /** "Which service should I choose?" */
   chooser: [
-    { situation: "The home is overwhelmed with belongings.", service: "Hoarding Cleanup", href: "/hoarding-cleanup-san-jose/" },
+    { situation: "The home is overwhelmed with belongings.", service: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
     { situation: "The property is heavily neglected or unsanitary.", service: "Extreme Cleaning", href: "/extreme-cleaning-san-jose/" },
     {
       situation: "The home is generally in good condition but needs a serious reset.",

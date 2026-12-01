@@ -6,7 +6,7 @@ const base = process.env.PREVIEW_URL || "http://127.0.0.1:4321";
 const outDir = resolve("output/public-pages-space-audit");
 const allPages = [
   ["home", "/"],
-  ["hoarding", "/hoarding-cleanup-san-jose/"],
+  ["hoarding", "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"],
   ["extreme", "/extreme-cleaning-san-jose/"],
   ["deep", "/deep-cleaning-san-jose/"],
   ["trauma", "/crime-scene-trauma-cleanup-san-jose/"],

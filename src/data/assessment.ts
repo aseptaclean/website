@@ -37,7 +37,7 @@ export const assessment = {
     {
       value: "Hoarding or heavy clutter",
       label: "Hoarding Cleanup",
-      route: "/hoarding-cleanup-san-jose/"
+      route: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"
     },
     {
       value: "Severe property condition",

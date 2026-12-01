@@ -168,7 +168,7 @@ export const servicePageCopy: ServicePageRecord[] = [
   // HOARDING CLEANUP
   // =========================================================================
   {
-    slug: "/hoarding-cleanup-san-jose/",
+    slug: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
     name: "Hoarding Cleanup",
     seoTitle: "Hoarding Cleanup in San Jose | Aseptaclean",
     seoDescription:

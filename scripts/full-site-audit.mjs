@@ -87,7 +87,7 @@ const visited = new Map(); // path -> { status, title, ... }
 const toVisit = ["/"];
 const seedRoutes = [
   "/", "/about/", "/contact/", "/handoff-standard/", "/404",
-  "/estate-cleanout-san-jose/", "/hoarding-cleanup-san-jose/",
+  "/estate-cleanout-san-jose/", "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
   "/animal-waste-cleanup-san-jose/", "/senior-downsizing-san-jose/",
   "/estate-cleanout-checklist/", "/service-areas/", "/deep-cleaning-san-jose/",
   "/property-cleanouts-for-managers/", "/privacy/", "/terms/", "/cookie-policy/",

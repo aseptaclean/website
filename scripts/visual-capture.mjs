@@ -16,7 +16,7 @@ const chromePath =
 const ALL_ROUTES = [
   ["/", "01-home"],
   ["/services/", "02-services"],
-  ["/hoarding-cleanup-san-jose/", "03-hoarding"],
+  ["/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/", "03-hoarding"],
   ["/extreme-cleaning-san-jose/", "04-extreme"],
   ["/deep-cleaning-san-jose/", "05-deep-cleaning"],
   ["/crime-scene-trauma-cleanup-san-jose/", "06-trauma"],

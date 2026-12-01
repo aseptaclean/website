@@ -70,8 +70,8 @@ const PLACEMENT = {
       "Start with what you see."
     ]
   ],
-  "/hoarding-cleanup-san-jose/": [
-    "dist/hoarding-cleanup-san-jose/index.html",
+  "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/": [
+    "dist/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/index.html",
     [
       "Start where things are now.",
       "More than clearing things out",

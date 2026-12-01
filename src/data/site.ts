@@ -404,7 +404,7 @@ export const megaNav: readonly MegaNavGroup[] = [
       },
       {
         label: "Hoarding Cleanup",
-        href: "/hoarding-cleanup-san-jose/",
+        href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/",
         note: "Sorted, approved, documented",
         icon: "layers"
       },
@@ -751,7 +751,7 @@ export const homepage = {
     {
       label: "A family member is hoarding",
       detail: "Someone I love needs help and this has to be handled carefully.",
-      slug: "/hoarding-cleanup-san-jose/"
+      slug: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/"
     },
     {
       label: "I manage or own rental property",
