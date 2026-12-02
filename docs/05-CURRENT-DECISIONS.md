@@ -2916,3 +2916,8 @@ Checks: `npm run check` — 0 errors, 0 warnings, 12 existing hints; `npm run bu
 ## 2026-12-01 — Two-county hoarding campaign
 
 The owner's December 1 locked page supersedes the v13 campaign at its existing URL. The reference HTML and external stylesheet match the supplied SHA-256 values. The production wrapper retains the existing consent, cookie preferences, and analytics integration and recognizes the walkthrough CTA's contact-form fragment. The five-county service page is outside this update. Browser checks at 320, 390, 720, 820, and 1440 CSS pixels confirmed all four images loaded, all eight walkthrough links pointed to the contact form, the FAQ expanded, and the page fit the viewport. Local captures are under /tmp/asepta-qa/.
+
+
+## 2026-12-01 — Hoarding campaign privacy and inherited-home copy
+
+Owner approved the proposed additions for the two-county landing page. Added respectful-treatment reassurance, inherited-home support, privacy coordination, remote cleanup wording, and Marin, Santa Cruz, and Monterey service coverage. These approved edits supersede the original December copy lock within this campaign. Added minimal spacing styles for the new copy. Local production build passed. Browser checks passed at 320, 390, 720, 820, and 1440 pixels, including loaded images, no horizontal overflow, all eight contact CTAs and four campaign sitelink anchors. Screenshots captured in /tmp/landing-WIDTH.png. No text-message button or unmarked-vehicle promise was added because those operational details remain unconfirmed.
