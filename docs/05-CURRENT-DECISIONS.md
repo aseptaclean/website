@@ -2921,3 +2921,8 @@ The owner's December 1 locked page supersedes the v13 campaign at its existing U
 ## 2026-12-01 — Hoarding campaign privacy and inherited-home copy
 
 Owner approved the proposed additions for the two-county landing page. Added respectful-treatment reassurance, inherited-home support, privacy coordination, remote cleanup wording, and Marin, Santa Cruz, and Monterey service coverage. These approved edits supersede the original December copy lock within this campaign. Added minimal spacing styles for the new copy. Local production build passed. Browser checks passed at 320, 390, 720, 820, and 1440 pixels, including loaded images, no horizontal overflow, all eight contact CTAs and four campaign sitelink anchors. Screenshots captured in /tmp/landing-WIDTH.png. No text-message button or unmarked-vehicle promise was added because those operational details remain unconfirmed.
+
+
+## 2026-12-01 — Mobile reassurance line break
+
+At the owner's request, group “No judgment. No lectures.” on the second line of the hero reassurance at widths up to 650px. Use a block span at the mobile breakpoint. Production build and responsive checks passed at 320, 390, 720, 820, and 1440px.
