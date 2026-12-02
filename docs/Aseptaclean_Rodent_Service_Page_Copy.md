@@ -1,272 +1,144 @@
-RODENT CLEANUP · SAN JOSE, SOUTH BAY & PENINSULA
-
-# Rodent Dropping Cleanup in San Jose
-
-**Get help with rodent waste in your kitchen, garage, living spaces, or stored items.**
-
-Aseptaclean removes rodent droppings, nests, and materials soiled by rodent waste. We clean the affected areas and disinfect surfaces that can be treated.
-
-We check what needs attention, explain your options, and give you a written cleanup plan and price before you agree.
-
-**Request a Property Assessment**  
-**Call (408) 785-7588**
-
-Owner-operated · Written cleanup plan and price
-
+---
+copy_status: "locked"
+page_role: "Organic service page"
+url: "https://aseptaclean.com/rodent-dropping-cleanup-san-jose/"
+title: "Rodent Droppings Cleanup in Santa Clara & San Mateo Counties"
+meta_description: "Aseptaclean cleans up rat and mouse droppings in garages, storage units, and homes. Get a free assessment and a written estimate for your property."
+design_reference: "Rodent-Service-Page.html"
 ---
 
-## Different spaces need different cleanup plans.
+[Skip to content](#main)
 
-Waste in an empty cabinet is one kind of job. Waste mixed into boxes, furniture, and stored items is another.
+<!-- Image alt: AseptaClean — Biohazard & Hoarding Cleanup -->
 
-We look at both the space and the things in it.
+[Cleanup](#work)
 
-### Kitchen cabinets, drawers, and pantries
+[Cost](#cost)
 
-You may find droppings on shelves, inside drawers, or near food and dishes.
+[FAQs](#questions)
 
-We check the affected areas we can reach. We discuss what needs to come out so the space can be cleaned.
+[(408) 785-7588](tel:+14087857588)
 
-Your plan may include removing soiled shelf liners and materials, cleaning cabinet interiors, and disinfecting suitable hard surfaces.
+<a id="main"></a>
 
-We also discuss how to handle the items inside. Food, dishes, and packaging need different care.
+Aseptaclean · South Bay & Peninsula
 
-### Garages and storage spaces
+# Rodent Droppings Cleanup in Santa Clara & San Mateo Counties
 
-Waste may be along walls, beneath shelves, or mixed into stored belongings.
+We clean packed garages, storage units, and homes where rat or mouse waste has spread through belongings or across several rooms.
 
-We discuss which items need to be moved to reach the waste. We also help you decide what can be cleaned and what needs to go.
+If reaching the floor means unloading shelves, sorting boxes, or moving furniture, our crew can handle that work as part of the cleanup. You decide what stays. We carry out approved items, remove nesting debris, and clean the areas we uncover.
 
-A garage full of boxes may take more work than an empty garage of the same size. Your quote accounts for the space, the waste, and the items involved.
+You can start with a phone call, photos, or a free walkthrough. You’ll speak directly with the owner and get a written estimate before you book.
 
-### Closets, furniture, and living areas
+[Request a Free Walkthrough](#estimate)
 
-Rodent waste may affect floors, baseboards, furniture, clothing, and other belongings.
+[Talk With the Owner · (408) 785-7588](tel:+14087857588)
 
-We check the material before choosing a cleaning method. A hard floor, fabric cushion, and paper item cannot all be treated the same way.
+- **Free walkthrough**
+- **You approve what goes**
+- **Written cleanup estimate**
 
-We explain what we can clean, what may need removal, and what needs special care.
+<a id="projects"></a>
 
-### Several rooms or heavy rodent waste
+## The cleanup jobs we take on
 
-When waste is spread across several areas, we make a plan for each space.
+### A garage you need to empty
 
-We discuss where to start, how to move waste out, and what steps will help protect nearby rooms and belongings.
+Rats have nested behind shelving. Droppings cover boxes, tools, and the floor along the walls. We make space to work, set aside what you want kept, carry out the approved debris, then clean the exposed floor and shelves.
 
-Finding waste in one room does not mean every room needs the same work.
+### A storage unit you need to move out of
 
----
+Mouse waste is on the boxes you need to bring home. We review damaged items with you, separate the belongings you want to keep, remove approved waste, and clean the accessible items and surfaces listed in your estimate.
 
-## What can you keep?
+### A home with several rooms affected
 
-**Some things can be cleaned. Others may need to go.**
+Pest control has finished, but there are droppings inside pantry cabinets, behind furniture in the living room, and among items in the garage. We agree on the rooms, contents, and disposal in one written plan.
 
-A plastic bin may be cleaned and disinfected. A cardboard box soaked with rodent urine may need removal.
+<a id="work"></a>
 
-We look at:
+<!-- Image alt: Gloved hands checking a damaged box of stored fabrics. -->
 
-- What the item is made of.
-- How it has been affected.
-- Whether the soiled parts can be reached and cleaned.
-- Whether it needs special care.
+## Rat and mouse droppings in a garage or storage unit
 
-Tell us about keepsakes, photos, records, or other important items before work starts. We discuss the options with you.
+Before clearing a packed space, we ask what you need out of it. You might want the garage ready to park in again, or a storage unit emptied in time to return the key. Tell us which belongings need a closer look and who can make decisions about the rest.
 
-Your cleanup plan lists the items or groups of materials you agree to have removed.
+You can leave those boxes where they are for the assessment. Show us where you found the droppings and point out anything you want us to pay special attention to. We’ll look at what needs to be moved, which items can be cleaned, and what we recommend removing. You decide what stays and what we can take away.
 
----
+At one local storage unit we assessed, droppings had collected along a wall and in a back corner near open boxes. The unit held collectibles and stuffed animals. A price to haul everything away wouldn’t have answered the owner’s first question: *What can I keep?* That’s why we look at the belongings as well as the space around them when we prepare an estimate.
 
-## How we handle the cleanup.
+## Rodent cleanup inside a home or rental property
 
-### Plan the work area.
+Sometimes droppings turn up in a pantry, behind the stove, or inside drawers that hold dishes and utensils. If several rooms are affected, we can include them in one cleanup plan. Your estimate will name the rooms, surfaces, and belongings we’ll handle so you know exactly what you’re approving.
 
-We decide where the work will take place and how to carry waste out. We explain the steps needed to help protect nearby spaces.
+If you’re a property manager, we can give you a written estimate to send to the owner. If you’re arranging cleanup for a relative, tell us who has a key and which belongings the family wants kept. Once we agree on access and instructions, you can be off-site while we work. We can include completion photos so you can see the areas we cleaned.
 
-### Remove waste and soiled materials.
+<!-- Image alt: Gloved hand documenting droppings beside a washing machine. -->
 
-We remove the droppings, nests, debris, and other affected materials included in your approved plan.
+<a id="cost"></a>
 
-We agree with you on which belongings to remove before work starts.
+## What does rodent droppings cleanup cost?
 
-### Clean the affected areas.
+On a packed garage job, our estimate can cover the time to unload shelving, review damaged belongings, take out the items you approve, and remove droppings and nesting debris. Once the shelves and floor are exposed, we clean those surfaces. If another room is affected, you’ll see its work listed separately.
 
-We choose cleaning methods that fit each surface and its condition.
+**Cleanup projects start at $2,000. The walkthrough is free.**
 
-Some materials need different care or a separate service. We explain those limits.
+During the assessment, we’ll explain what your property needs. You’ll get the proposed work and price in writing and can decide from there.
 
-### Disinfect surfaces that can be treated.
+<a id="questions"></a>
 
-We follow the product’s directions. That includes which surfaces it can be used on and how long they must stay wet.
+## Common questions
 
-### Review the work with you.
+### Do I need to empty the garage before you come?
 
-We show you what we cleaned and removed. We explain any areas we could not reach and any issues that still need attention.
+No. Seeing the garage as it is helps us estimate the work. If boxes or furniture block an affected area, leave them in place and tell us what you found.
 
----
+### Can I send photos first?
 
-## What we look at during a property assessment.
+Yes. A wide photo from the doorway helps us see the room, the belongings, and the path in. If you already have a close-up of the affected area, send that too. The assessment is free whether we start virtually or visit the property.
 
-A visit helps us see details that photos may miss.
+### What if I’m still seeing rats or mice?
 
-We check:
+Contact a pest-control provider about the active problem. Once they confirm it’s resolved, we can assess the droppings, nesting material, and affected belongings left behind. If pest control has already visited, their notes or photos can help us understand where they found activity.
 
-- Where the waste is.
-- How much of the space appears affected.
-- Whether urine or nests are present.
-- Which surfaces and belongings need attention.
-- What must be moved to reach the work area.
-- What may need removal.
-- Whether part of the problem needs another service.
+### Where does Aseptaclean work?
 
-We check the areas we can reach. If boxes, walls, or other barriers keep an area out of view, we explain that limit.
+We’re based in Campbell and serve Santa Clara and San Mateo counties, including San Jose, Santa Clara, Sunnyvale, Mountain View, Palo Alto, Menlo Park, Redwood City, and San Mateo. For properties outside these counties, call with the city and project details.
 
-**You receive a written cleanup plan and price before work begins.**
+<a id="estimate"></a>
 
-If we later find a need for extra work, we discuss the work and price with you before you approve it.
+## Tell us what you found
 
----
+Start with the city, where you found droppings, and what’s stored in the affected area. If there’s something you especially want to save, tell us about that, too.
 
-## What does cleanup cost?
+[Talk With the Owner · (408) 785-7588](tel:+14087857588)
 
-### Small-area cleanup — starts at $500
+<!-- Form field labels, in display order -->
 
-For a small amount of rodent waste in one area that is easy to reach.
+- Name
+- Phone
+- Property city
+- Where did you find droppings?
+- Photos (optional)
 
-Your price depends on the mess, the materials, and the work needed.
+<!-- Submit button -->
 
-### Larger cleanup jobs — start at $1,500
+**Request a Free Walkthrough**
 
-For larger areas, waste in several places, or more items and materials to remove.
+<!-- Image alt: AseptaClean — Biohazard & Hoarding Cleanup -->
 
-Your price depends on:
+## Rodent cleanup
 
-- How much waste there is.
-- How hard it is to reach.
-- What needs cleaning or removal.
-- What steps are needed to help protect nearby areas.
-- How the waste must be disposed of.
+[What we clean](#work)
 
-These are starting prices. Your written quote gives the price for your job.
+[Cleanup cost](#cost)
 
-### On-site assessment — $145
+[Free walkthrough](#estimate)
 
-We visit your property, check the affected areas we can reach, and give you a written cleanup plan and quote.
+## Contact
 
-**If you hire us, the full $145 counts toward your cleanup bill.**
+[(408) 785-7588](tel:+14087857588)
 
-The fee pays for the visit and review. Cleanup costs extra.
+Santa Clara & San Mateo Counties
 
-Start with a **free phone and photo review**. Some small jobs can be quoted without a separate visit.
-
-**Request a Property Assessment**  
-**Call (408) 785-7588**
-
----
-
-## What if rodents are still getting in?
-
-Tell us when you call. Rodents can leave new waste after cleanup, so the timing matters.
-
-A pest-control company can address the rodents and how they enter. Aseptaclean handles the cleanup.
-
-Some pest-control companies also clean. Ask what their work includes so you know what has already been handled.
-
-We do not:
-
-- Trap rodents or treat pests.
-- Seal holes where rodents get in.
-- Replace insulation.
-- Make structural repairs.
-- Work on heating or air systems.
-
-We remove soiled materials when they are part of your approved cleanup plan.
-
----
-
-## Meet Matthew, the owner.
-
-Matthew Ruiz founded Aseptaclean and runs the business.
-
-He has a degree in biochemistry—the study of the chemistry of living things. He has also worked in drug manufacturing and hospital labs.
-
-That work taught him to follow clear steps, handle materials with care, and pay attention to details. He brings those habits to each cleanup.
-
----
-
-## Questions before you book.
-
-### My pest-control company already cleaned. Do I still need you?
-
-You may not.
-
-Ask which areas they cleaned, what they removed, and what they disinfected. Also ask whether their work included belongings in the affected areas.
-
-If they have already done the work your home needs, you may not need more cleanup.
-
-### I only found a few droppings. Does my whole home need cleaning?
-
-Not based on that alone.
-
-Tell us where you found them and whether you have seen waste elsewhere. Photos can help us discuss whether a small cleanup fits the job or a visit is needed.
-
-### Can you give me a price from photos?
-
-Some small jobs can be quoted from photos and a phone call.
-
-Larger jobs, blocked areas, or waste mixed into belongings may need a visit. We explain the $145 assessment fee before booking.
-
-### What photos should I send?
-
-If you can take photos without disturbing the waste, send:
-
-- A wide view of the affected space.
-- A closer view of what you found.
-- A view of nearby boxes, shelves, cabinets, or furniture.
-
-You do not need to move items or enter a hard-to-reach space to get photos.
-
-### How long does cleanup take?
-
-The time depends on the waste, access, and what needs to be moved, cleaned, or removed.
-
-We discuss the expected schedule with your quote.
-
-### What should I do before your visit?
-
-Leave the waste and affected items alone. You do not need to move them for our visit.
-
-Do not sweep or vacuum rodent droppings, urine, or nests. The CDC warns that this can send particles with germs into the air.
-
-If you have already cleaned some of the area, tell us what you did.
-
-[Read the CDC’s cleanup guide](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html).
-
----
-
-## Serving San Jose, the South Bay, and the Peninsula.
-
-We serve San Jose, Mountain View, Sunnyvale, Santa Clara, Campbell, Los Altos, Los Altos Hills, Los Gatos, Palo Alto, and Atherton.
-
-For other nearby cities, share your ZIP code so we can check service for your project.
-
----
-
-## Tell us what you found.
-
-Where did you find rodent waste? Is it in one spot or several rooms? Are boxes, furniture, or other items affected?
-
-Share a few details so we can help with the next step.
-
-**Name**  
-**Phone**  
-**Email**  
-**Property city or ZIP code**  
-**Tell us what you found**
-
-**Request a Property Assessment**
-
-We will discuss your needs and explain any visit fee before we book.
-
-Sending this form does not approve cleanup work.
-
-**Prefer to talk? Call (408) 785-7588.**
+© 2026 Aseptaclean, LLC

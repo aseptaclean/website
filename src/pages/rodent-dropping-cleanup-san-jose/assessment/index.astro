@@ -1,70 +1,167 @@
 ---
-import { getImage } from "astro:assets";
-import PpcLayout from "@layouts/PpcLayout.astro";
+import RodentLayout from "@layouts/RodentLayout.astro";
+import RodentProjects from "@components/rodent/RodentProjects.astro";
 import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
-import { site, legal } from "@data/site";
-import { ppcRodent } from "@data/ppcRodent";
-import droppings from "../../../assets/aseptaclean/rodent-hard-surface-detail.png";
-import kitchen from "../../../assets/aseptaclean/campaigns/rodent/02-rodent-kitchen-cabinet.png";
-import garage from "../../../assets/aseptaclean/campaigns/rodent/03-rodent-garage-belongings.png";
-import attic from "../../../assets/aseptaclean/public-pages/rodent-service/02-rodent-service-attic-evidence.webp";
-import matthew from "../../../assets/aseptaclean/founder-matthew-ruiz.jpeg";
-import "@styles/rodent-conversion.css";
-const images = {
- droppings: await getImage({src:droppings,width:1100,format:"webp",quality:82}),
- kitchen: await getImage({src:kitchen,width:650,format:"webp",quality:82}),
- garage: await getImage({src:garage,width:650,format:"webp",quality:82}),
- attic: await getImage({src:attic,width:650,format:"webp",quality:82}),
- matthew: await getImage({src:matthew,width:420,format:"webp",quality:85})
-};
-const roles = ["Property owner", "Family member", "Tenant / occupant", "Property manager / landlord", "Real estate professional", "Other / not sure"] as const;
+import { frontmatter as copy } from "../../../../docs/Aseptaclean_Rodent_Landing_Page_Copy.md";
+import photo01 from "../../../assets/aseptaclean/public-pages/rodent-service/01-rodent-service-garage-inspection.webp";
+import photo03 from "../../../assets/aseptaclean/public-pages/rodent-service/03-rodent-service-affected-belongings.webp";
 ---
-<PpcLayout title="Rodent Droppings Cleanup | Aseptaclean" description="Rodent droppings, nesting material and contamination cleanup in the South Bay and Peninsula." canonicalPath={ppcRodent.route} stickyHeroSelector="#hero-cta" stickyFormHref="#contact" stickySecondaryLabel="Get cleanup help" showStickyBar={false}>
-<Fragment slot="header" /><Fragment slot="footer" />
-<style is:global>#rodent-conversion { --muted: #596a79; }</style>
-<div id="rodent-conversion">
-<header class="site-header"><div class="container header-inner"><a href="#top" aria-label="Aseptaclean"><img class="logo" src={site.business.logoUrl} width="180" height="43" alt="Aseptaclean"></a><a class="header-call" href={site.business.phoneUri} aria-label={`Call Aseptaclean at ${site.business.phone}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H3v4c1 7 7 13 14 14h4v-5l-5-2-2 3c-4-2-6-4-7-7l3-2-2-5H6Z"/></svg><span class="mobile-word">Call us</span></a></div></header><div id="top">
-<section class="hero"><div class="hero-grid"><div class="container hero-copy"><h1 class="ac-type-rodent-title">Rodent droppings?<br><span>Let’s take care<br>of the cleanup.</span></h1><p>Cleanup for kitchens, garages, attics, and crawl spaces across the South Bay &amp; Peninsula.</p><button type="button" id="hero-cta" class="button light" data-open>Get cleanup help <span class="arrow" aria-hidden="true">→</span></button><p class="reassurance">Start with a free conversation. No obligation to book.</p><a class="call-text" href={site.business.phoneUri}>Or call {site.business.phone} ↗</a></div><figure class="hero-media"><img src={images.droppings.src} width="1300" height="867" alt="Rodent droppings along the edge of a storage area" fetchpriority="high"></figure></div></section>
-<div class="trust"><div><span class="tick">✓</span><span><strong>Speak with the owner</strong><small>Discuss your situation directly.</small></span></div><div><span class="tick">✓</span><span><strong>Know the plan &amp; price</strong><small>Approve the work before it starts.</small></span></div></div>
-<section class="section container"><h2 class="ac-type-rodent-section">Cleanup for the places<br>that matter to you.</h2><p class="section-intro">One affected area or several—we’ll help you understand what needs attention.</p><div class="places"><article class="place"><img src={images.kitchen.src} width="600" height="400" loading="lazy" alt="Droppings and nesting debris inside a kitchen cabinet"><div><h3 class="ac-type-rodent-card">Kitchens &amp; cabinets</h3><p>Drawers, pantries, cabinets, and affected surfaces.</p></div></article><article class="place"><img src={images.garage.src} width="600" height="400" loading="lazy" alt="Rodent droppings along a garage wall near stored belongings"><div><h3 class="ac-type-rodent-card">Garages &amp; belongings</h3><p>Shelving, storage areas, and items that need cleaning or removal.</p></div></article><article class="place"><img src={images.attic.src} width="600" height="400" loading="lazy" alt="Nesting debris and rodent evidence around attic insulation"><div><h3 class="ac-type-rodent-card">Attics &amp; crawl spaces</h3><p>Accessible areas, with the work planned around site conditions.</p></div></article></div><p class="scope">We handle cleanup. Pest control and entry-point sealing are separate services.</p><div class="photo-invite"><div><h3 class="ac-type-rodent-card">Not sure what needs cleaning?</h3><p>Tell us what you found. We’ll discuss your options and whether a visit is needed.</p></div><button type="button" class="button" data-open>Discuss my cleanup <span class="arrow">→</span></button><small>Photos are optional. A conversation is enough to start.</small></div></section>
-<section class="section owner"><div class="container"><div class="owner-heading"><img src={images.matthew.src} width="720" height="960" loading="lazy" alt="Matthew Ruiz, founder of Aseptaclean"><div><h2 class="ac-type-rodent-section">A real person.<br>A clear next step.</h2><p>Matthew Ruiz<br>Founder &amp; owner</p></div></div><div><p class="owner-body">You’ll speak directly with Matthew about your property and belongings. His background includes biochemistry, BioMarin pharmaceutical manufacturing, and Stanford Health Care surgical pathology.</p><ul class="owner-points"><li><span>✓</span> Review what gets cleaned or removed.</li><li><span>✓</span> Approve a written scope and price.</li></ul></div></div></section>
-<section class="section process"><div class="container"><h2 class="ac-type-rodent-section">Start with a conversation.</h2><ol class="steps"><li><span class="number">1</span><div><h3 class="ac-type-rodent-card">Tell us what you found</h3><p>Call or send photos. We discuss the affected areas and what you need help with.</p></div></li><li><span class="number">2</span><div><h3 class="ac-type-rodent-card">Understand the next step</h3><p>If an onsite assessment is needed, its fee is explained before booking.</p></div></li><li><span class="number">3</span><div><h3 class="ac-type-rodent-card">Decide with a clear plan</h3><p>Review the cleanup scope and price before approving or scheduling the work.</p></div></li></ol></div></section>
-<section class="section container faq"><h2 class="ac-type-rodent-section">Before you reach out.</h2><details><summary>Can I send photos before booking?</summary><p>Yes. Photos can help us understand visible conditions. Some straightforward cleanups can be quoted from photos; an onsite assessment may still be needed.</p></details><details><summary>How do you determine the price?</summary><p>We consider affected areas, access, belongings, and materials requiring removal. You receive a written cleanup scope and price before agreeing to the work. Any paid onsite assessment is agreed separately.</p></details><details><summary>Will everything need to be thrown away?</summary><p>Not necessarily. The material and condition matter. We explain what we propose to clean or remove, and you approve the plan before work begins.</p></details><details><summary>What if rodents are still active?</summary><p>Tell us about any ongoing activity and pest-control work already completed. We discuss cleanup timing. Trapping, pest treatment, and sealing entry points require a separate provider.</p></details></section>
-<section class="section closing"><div class="container"><div><h2 class="ac-type-rodent-section">Let’s start with<br>what you found.</h2><p>You don’t need to know the full extent of the problem to contact us.</p></div><button type="button" class="button" data-open>Get cleanup help <span class="arrow">→</span></button></div></section></div>
-<footer><strong>{site.business.legalName}</strong><p>{site.location.serviceArea}</p><p><a href={site.business.phoneUri}>{site.business.phone}</a></p><nav aria-label="Legal and preferences"><a href={site.urls.privacyPolicy}>Privacy Policy</a> · <a href={site.urls.terms}>Terms &amp; Conditions</a> · <a href={site.urls.cookiePolicy}>Cookie Policy</a> · <button type="button" class="cookie-settings termly-display-preferences">Cookie Settings</button></nav><p>Illustrative cleanup conditions; not completed-job results.</p><p data-nosnippet>{legal.scopeDisclaimer} {legal.documentationDisclaimer}</p></footer>
-<div class="contact-bar" id="contact-bar"><a href={site.business.phoneUri}>Call us ↗</a><button type="button" class="button" data-open>Get cleanup help <span class="arrow">→</span></button></div>
-<div id="contact"></div><dialog id="inquiry" aria-labelledby="form-title" aria-describedby="form-intro"><div class="form-shell"><div class="form-top"><h2 class="ac-type-rodent-section" id="form-title" tabindex="-1">Let’s talk cleanup.</h2><button class="close" id="close" type="button" aria-label="Close inquiry">×</button></div><div class="form-scroll" id="form-scroll"><p class="form-intro" id="form-intro">Leave your number. Matthew will follow up to discuss what you found and how we can help.</p>
-<PpcHeroForm formId="rodent-approved-lead-form" headingId="form-title" entryRoute={`${ppcRodent.route}#contact`} situationValue="Rodent droppings or animal waste" campaignContext="rodent_assessment" approvedLanding roleOptions={roles} namePlaceholder="Full name" phonePlaceholder="(408) 555-0123" optionalDisclosureLabel="Add photos or details — optional" detailLabel="Additional information" detailRequired={false} photoHelper="Photos are uploaded securely with your inquiry." microcopy="Free first conversation. Any paid visit agreed beforehand. Submitting does not authorize work." submitLabel="Request my callback" thankYouRoute={ppcRodent.thankYou.route} tone="light" turnstileSize="compact" />
-</div></div></dialog><noscript><p class="container">To discuss your cleanup, call <a href={site.business.phoneUri}>{site.business.phone}</a>. The online form requires JavaScript.</p></noscript>
-</div>
-</PpcLayout>
-<script>
-const dialog = document.querySelector<HTMLDialogElement>('#inquiry');
-const bar = document.querySelector<HTMLElement>('#contact-bar');
-const hero = document.querySelector<HTMLElement>('#hero-cta');
-if(dialog && bar && hero) {
- let trigger: HTMLElement | null = null;
- const updateBar = () => {
-  const consent = document.querySelector<HTMLElement>('.t-consentPrompt');
-  const consentOpen = Boolean(consent && consent.getBoundingClientRect().height > 0);
-  bar.classList.toggle('visible', hero.getBoundingClientRect().bottom < 0 && !dialog.open && !consentOpen);
- };
- const openForm = (source: HTMLElement | null) => {
-  trigger = source;
-  if(!dialog.open) dialog.showModal();
-  document.body.style.overflow = 'hidden';
-  updateBar();
-  document.querySelector<HTMLElement>('#form-scroll')!.scrollTop = 0;
-  document.querySelector<HTMLElement>('#form-title')?.focus({preventScroll:true});
- };
- document.querySelectorAll<HTMLElement>('#rodent-conversion [data-open]').forEach(button => button.addEventListener('click', () => openForm(button)));
- document.querySelector('#close')?.addEventListener('click', () => dialog.close());
- dialog.addEventListener('close', () => { document.body.style.overflow=''; updateBar(); trigger?.focus({preventScroll:true}); });
- dialog.addEventListener('click', event => { if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();} });
- new IntersectionObserver(updateBar, {threshold:0}).observe(hero);
- new MutationObserver(updateBar).observe(document.body, {childList:true,subtree:true});
- window.addEventListener('resize', updateBar, {passive:true});
- const openHash = () => {if(location.hash==='#contact'||location.hash==='#rodent-approved-lead-form')openForm(null);};
- window.addEventListener('hashchange',openHash);openHash();updateBar();
-}
-</script>
+
+<RodentLayout
+  title={copy.title}
+  description={copy.meta_description}
+  canonicalPath="/rodent-dropping-cleanup-san-jose/assessment/"
+  landing
+>
+  <section class="opening">
+    <div class="container hero-grid">
+      <p class="overline">Serving Santa Clara &amp; San Mateo Counties</p>
+      <h1>
+        Rodent Droppings Cleanup for Packed Garages, Storage Units &amp; Homes
+      </h1>
+      <p class="intro-copy">
+        If rats or mice got into rows of boxes, onto shelves, or through several
+        rooms, cleaning the floor is only part of the job. Someone has to move
+        what’s in the way, figure out what can be kept, and carry the soiled
+        items out.
+      </p>
+      <p class="intro-copy">
+        Our crew can do that work and clean the space underneath. You approve
+        what goes before we start.{" "}
+        <strong>
+          Leave the boxes where they are. We’ll come look and give you a written
+          price.
+        </strong>
+      </p>
+      <div class="actions">
+        <a class="btn" href="#estimate">
+          Request a Free Walkthrough
+        </a>
+        <a class="phone" href="tel:+14087857588">
+          Talk With the Owner · (408) 785-7588
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="proof container" aria-label="What to expect">
+    <strong>Free walkthrough</strong>
+    <strong>You approve what goes</strong>
+    <strong>Written cleanup estimate</strong>
+  </div>
+  <RodentProjects />
+  <div class="">
+    <section id="work" class="wrap split">
+      <img
+        src={photo01.src}
+        width={photo01.width}
+        height={photo01.height}
+        loading="lazy"
+        alt="Technician inspecting the shelves in a garage."
+      />
+      <div>
+        <h2>You don’t have to open every box to ask for help</h2>
+        <p>
+          Maybe you already know the old furniture can go, but the boxes along
+          the back wall belong to your parents. Or you’re getting a rental ready
+          and need the garage, pantry, and kitchen cabinets cleaned before
+          someone moves in.
+        </p>
+        <p>
+          Show us where you stopped. We’ll work out what needs to be moved, what
+          you want set aside, and which areas need cleaning. If you’re handling
+          this for someone else, we can send the plan to the person approving
+          the work.
+        </p>
+      </div>
+    </section>
+  </div>
+  <section class="wash pad">
+    <div class="wrap">
+      <h2>What the crew can take care of</h2>
+      <div class="cards job-list">
+        <article>
+          <strong>Move boxes and furniture</strong> to reach affected shelves,
+          floors, and walls.
+        </article>
+        <article>
+          <strong>
+            Remove rodent droppings, nesting material, and soiled debris
+          </strong>{" "}
+          from the areas listed in your estimate.
+        </article>
+        <article>
+          <strong>Review affected belongings with you</strong> and clean the
+          items included in the plan.
+        </article>
+        <article>
+          <strong>Carry out items you approve for disposal</strong> and provide
+          completion photos if you’re managing the job off-site.
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="">
+    <section id="cost" class="wrap split reverse">
+      <div>
+        <h2>Get a written price for your property</h2>
+        <p>
+          On a packed garage job, the estimate can include unloading shelves,
+          moving furniture, reviewing keepsakes, hauling away approved material,
+          and cleaning the surfaces we uncover. For a home, we write down the
+          work room by room so you can see exactly what you’re paying for.
+        </p>
+        <p>
+          <strong>
+            Cleanup projects start at $2,000. The walkthrough is free.
+          </strong>
+        </p>
+        <p>
+          Call or send a few photos to get started. A photo from the doorway is
+          enough for a first look. If we need to see the property in person,
+          we’ll arrange a <strong>free walkthrough</strong>. You’ll know what’s
+          included and what it costs before you decide.
+        </p>
+      </div>
+      <img
+        src={photo03.src}
+        width={photo03.width}
+        height={photo03.height}
+        loading="lazy"
+        alt="Gloved hands checking a damaged box of stored fabrics."
+      />
+    </section>
+  </div>
+  <section id="estimate" class="wash">
+    <div id="contact" class="wrap closer pad contact">
+      <div>
+        <h2 id="form-title">Send photos or request a free walkthrough</h2>
+        <p>
+          Which rooms or storage areas are affected? What needs moving, sorting,
+          or hauling? Include the property city and anything you want us to know
+          about the belongings. Photos are optional.
+        </p>
+        <a class="endcall" href="tel:+14087857588">
+          Talk With the Owner · (408) 785-7588
+        </a>
+      </div>
+      <div class="endbox">
+        <PpcHeroForm
+          formId="rodent-approved-lead-form"
+          headingId="form-title"
+          entryRoute="/rodent-dropping-cleanup-san-jose/assessment/#contact"
+          situationValue="Rodent droppings or animal waste"
+          campaignContext="rodent_assessment"
+          approvedLanding
+          walkthroughFields
+          detailLabel="Which rooms or storage areas are affected? What needs moving, sorting, or hauling?"
+          photoHelper=""
+          microcopy=""
+          submitLabel="Request My Free Walkthrough"
+          thankYouRoute="/rodent-dropping-cleanup-san-jose/assessment/thank-you/"
+          tone="light"
+          turnstileSize="compact"
+        />
+      </div>
+    </div>
+  </section>
+</RodentLayout>

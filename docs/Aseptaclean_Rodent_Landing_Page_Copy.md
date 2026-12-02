@@ -1,212 +1,115 @@
-RODENT CLEANUP · SAN JOSE, SOUTH BAY & PENINSULA
-
-# Rodent Dropping Cleanup for Your Home
-
-**Found rodent waste in your cabinets, garage, or stored items? We can help.**
-
-Aseptaclean removes rodent droppings, nests, and materials soiled by rodent waste. We clean the affected areas and disinfect surfaces that can be treated.
-
-**Know what can be cleaned, what needs to go, and what the work will cost—before you agree.**
-
-**Request a Property Assessment**  
-**Call (408) 785-7588**
-
-Owner-operated · Written cleanup plan and price
-
+---
+copy_status: "locked"
+page_role: "Google Ads landing page"
+url: "https://aseptaclean.com/rodent-dropping-cleanup-san-jose/assessment/"
+title: "Rat & Mouse Droppings Cleanup | Aseptaclean"
+meta_description: "Request a free walkthrough for rodent cleanup in garages, storage units, and homes."
+design_reference: "Rodent-Landing-Page.html"
 ---
 
-## The rodents may be gone. Their mess is still there.
+[Skip to content](#main)
 
-Droppings under furniture. Urine in cabinets. Nests in boxes.
+<!-- Image alt: AseptaClean — Biohazard & Hoarding Cleanup -->
 
-You may be wondering:
+[(408) 785-7588](tel:+14087857588)
 
-- Can I keep my things?
-- What needs to be thrown away?
-- How much cleaning does my home need?
+<a id="main"></a>
 
-We check the areas we can reach and explain your options. If part of the problem needs another service, we tell you.
+Serving Santa Clara & San Mateo Counties
 
----
+# Rodent Droppings Cleanup for Packed Garages, Storage Units & Homes
 
-## A clear plan for your home and your things.
+If rats or mice got into rows of boxes, onto shelves, or through several rooms, cleaning the floor is only part of the job. Someone has to move what’s in the way, figure out what can be kept, and carry the soiled items out.
 
-### Plan the work.
+Our crew can do that work and clean the space underneath. You approve what goes before we start. **Leave the boxes where they are. We’ll come look and give you a written price.**
 
-We decide where the work will take place and how to carry waste out. We explain the steps needed to help protect nearby rooms and belongings.
+[Request a Free Walkthrough](#estimate)
 
-### Talk with you about what stays.
+[Talk With the Owner · (408) 785-7588](tel:+14087857588)
 
-Some items can be cleaned. Others may need to go.
+- **Free walkthrough**
+- **You approve what goes**
+- **Written cleanup estimate**
 
-We explain the options and agree with you on what to remove before work starts.
+<a id="projects"></a>
 
-### Use the right method for each surface.
+## The cleanup jobs we take on
 
-A cardboard box and a plastic bin need different care.
+### A garage you need to empty
 
-We choose cleaning methods that fit the material. When we disinfect, we follow the product’s directions. That includes how long the surface must stay wet.
+Rats have nested behind shelving. Droppings cover boxes, tools, and the floor along the walls. We make space to work, set aside what you want kept, carry out the approved debris, then clean the exposed floor and shelves.
 
-### Put the plan and price in writing.
+### A storage unit you need to move out of
 
-Your quote lists the areas we will clean, the work included, and the price.
+Mouse waste is on the boxes you need to bring home. We review damaged items with you, separate the belongings you want to keep, remove approved waste, and clean the accessible items and surfaces listed in your estimate.
 
-You review and approve it before we start.
+### A home with several rooms affected
 
----
+Pest control has finished, but there are droppings inside pantry cabinets, behind furniture in the living room, and among items in the garage. We agree on the rooms, contents, and disposal in one written plan.
 
-## Help with small areas or a larger mess.
+<a id="work"></a>
 
-We clean rodent waste in:
+<!-- Image alt: Technician inspecting the shelves in a garage. -->
 
-- Kitchen cabinets, drawers, and pantries.
-- Garages, closets, and storage spaces.
-- Floors, baseboards, and furniture surfaces we can reach.
-- Stored items and piles of debris.
-- Several rooms or areas with heavy rodent waste.
+## You don’t have to open every box to ask for help
 
-We remove soiled items and materials when they are part of your approved plan.
+Maybe you already know the old furniture can go, but the boxes along the back wall belong to your parents. Or you’re getting a rental ready and need the garage, pantry, and kitchen cabinets cleaned before someone moves in.
 
-We do not seal holes where rodents get in or replace insulation.
+Show us where you stopped. We’ll work out what needs to be moved, what you want set aside, and which areas need cleaning. If you’re handling this for someone else, we can send the plan to the person approving the work.
 
----
+## What the crew can take care of
 
-## How it works.
+- **Move boxes and furniture** to reach affected shelves, floors, and walls.
+- **Remove rodent droppings, nesting material, and soiled debris** from the areas listed in your estimate.
+- **Review affected belongings with you** and clean the items included in the plan.
+- **Carry out items you approve for disposal** and provide completion photos if you’re managing the job off-site.
 
-### 1. Tell us what you found.
+<a id="cost"></a>
 
-Start with a **free phone and photo review**.
+## Get a written price for your property
 
-Tell us where you found the waste and whether a pest-control company has treated the problem.
+On a packed garage job, the estimate can include unloading shelves, moving furniture, reviewing keepsakes, hauling away approved material, and cleaning the surfaces we uncover. For a home, we write down the work room by room so you can see exactly what you’re paying for.
 
-We discuss a starting price and whether we need to visit.
+**Cleanup projects start at $2,000. The walkthrough is free.**
 
-### 2. Get your cleanup plan and price.
+Call or send a few photos to get started. A photo from the doorway is enough for a first look. If we need to see the property in person, we’ll arrange a **free walkthrough**. You’ll know what’s included and what it costs before you decide.
 
-If a visit is needed, we check the areas we can reach. We talk through what needs cleaning and what may need removal.
+<!-- Image alt: Gloved hands checking a damaged box of stored fabrics. -->
 
-Then we give you a written plan and quote.
+<a id="estimate"></a>
 
-**The visit costs $145. If you hire us for the cleanup, that $145 counts toward your cleanup bill.**
+## Send photos or request a free walkthrough
 
-### 3. Let us handle the cleanup.
+Which rooms or storage areas are affected? What needs moving, sorting, or hauling? Include the property city and anything you want us to know about the belongings. Photos are optional.
 
-We complete the work you approved. This may include removing rodent waste and soiled materials, cleaning, and disinfecting surfaces that can be treated.
+[Talk With the Owner · (408) 785-7588](tel:+14087857588)
 
-### 4. Review the work with us.
+<!-- Form field labels, in display order -->
 
-We show you what we cleaned and removed. We also explain any issues that still need attention or were not part of the job.
+- Name
+- Phone
+- Property city
+- Which rooms or storage areas are affected? What needs moving, sorting, or hauling?
+- Photos (optional)
 
----
+<!-- Submit button -->
 
-## Meet Matthew, the owner.
+**Request My Free Walkthrough**
 
-Matthew Ruiz founded Aseptaclean and runs the business.
+<!-- Image alt: AseptaClean — Biohazard & Hoarding Cleanup -->
 
-He has a degree in biochemistry—the study of the chemistry of living things. He has also worked in drug manufacturing and hospital labs.
+## Rodent cleanup
 
-That work taught him to follow clear steps, handle materials with care, and pay attention to details. He brings those habits to each cleanup.
+[What we clean](#work)
 
----
+[Cleanup cost](#cost)
 
-## Questions before you book.
+[Free walkthrough](#estimate)
 
-### My pest-control company offers cleanup. Do I need you too?
+## Contact
 
-You may not need both.
+[(408) 785-7588](tel:+14087857588)
 
-Ask your provider what their cleanup includes:
+Santa Clara & San Mateo Counties
 
-- Which areas will they clean?
-- Will they handle items in those areas?
-- What will they remove?
-- What will they disinfect?
-- How will they help protect nearby spaces?
-
-If they have already done the work your home needs, you may not need more cleanup.
-
-### Will you throw everything away?
-
-No. Some things can be cleaned. Others may need to go or need special care.
-
-We explain the options and discuss what to remove with you.
-
-### What if rodents are still getting in?
-
-Tell us when you call. Rodents can leave new waste after cleanup.
-
-We discuss when to clean based on the pest-control work your home needs.
-
-We do not trap rodents, treat pests, or seal entry holes.
-
-### Are sanitizing and disinfecting the same?
-
-No. Surface sanitizers kill bacteria. Disinfectants can kill certain bacteria and viruses.
-
-What a product can kill depends on its label. It must also be used as directed.
-
-[Read the EPA’s explanation](https://www.epa.gov/coronavirus-and-disinfectants/whats-difference-between-products-disinfect-sanitize-and-clean).
-
-### What should I do before your visit?
-
-Leave the waste and affected items alone. You do not need to move them for our visit.
-
-Do not sweep or vacuum rodent droppings, urine, or nests. The CDC warns that this can send particles with germs into the air.
-
-If you have already cleaned some of the area, tell us what you did.
-
-[Read the CDC’s cleanup guide](https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html).
-
----
-
-## What does cleanup cost?
-
-### Small-area cleanup — starts at $500
-
-For a small amount of rodent waste in one area that is easy to reach.
-
-Your price depends on the mess, the materials, and the work needed.
-
-### Larger cleanup jobs — start at $1,500
-
-For larger areas, waste in several places, or more items and materials to remove.
-
-Your price depends on:
-
-- How much waste there is.
-- How hard it is to reach.
-- What needs cleaning or removal.
-- What steps are needed to protect nearby areas.
-- How the waste must be disposed of.
-
-**You receive a written price before work starts.**
-
-### On-site assessment — $145
-
-We visit your property, check the affected areas we can reach, and give you a written cleanup plan and quote.
-
-**If you hire us, the full $145 counts toward your cleanup bill.**
-
-The fee pays for the visit and review. Cleanup costs extra.
-
-Start with a free phone and photo review. Some small jobs can be quoted without a separate visit.
-
----
-
-## Tell us what you found.
-
-Where did you find rodent waste? Is it in one spot or several rooms? Are boxes, furniture, or other items affected?
-
-Share a few details so we can help with the next step.
-
-**Name**  
-**Phone**  
-**Email**  
-**Property city or ZIP code**  
-**Tell us what you found**
-
-**Request a Property Assessment**
-
-We will discuss your needs and explain any visit fee before we book.
-
-**Prefer to talk? Call (408) 785-7588.**
+© 2026 Aseptaclean, LLC

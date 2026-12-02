@@ -209,6 +209,23 @@ for (const campaign of campaigns) {
   check(campaign, "duplicate submission does not resend either email", sent.length === sentAfterFirst);
 }
 
+const service = {
+  key: "rodent_service",
+  route: "/rodent-dropping-cleanup-san-jose/",
+  anchor: "#rodent-form",
+  situation: "Rodent droppings or animal waste"
+};
+const serviceBucket = new MemoryR2();
+const serviceRequest = formFor(service, { property_city: "Campbell", property_detail: "Packed garage" });
+serviceRequest.append("property_media[]", jpeg());
+const serviceResponse = await post(serviceRequest, serviceBucket);
+check(service, "organic request with city, description and photo is accepted", serviceResponse.status === 201);
+const storedService = [...serviceBucket.objects.entries()].find(([key]) => key.endsWith("submission.json"));
+const serviceData = storedService && JSON.parse(storedService[1]).data;
+check(service, "organic route and city reach the lead record", serviceData?.property_city === "Campbell" && serviceData?.campaign_context === service.key);
+const wrongPage = formFor({ ...service, route: "/contact/" });
+check(service, "unrelated page cannot use the compact service contract", (await post(wrongPage)).status === 422);
+
 if (failures) {
   console.error(`\n${failures} campaign short-form check(s) failed.`);
   process.exitCode = 1;

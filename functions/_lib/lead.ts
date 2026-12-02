@@ -104,6 +104,11 @@ const leanRequiredFields = [
 ] as const;
 
 const compactCampaigns = {
+  rodent_service: {
+    route: "/rodent-dropping-cleanup-san-jose/",
+    situation: "Rodent droppings or animal waste",
+    roles: new Set<string>()
+  },
   rodent_assessment: {
     route: "/rodent-dropping-cleanup-san-jose/assessment/",
     situation: "Rodent droppings or animal waste",
@@ -471,7 +476,7 @@ const allowedValues: Record<string, Set<string>> = {
   privacy_consent: new Set(["yes"]),
   scope_acknowledgment: new Set(["yes"]),
   offer_type: new Set(["handoff_reset", "private_residence_reset"]),
-  campaign_context: new Set(["rodent_assessment", "estate_assessment"]),
+  campaign_context: new Set(Object.keys(compactCampaigns)),
   safety_routing: new Set([
     "no_known_condition",
     "possible_condition",

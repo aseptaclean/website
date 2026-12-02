@@ -262,7 +262,7 @@ export const ppcRodent = {
     eyebrow: "Rodent Cleanup · San Jose",
     heading: "Request received.",
     body: [
-      "We’ll review what you sent and discuss your needs, including any visit fee, before we book.",
+      "We’ll review what you sent and contact you about a free walkthrough.",
       "Sending this form does not approve cleanup work."
     ],
     emailSent: "A confirmation email is on its way to the address you gave us.",

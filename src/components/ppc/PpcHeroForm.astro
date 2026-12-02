@@ -64,7 +64,8 @@ interface Props {
    * Validated server-side identity for the two deliberately shortened campaign forms. Omit this
    * on every other caller so its existing fields and required-state contract stay unchanged.
    */
-  campaignContext?: "rodent_assessment" | "estate_assessment";
+  campaignContext?: "rodent_assessment" | "rodent_service" | "estate_assessment";
+  walkthroughFields?: boolean;
   /** Approved compact landing-page composition: only name and phone stay visible initially. */
   approvedLanding?: boolean;
   /** Optional role choices rendered inside the approved landing disclosure. */
@@ -136,6 +137,7 @@ const {
   situationValue,
   campaignContext,
   approvedLanding = false,
+  walkthroughFields = false,
   roleOptions,
   namePlaceholder,
   phonePlaceholder,
@@ -337,13 +339,19 @@ const uploadHelp = `${photoHelper} ${assessment.upload.visibleLimits}`;
         </Fragment>
       ) : null}
 
+      {walkthroughFields && (
+        <div class="ppc-form__field ppc-form__field--full">
+          <label for={`${formId}-city`}>Property city</label>
+          <input id={`${formId}-city`} name="property_city" type="text" autocomplete="address-level2" required />
+        </div>
+      )}
       <slot name="additional-fields" />
 
       {/* OPTIONAL FIELDS. Inline by default — no wrapper element, so the hoarding route's DOM and
           its short-desktop pairing rule are untouched. With `optionalDisclosureLabel` set they
           move inside a native <details>; see PpcOptionalFields.astro. */}
       <PpcOptionalFields label={optionalDisclosureLabel}>
-      {useShortCampaignFields && approvedLanding && (
+      {useShortCampaignFields && approvedLanding && !walkthroughFields && (
         <div class="ppc-form__field ppc-form__field--full">
           <label for={`${formId}-email`}>
             Email <span class="ppc-form__optional">(optional)</span>
@@ -502,7 +510,7 @@ const uploadHelp = `${photoHelper} ${assessment.upload.visibleLimits}`;
     >
       <span data-ppc-form-submit-label>{submitLabel}</span>
     </button>
-    <p class="ppc-form__microcopy">{microcopy}</p>
+    {microcopy && <p class="ppc-form__microcopy">{microcopy}</p>}
     <p class="ppc-form__status" data-ppc-form-status role="status" aria-live="polite" hidden></p>
   </form>
 </div>

@@ -1,0 +1,152 @@
+---
+import Analytics from "@components/Analytics.astro";
+import AnalyticsHead from "@components/AnalyticsHead.astro";
+import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
+import SeoHead from "@components/SeoHead.astro";
+import { site } from "@data/site";
+import "@styles/rodent-walkthrough.css";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  landing?: boolean;
+  faqs?: string[][];
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  landing = false,
+  faqs = [],
+} = Astro.props;
+const brand = "/hoarding-cleanup-santa-clara-san-mateo-counties";
+const consent = site.integrations.termly;
+const url = new URL(canonicalPath, site.urls.site).href;
+const schema = landing
+  ? []
+  : [
+      {
+        "@type": "Service",
+        name: title,
+        serviceType: "Rodent Droppings Cleanup",
+        description,
+        url,
+        provider: { "@id": new URL("/#business", site.urls.site).href },
+        areaServed: ["Santa Clara County", "San Mateo County"].map((name) => ({
+          "@type": "AdministrativeArea",
+          name,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: site.urls.site,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Rodent Droppings Cleanup",
+            item: url,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map(([question, answer]) => ({
+          "@type": "Question",
+          name: question,
+          acceptedAnswer: { "@type": "Answer", text: answer },
+        })),
+      },
+    ];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {consent.consentEnabled && (
+      <script
+        is:inline
+        id={consent.websiteUuid}
+        src={consent.consentScriptUrl}
+        data-name="termly-embed-banner"
+      ></script>
+    )}
+    <AnalyticsHead />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href={site.business.siteIconUrl} />
+    <link rel="stylesheet" href={brand + "/style.css"} />
+    <SeoHead {title} {description} {canonicalPath} {schema} />
+  </head>
+  <body>
+    <AnalyticsNoscript />
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="topbar">
+      <div class="container">
+        <a href={landing ? "#main" : "/"} aria-label="Aseptaclean">
+          <img
+            src={brand + "/assets/aseptaclean-header.webp"}
+            alt="AseptaClean — Biohazard &amp; Hoarding Cleanup"
+          />
+        </a>
+        <div class="top-contact">
+          {!landing && (
+            <nav class="top-links" aria-label="Page sections">
+              <a href="#work">Cleanup</a>
+              <a href="#cost">Cost</a>
+              <a href="#questions">FAQs</a>
+            </nav>
+          )}
+          <a href={site.business.phoneUri}>{site.business.phone}</a>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <img
+            src={brand + "/assets/aseptaclean-footer.webp"}
+            alt="AseptaClean — Biohazard &amp; Hoarding Cleanup"
+          />
+          <div>
+            <h2>Rodent cleanup</h2>
+            <nav>
+              <a href="#work">What we clean</a>
+              <a href="#cost">Cleanup cost</a>
+              <a href="#estimate">Free walkthrough</a>
+            </nav>
+          </div>
+          <div class="footer-contact">
+            <h2>Contact</h2>
+            <a href={site.business.phoneUri}>{site.business.phone}</a>
+            <p>Santa Clara &amp; San Mateo Counties</p>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <small>© {new Date().getFullYear()} Aseptaclean, LLC</small>
+          <nav aria-label="Legal and preferences">
+            <a href={site.urls.privacyPolicy}>Privacy Policy</a>
+            <a href={site.urls.terms}>Terms &amp; Conditions</a>
+            <a href={site.urls.cookiePolicy}>Cookie Policy</a>
+            <button type="button" class="termly-display-preferences">
+              Cookie Preferences
+            </button>
+          </nav>
+        </div>
+      </div>
+    </footer>
+    <Analytics />
+  </body>
+</html>

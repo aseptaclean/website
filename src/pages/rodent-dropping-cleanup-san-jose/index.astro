@@ -1,134 +1,196 @@
 ---
-import "@styles/public-landing-brand.css";
-// Owner-approved 2026-09-19 rodent-service kit; advertising route remains independent.
-import BaseLayout from "@layouts/BaseLayout.astro";
-import AssignedPhoto from '@components/ac/AssignedPhoto.astro';
-import rodentHero from '../../assets/aseptaclean/public-pages/rodent-service/01-rodent-service-garage-inspection.webp';
-import rodentAttic from '../../assets/aseptaclean/public-pages/rodent-service/02-rodent-service-attic-evidence.webp';
-import rodentBelongings from '../../assets/aseptaclean/public-pages/rodent-service/03-rodent-service-affected-belongings.webp';
-import rodentDocument from '../../assets/aseptaclean/public-pages/rodent-service/04-rodent-service-document-droppings.webp';
-import Header from "@components/Header.astro";
+import RodentLayout from "@layouts/RodentLayout.astro";
+import RodentProjects from "@components/rodent/RodentProjects.astro";
 import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
-import { site } from "@data/site";
-import { rodentServicePage as page } from "@data/rodentServicePage";
-import "@styles/aseptaclean-rodent.css";
-import "@styles/hero-consistency.css";
-import '@styles/assigned-photos.css';
-import '@styles/public-page-rhythm.css';
+import { frontmatter as copy } from "../../../docs/Aseptaclean_Rodent_Service_Page_Copy.md";
+import photo03 from "../../assets/aseptaclean/public-pages/rodent-service/03-rodent-service-affected-belongings.webp";
+import photo04 from "../../assets/aseptaclean/public-pages/rodent-service/04-rodent-service-document-droppings.webp";
 const faqs = [
-  {
-    "question": "Do you clean attics and crawl spaces?",
-    "answer": "Yes. We assess the entrance, available working space, affected materials, and extent of the waste before confirming the cleanup we can perform."
-  },
-  {
-    "question": "Can you remove affected insulation?",
-    "answer": "Yes. Removal of affected insulation can be included in your proposal. We do not install replacement insulation."
-  },
-  {
-    "question": "Do you provide pest control?",
-    "answer": "No. Our service addresses waste and affected materials. Trapping, pest treatment, and sealing entry points require another provider. Tell us if you are still seeing rodents or fresh signs of activity."
-  },
-  {
-    "question": "Will everything need to be thrown away?",
-    "answer": "Not necessarily. The material and condition matter. We explain which belongings we propose to clean and which we recommend removing. Removal decisions are reviewed with you before work starts."
-  },
-  {
-    "question": "How much will the cleanup cost?",
-    "answer": "Small cleanup jobs start at $500. Larger cleanup jobs start at $1,500. The on-site assessment is $145, credited toward the cleanup if you proceed. Final pricing depends on the affected areas, access, contamination, and materials requiring removal. You receive a written proposal before committing to the cleanup."
-  },
-  {
-    "question": "Can I send photos first?",
-    "answer": "Yes. Photos can help us understand the location and visible conditions. An on-site assessment may still be needed. Take photos only from somewhere you can safely access; do not sweep or vacuum rodent waste to prepare for a photo or visit."
-  }
-];
-const schema = [
-  { "@type": "Service", serviceType: "Rodent Droppings & Animal Waste Cleanup", name: "Rodent Droppings & Animal Waste Cleanup", description: page.seo.description, url: new URL(page.route, site.urls.site).href, provider: { "@id": new URL("/#business", site.urls.site).href }, areaServed: ["San Jose", "Santa Clara", "Sunnyvale", "Mountain View", "Palo Alto", "Menlo Park", "Redwood City", "San Mateo"].map(name => ({ "@type": "City", name })) },
-  { "@type": "BreadcrumbList", itemListElement: [ { "@type": "ListItem", position: 1, name: "Home", item: site.urls.home }, { "@type": "ListItem", position: 2, name: "Rodent Droppings & Animal Waste Cleanup", item: new URL(page.route, site.urls.site).href } ] },
-  { "@type": "FAQPage", mainEntity: faqs.map(item => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) }
+  [
+    "Do I need to empty the garage before you come?",
+    "No. Seeing the garage as it is helps us estimate the work. If boxes or furniture block an affected area, leave them in place and tell us what you found.",
+  ],
+  [
+    "Can I send photos first?",
+    "Yes. A wide photo from the doorway helps us see the room, the belongings, and the path in. If you already have a close-up of the affected area, send that too. The assessment is free whether we start virtually or visit the property.",
+  ],
+  [
+    "What if I’m still seeing rats or mice?",
+    "Contact a pest-control provider about the active problem. Once they confirm it’s resolved, we can assess the droppings, nesting material, and affected belongings left behind. If pest control has already visited, their notes or photos can help us understand where they found activity.",
+  ],
+  [
+    "Where does Aseptaclean work?",
+    "We’re based in Campbell and serve Santa Clara and San Mateo counties, including San Jose, Santa Clara, Sunnyvale, Mountain View, Palo Alto, Menlo Park, Redwood City, and San Mateo. For properties outside these counties, call with the city and project details.",
+  ],
 ];
 ---
-<BaseLayout landingBrand title={page.seo.title} description={page.seo.description} canonicalPath={page.route} schema={schema}>
-<Fragment slot="header"><div class="rodent-utility"><div>Specialty property cleanup · South Bay &amp; Peninsula<span>Rodent &amp; Animal Waste Cleanup</span></div></div><Header landingBrand /></Fragment>
-<div id="ac-rodent">
-<section class="hero"><AssignedPhoto src={rodentHero} alt="Technician inspecting rodent activity around garage shelving." kind="hero" position="center 52%" /><div class="wrap"><div class="hero-copy"><p class="eyebrow">Rodent &amp; Animal Waste Cleanup</p><h1 class="ac-type-rodent-hero">Take Back Your Space.<br/>Leave the Cleanup to Us.</h1><p class="body">Cleanup for rodent droppings, urine, nesting materials, and animal waste. We assess affected rooms, belongings, attics, and crawl spaces, then explain the work and price.</p><div class="actions"><a class="action light" href="#rodent-contact">Request an Assessment <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a class="action outline" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></div></section>
-<div class="wrap"><div class="trust"><div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-check" aria-hidden="true" class="lucide lucide-clipboard-check"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="m9 14 2 2 4-4"></path></svg><div><strong>Written Plan &amp; Price</strong><span>Review the work before it starts</span></div></div><div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="user-round-check" aria-hidden="true" class="lucide lucide-user-round-check"><path d="M2 21a8 8 0 0 1 13.292-6"></path><circle cx="10" cy="8" r="5"></circle><path d="m16 19 2 2 4-4"></path></svg><div><strong>Owner-Operated</strong><span>Speak directly with the owner</span></div></div><div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><div><strong>Beyond the Living Space</strong><span>Cleanup for attics &amp; crawl spaces</span></div></div></div></div>
-<section class="section" id="rodent-scope"><div class="wrap"><div class="section-top"><div><p class="eyebrow">Where we help</p><h2 class="ac-type-rodent-section">Waste in places you need to use again.</h2></div><p>You may have found droppings in one cabinet or waste throughout a storage area. Tell us where you found it and whether rodents are still active. We handle the cleanup; pest control is a separate service.</p></div><div class="scope-grid">
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cooking-pot" aria-hidden="true" class="lucide lucide-cooking-pot"><path d="M2 12h20"></path><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"></path><path d="m4 8 16-4"></path><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"></path></svg><div><h3 class="ac-type-rodent-scope">Kitchens &amp; Cabinets</h3><p>Remove waste and clean affected surfaces in cabinets, pantries, drawers, and kitchen areas.</p></div></div>
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="warehouse" aria-hidden="true" class="lucide lucide-warehouse"><path d="M18 21V10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v11"></path><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 1.132-1.803l7.95-3.974a2 2 0 0 1 1.837 0l7.948 3.974A2 2 0 0 1 22 8z"></path><path d="M6 13h12"></path><path d="M6 17h12"></path></svg><div><h3 class="ac-type-rodent-scope">Garages &amp; Storage</h3><p>Address droppings and nesting debris around shelving, boxes, and stored belongings.</p></div></div>
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="armchair" aria-hidden="true" class="lucide lucide-armchair"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"></path><path d="M5 18v2"></path><path d="M19 18v2"></path></svg><div><h3 class="ac-type-rodent-scope">Living Spaces</h3><p>Clean animal waste and assess affected surfaces and materials in rooms throughout the property.</p></div></div>
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="house" aria-hidden="true" class="lucide lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg><div><h3 class="ac-type-rodent-scope">Attics</h3><p>Remove droppings, nesting debris, and affected insulation included in the cleanup.</p></div></div>
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="layers" aria-hidden="true" class="lucide lucide-layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg><div><h3 class="ac-type-rodent-scope">Crawl Spaces</h3><p>Clean accessible affected areas beneath the home, with entry and working space assessed first.</p></div></div>
-<div class="scope-item"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package-open" aria-hidden="true" class="lucide lucide-package-open"><path d="M12 22v-9"></path><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"></path><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"></path><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"></path></svg><div><h3 class="ac-type-rodent-scope">Belongings &amp; Contents</h3><p>Review affected items and explain what we propose to clean or remove before you decide.</p></div></div>
-</div></div></section>
-<section class="section warm" id="rodent-attic"><div class="wrap"><div class="split"><div><div class="wide-heading"><p class="eyebrow">Attics &amp; crawl spaces</p><h2 class="ac-type-rodent-section"><span class="ac-heading-line">The cleanup includes</span> <span class="ac-heading-line">the spaces out of sight.</span></h2></div><p>Droppings and nesting materials can collect above the ceiling or beneath the floor. We assess access, the affected surfaces, and whether contaminated insulation needs removal.</p><p style="font-size:13px">We do not install replacement insulation, seal entry points, or provide pest control. Tell us what has already been done to address the animals.</p><div class="actions"><a class="action" href="#rodent-contact">Request an Assessment <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></div><div><AssignedPhoto src={rodentAttic} alt="Rodent evidence on an attic platform beside insulation and timber framing." /></div></div><ul class="checks attic-points"><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg>Remove droppings and nesting materials.</li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg>Remove affected insulation where included.</li><li><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check"><path d="M20 6 9 17l-5-5"></path></svg>Clean accessible surfaces covered by the job.</li></ul></div></section>
-<section class="section" id="rodent-belongings">
-<div class="wrap"><div class="split"><div><div class="wide-heading"><p class="eyebrow">Your belongings matter</p><h2 class="ac-type-rodent-section"><span class="ac-heading-line">Clear decisions.</span> <span class="ac-heading-line">No guesswork about your things.</span></h2></div><p>Finding droppings around stored belongings raises another question: what can you keep?</p><p>We review the affected items, their materials, and their condition. You see what we propose to clean or remove before authorizing the work. Tell us about important belongings that need individual attention.</p></div>
-<div class="assigned-photo-frame"><AssignedPhoto src={rodentBelongings} alt="Black-gloved hands inspecting a damaged carton of stored fabrics." kind="fill" /><div class="image-note">Your property. Your decisions.<small>Review proposed removal before work starts.</small></div></div>
-</div>
-<div class="audience belongings-steps">
-<div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="package-check" aria-hidden="true" class="lucide lucide-package-check"><path d="M12 22V12"></path><path d="m16 17 2 2 4-4"></path><path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753"></path><path d="M3.29 7 12 12l8.71-5"></path><path d="m7.5 4.27 8.997 5.148"></path></svg><div><h3 class="ac-type-rodent-decision">Review what is affected</h3><p>Identify the belongings and surfaces involved, including items that need closer review.</p></div></div>
-<div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="messages-square" aria-hidden="true" class="lucide lucide-messages-square"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"></path></svg><div><h3 class="ac-type-rodent-decision">Agree on the next step</h3><p>Discuss what can be included in cleaning and what is proposed for removal.</p></div></div>
-<div><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clipboard-list" aria-hidden="true" class="lucide lucide-clipboard-list"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg><div><h3 class="ac-type-rodent-decision">Put the scope in writing</h3><p>Record the approved work and any items or areas excluded from it.</p></div></div>
-</div>
-</div>
-</section>
-<section class="band"><div class="wrap"><div><h2 class="ac-type-rodent-band">Not sure how much needs cleaning?</h2><p>Start with where you found the waste and what you noticed. We’ll ask about access, affected belongings, and any pest-control work already completed.</p></div><a class="action light" href="#rodent-contact">Request an Assessment <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div></section>
-<section class="section" id="rodent-process"><div class="wrap"><p class="eyebrow">Our process</p><h2 class="ac-type-rodent-section">A clear plan from first call to finish.</h2><div class="steps"><div class="step"><b>01</b><h3 class="ac-type-rodent-step">Tell Us What You Found</h3><p>Share the property’s location, affected areas, and whether animals are still active. Photos can help explain the condition.</p></div><div class="step"><b>02</b><h3 class="ac-type-rodent-step">Review the Scope</h3><p>We assess the work and provide a written price. You can ask questions before deciding to proceed.</p></div><div class="step"><b>03</b><h3 class="ac-type-rodent-step">Complete the Cleanup</h3><p>We remove approved waste and materials and clean the areas listed in your proposal.</p></div><div class="step"><b>04</b><h3 class="ac-type-rodent-step">Review the Work</h3><p>Review the completed cleanup and receive the photos and records included in your scope.</p></div></div></div></section>
-<section class="section warm before-work"><div class="wrap"><div class="split"><div><div class="wide-heading"><p class="eyebrow">Before work begins</p><h2 class="ac-type-rodent-section"><span class="ac-heading-line">Know what’s included.</span> <span class="ac-heading-line">Know what comes next.</span></h2></div><p>A few affected shelves and an attic filled with contaminated insulation require different work. The amount of waste, access, belongings, and materials to remove all affect the price.</p><p>Your proposal identifies the areas and tasks included. If we find a condition that changes the job, we explain the additional work and price before you approve it.</p></div>
-<AssignedPhoto src={rodentDocument} alt="Black-gloved hands photographing rodent droppings beside a washing machine." class="assigned-photo--wide" />
-</div>
-<div aria-label="Cleanup starting prices" class="job-pricing"><div><h3 class="ac-type-rodent-price">Small cleanup jobs</h3><p class="starting-label">Starting at</p><p class="price-value">$500</p></div><div><h3 class="ac-type-rodent-price">Larger cleanup jobs</h3><p class="starting-label">Starting at</p><p class="price-value">$1,500</p></div></div><p class="pricing-explanation">Final cleanup pricing depends on the affected areas, access, contamination, and materials requiring removal.</p><div class="assessment-band"><div><h3 class="ac-type-rodent-assessment">On-site assessment · $145</h3><p class="price-note">Credited toward the cleanup if you proceed.</p></div><div class="actions"><a class="action" href="#rodent-contact">Request an Assessment</a></div></div><div class="boundaries"><div><h3 class="ac-type-rodent-subheading">Cleanup &amp; Removal</h3><p>Waste removal, cleaning of affected areas, and approved removal of contaminated materials. Insulation removal is included only when listed in your proposal.</p></div><div><h3 class="ac-type-rodent-subheading">Separate Services</h3><p>Pest control, entry-point sealing, repairs, and insulation replacement require another provider. Let us know about ongoing activity so we can discuss the timing of cleanup.</p></div></div>
-<div class="scope-disclosures" data-nosnippet>{page.stillGettingIn.complianceClauses.map(clause => <p>{clause}</p>)}</div></div></section>
-<section class="section" id="rodent-faq"><div class="wrap faq-layout"><div class="faq-heading"><p class="eyebrow">Common questions</p><h2 class="ac-type-rodent-section">A few things you may be wondering.</h2></div><div class="faq-list">
-<details open=""><summary>Do you clean attics and crawl spaces?</summary><p>Yes. We assess the entrance, available working space, affected materials, and extent of the waste before confirming the cleanup we can perform.</p></details>
-<details><summary>Can you remove affected insulation?</summary><p>Yes. Removal of affected insulation can be included in your proposal. We do not install replacement insulation.</p></details>
-<details><summary>Do you provide pest control?</summary><p>No. Our service addresses waste and affected materials. Trapping, pest treatment, and sealing entry points require another provider. Tell us if you are still seeing rodents or fresh signs of activity.</p></details>
-<details><summary>Will everything need to be thrown away?</summary><p>Not necessarily. The material and condition matter. We explain which belongings we propose to clean and which we recommend removing. Removal decisions are reviewed with you before work starts.</p></details>
-<details><summary>How much will the cleanup cost?</summary><p>Small cleanup jobs start at $500. Larger cleanup jobs start at $1,500. The on-site assessment is $145, credited toward the cleanup if you proceed. Final pricing depends on the affected areas, access, contamination, and materials requiring removal. You receive a written proposal before committing to the cleanup.</p></details>
-<details><summary>Can I send photos first?</summary><p>Yes. Photos can help us understand the location and visible conditions. An on-site assessment may still be needed. Take photos only from somewhere you can safely access; do not sweep or vacuum rodent waste to prepare for a photo or visit.</p></details>
-</div><div class="faq-contact"><p>Have a question about your property? Tell us what you found.</p><div class="actions"><a class="action outline" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></div></section>
-<section class="section warm" id="rodent-area"><div class="wrap coverage"><div><p class="eyebrow">Service area</p><h2 class="ac-type-rodent-section">South Bay<br/>&amp; Peninsula.</h2><p>Rodent and animal waste cleanup in Santa Clara County and San Mateo County. Share the property’s location and affected areas so we can confirm availability.</p></div><div><h3 class="ac-type-rodent-area">Santa Clara County</h3><ul><li>Campbell</li><li>Cupertino</li><li>Gilroy</li><li>Los Altos</li><li>Los Altos Hills</li><li>Los Gatos</li><li>Milpitas</li><li>Monte Sereno</li><li>Morgan Hill</li><li>Mountain View</li><li>Palo Alto</li><li>San Jose</li><li>Santa Clara</li><li>Saratoga</li><li>Sunnyvale</li></ul></div><div><h3 class="ac-type-rodent-area">San Mateo County</h3><ul><li>Atherton</li><li>Belmont</li><li>Brisbane</li><li>Burlingame</li><li>Colma</li><li>Daly City</li><li>East Palo Alto</li><li>Foster City</li><li>Half Moon Bay</li><li>Hillsborough</li><li>Menlo Park</li><li>Millbrae</li><li>Pacifica</li><li>Portola Valley</li><li>Redwood City</li><li>San Bruno</li><li>San Carlos</li><li>San Mateo</li><li>Woodside</li></ul></div></div></section>
-<section class="quiet"><div class="wrap"><div><h2 class="ac-type-rodent-closing">Let’s make a plan for your property.</h2><p>Tell us where you found waste and what you need help cleaning. You do not need to know the full extent before contacting us.</p></div><a class="action" href="#rodent-contact">Request an Assessment</a></div></section>
-<section class="section" id="rodent-contact"><div class="wrap"><div id="rodent-form" class="formwrap"><p class="eyebrow">Contact Aseptaclean</p><h2 id="rodent-contact-title" class="ac-type-rodent-section center">Tell us what needs cleanup.</h2><p>Describe the affected areas and whether rodents or animals are still active. Mention any pest-control work already completed.</p><p class="assessment-fee">On-site assessment: $145, credited toward the cleanup if you proceed.</p><PpcHeroForm
-  formId="rodent-form-panel"
-  headingId="rodent-contact-title"
-  entryRoute={`${page.route}#rodent-form`}
-  situationValue="Rodent droppings or animal waste"
-  submitLabel="Send Message"
-  detailLabel="What Have You Found?"
-  emailBeforeZip
-  photoHelper="Photos of the affected area help."
-  microcopy={page.form.microcopy}
-  thankYouRoute="/thank-you/"
-  tone="light"
->
- <div slot="additional-fields" class="ppc-form__field affected-area">
-  <label for="rodent-form-panel-area">Affected Area</label>
-  <select id="rodent-form-panel-area" name="affected_area" required>
-   <option value="">Select an area</option>
-   {['Kitchen or cabinets','Garage or storage','Living spaces','Attic','Crawl space','Multiple areas / not sure'].map(area => <option>{area}</option>)}
-  </select>
- </div>
-</PpcHeroForm></div></div></section>
-</div>
 
-<script>
- const form = document.querySelector<HTMLFormElement>('#rodent-form-panel');
- form?.addEventListener('formdata', (event) => {
-  const area = event.formData.get('affected_area');
-  if (area) event.formData.set('property_detail', `Affected area: ${area}\n\n${event.formData.get('property_detail') ?? ''}`);
-  event.formData.delete('affected_area');
- });
- document.querySelectorAll<HTMLAnchorElement>('#ac-rodent a[href="#rodent-contact"]').forEach(link => link.addEventListener('click', event => {
-  event.preventDefault();
-  document.querySelector('#rodent-contact')?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  document.querySelector<HTMLInputElement>('#rodent-form-panel-name')?.focus({preventScroll:true});
- }));
-</script>
-</BaseLayout>
-<style>
-.rodent-utility { background:#122840;color:#dbe5ee;font-size:11px;letter-spacing:.025em;padding:7px 0; }
-.rodent-utility > div { width:min(1120px,calc(100% - 72px));margin:auto;display:flex;justify-content:space-between;gap:15px; }
-@media(max-width:850px){.rodent-utility > div {width:calc(100% - 40px);}}
-@media(max-width:620px){.rodent-utility span {display:none;}}
-</style>
+<RodentLayout
+  title={copy.title}
+  description={copy.meta_description}
+  canonicalPath="/rodent-dropping-cleanup-san-jose/"
+  faqs={faqs}
+>
+  <section class="opening">
+    <div class="container hero-grid">
+      <p class="overline">Aseptaclean · South Bay &amp; Peninsula</p>
+      <h1>Rodent Droppings Cleanup in Santa Clara &amp; San Mateo Counties</h1>
+      <p class="intro-copy">
+        We clean packed garages, storage units, and homes where rat or mouse
+        waste has spread through belongings or across several rooms.
+      </p>
+      <p class="intro-copy">
+        If reaching the floor means unloading shelves, sorting boxes, or moving
+        furniture, our crew can handle that work as part of the cleanup. You
+        decide what stays. We carry out approved items, remove nesting debris,
+        and clean the areas we uncover.
+      </p>
+      <p class="intro-copy">
+        You can start with a phone call, photos, or a free walkthrough. You’ll
+        speak directly with the owner and get a written estimate before you
+        book.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#estimate">
+          Request a Free Walkthrough
+        </a>
+        <a class="phone" href="tel:+14087857588">
+          Talk With the Owner · (408) 785-7588
+        </a>
+      </div>
+    </div>
+  </section>
+  <div class="proof container" aria-label="What to expect">
+    <strong>Free walkthrough</strong>
+    <strong>You approve what goes</strong>
+    <strong>Written cleanup estimate</strong>
+  </div>
+  <RodentProjects />
+  <div class="wash">
+    <section id="work" class="wrap split">
+      <img
+        src={photo03.src}
+        width={photo03.width}
+        height={photo03.height}
+        loading="lazy"
+        alt="Gloved hands checking a damaged box of stored fabrics."
+      />
+      <div>
+        <h2>Rat and mouse droppings in a garage or storage unit</h2>
+        <p>
+          Before clearing a packed space, we ask what you need out of it. You
+          might want the garage ready to park in again, or a storage unit
+          emptied in time to return the key. Tell us which belongings need a
+          closer look and who can make decisions about the rest.
+        </p>
+        <p>
+          You can leave those boxes where they are for the assessment. Show us
+          where you found the droppings and point out anything you want us to
+          pay special attention to. We’ll look at what needs to be moved, which
+          items can be cleaned, and what we recommend removing. You decide what
+          stays and what we can take away.
+        </p>
+        <p class="detail-note">
+          At one local storage unit we assessed, droppings had collected along a
+          wall and in a back corner near open boxes. The unit held collectibles
+          and stuffed animals. A price to haul everything away wouldn’t have
+          answered the owner’s first question: <em>What can I keep?</em> That’s
+          why we look at the belongings as well as the space around them when we
+          prepare an estimate.
+        </p>
+      </div>
+    </section>
+  </div>
+  <div class="">
+    <section class="wrap split reverse">
+      <div>
+        <h2>Rodent cleanup inside a home or rental property</h2>
+        <p>
+          Sometimes droppings turn up in a pantry, behind the stove, or inside
+          drawers that hold dishes and utensils. If several rooms are affected,
+          we can include them in one cleanup plan. Your estimate will name the
+          rooms, surfaces, and belongings we’ll handle so you know exactly what
+          you’re approving.
+        </p>
+        <p>
+          If you’re a property manager, we can give you a written estimate to
+          send to the owner. If you’re arranging cleanup for a relative, tell us
+          who has a key and which belongings the family wants kept. Once we
+          agree on access and instructions, you can be off-site while we work.
+          We can include completion photos so you can see the areas we cleaned.
+        </p>
+      </div>
+      <img
+        src={photo04.src}
+        width={photo04.width}
+        height={photo04.height}
+        loading="lazy"
+        alt="Gloved hand documenting droppings beside a washing machine."
+      />
+    </section>
+  </div>
+  <section id="cost" class="wash pad">
+    <div class="wrap price">
+      <h2>What does rodent droppings cleanup cost?</h2>
+      <p>
+        On a packed garage job, our estimate can cover the time to unload
+        shelving, review damaged belongings, take out the items you approve, and
+        remove droppings and nesting debris. Once the shelves and floor are
+        exposed, we clean those surfaces. If another room is affected, you’ll
+        see its work listed separately.
+      </p>
+      <p>
+        <strong>
+          Cleanup projects start at $2,000. The walkthrough is free.
+        </strong>
+      </p>
+      <p>
+        During the assessment, we’ll explain what your property needs. You’ll
+        get the proposed work and price in writing and can decide from there.
+      </p>
+    </div>
+  </section>
+  <section id="questions" class="wrap faq pad">
+    <h2>Common questions</h2>
+    {faqs.map(([question, answer]) => (
+      <details>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </section>
+  <span id="rodent-contact"></span>
+  <section id="estimate" class="wash">
+    <div id="rodent-form" class="wrap closer pad contact">
+      <div>
+        <h2 id="form-title">Tell us what you found</h2>
+        <p>
+          Start with the city, where you found droppings, and what’s stored in
+          the affected area. If there’s something you especially want to save,
+          tell us about that, too.
+        </p>
+        <a class="endcall" href="tel:+14087857588">
+          Talk With the Owner · (408) 785-7588
+        </a>
+      </div>
+      <div class="endbox">
+        <PpcHeroForm
+          formId="rodent-form-panel"
+          headingId="form-title"
+          entryRoute="/rodent-dropping-cleanup-san-jose/#rodent-form"
+          situationValue="Rodent droppings or animal waste"
+          campaignContext="rodent_service"
+          approvedLanding
+          walkthroughFields
+          detailLabel="Where did you find droppings?"
+          photoHelper=""
+          microcopy=""
+          submitLabel="Request a Free Walkthrough"
+          thankYouRoute="/thank-you/"
+          tone="light"
+          turnstileSize="compact"
+        />
+      </div>
+    </div>
+  </section>
+</RodentLayout>
