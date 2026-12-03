@@ -22,6 +22,7 @@ import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
 import SeoHead from "@components/SeoHead.astro";
 import PpcHeader from "@components/ppc/PpcHeader.astro";
 import PpcFooter from "@components/ppc/PpcFooter.astro";
+import MobileCTA from "@components/MobileCTA.astro";
 import PpcStickyBar from "@components/ppc/PpcStickyBar.astro";
 import { site } from "@data/site";
 import { isLaunchPublicPath } from "@data/launchArchitecture";
@@ -46,6 +47,7 @@ interface Props {
   stickyHideWhileFormVisible?: boolean;
   /** Approved static landing pages do not include the campaign sticky bar. */
   showStickyBar?: boolean;
+  useMobileContactBar?: boolean;
   /** Illustrative-photography disclosure, rendered in the footer rather than in the hero. */
 }
 
@@ -61,6 +63,7 @@ const {
   stickySecondaryLabel,
   stickyHideWhileFormVisible = false,
   showStickyBar = true,
+  useMobileContactBar = false,
 } = Astro.props;
 
 const termlyConsent = site.integrations.termly;
@@ -114,7 +117,8 @@ const effectiveNoindex = noindex || hiddenFromLaunch;
       <slot />
     </main>
     <slot name="footer"><PpcFooter /></slot>
-    {showStickyBar && (
+    {useMobileContactBar && <MobileCTA formHref={stickyFormHref} />}
+    {showStickyBar && !useMobileContactBar && (
       <PpcStickyBar
         heroSelector={stickyHeroSelector}
         formHref={stickyFormHref}
