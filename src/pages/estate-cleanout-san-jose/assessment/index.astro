@@ -11,7 +11,7 @@ import "@styles/approved-landing.css";
 const roles = ["Family member", "Executor / personal representative", "Trustee / fiduciary", "Real estate professional", "Property owner", "Other / not sure"] as const;
 ---
 
-<PpcLayout title="Inherited Home Cleanouts | Aseptaclean" description="Inherited home cleanouts, hoarding and contamination cleanup in the South Bay and Peninsula." canonicalPath={ppcEstate.route} stickyHeroSelector="#top" stickyFormHref="#contact" stickySecondaryLabel="Request a callback" showStickyBar={false}>
+<PpcLayout title="Inherited Home Cleanouts | Aseptaclean" description="Inherited home cleanouts, hoarding and contamination cleanup in the South Bay and Peninsula." canonicalPath={ppcEstate.route} stickyHeroSelector="#top" stickyFormHref="#contact" stickySecondaryLabel="Request a callback" showStickyBar={false} useMobileContactBar>
   <Fragment slot="header"><header class="approved-landing-header"><div class="lp-container lp-header"><a href="#top" class="lp-logo" aria-label="Aseptaclean home"><img src={site.business.logoUrl} width="900" height="215" alt="Aseptaclean" /></a><a class="lp-call" href={site.business.phoneUri} aria-label={`Call Aseptaclean at ${site.business.phone}`}>{site.business.phone}</a></div></header></Fragment>
 
   <div class="approved-landing lp-estate" id="top">
