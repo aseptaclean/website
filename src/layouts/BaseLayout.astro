@@ -28,6 +28,7 @@ interface Props {
   canonicalPath: string;
   noindex?: boolean;
   showMobileCta?: boolean;
+  mobileCtaFormHref?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -45,6 +46,7 @@ const {
   canonicalPath,
   noindex = false,
   showMobileCta = true,
+  mobileCtaFormHref,
   schema
 } = Astro.props;
 
@@ -125,7 +127,7 @@ const isHome = Astro.url.pathname === "/";
       <slot />
     </main>
     <slot name="footer"><Footer homepage={isHome} landingBrand={landingBrand} /></slot>
-    {showMobileCta && <MobileCTA />}
+    {showMobileCta && <MobileCTA formHref={mobileCtaFormHref} />}
     <Analytics />
   </body>
 </html>
