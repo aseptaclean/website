@@ -1,249 +1,42 @@
 ---
-// ABOUT — recomposed 2026-09-04 onto the shared ClearPath/911 section system (doc 30 §6.0).
-//
-// COPY IS UNCHANGED. Neither copy document supplied by the owner has an About section
-// (docs/20-COPY-MAP.md §2), so nothing here was rewritten: the H1, lead, founder heading and
-// body, and the three operating principles are the approved strings already in
-// src/data/doc27CompanyPages.ts, and the founder-authority-limit clause is doc 21 §2.4 verbatim
-// via src/data/site.ts. This pass changed the page's composition, not its words.
-//
-// FOUNDER PORTRAIT INSTALLED 2026-09-05 — the asset dependency this file used to record is
-// closed. The owner supplied a genuine photograph of Matthew Ruiz (1152x1536, 3:4) in the
-// website image package; docs/page-briefs/ABOUT.md wants a real portrait at roughly half the
-// founder split, and docs/06-ASSET-MANIFEST.md requires a genuine asset for a real-proof role.
-// This is that asset, so the split renders its media column again instead of collapsing to one
-// readable column with a `needsAsset` note.
-//
-// It is a real company photograph; the other images on this page are licensed or generated
-// reference imagery. That distinction lives in docs/06-ASSET-MANIFEST.md — the visitor-facing
-// reference captions were removed 2026-09-05 at the owner's instruction, so no image on this
-// page carries a caption.
-//
-// Historical note kept for traceability: before this package there was no portrait in the
-// repository at all, and the only founder-named files were viewport screenshots under
-// artifacts/. A stock or generated person was never an acceptable substitute (AGENTS.md §0.3).
-// DEDUPLICATION PASS 2026-09-04, profile AC-CP70-91130-1.1 §7 + docs/page-briefs/ABOUT.md.
-// The brief draws About from BOTH Homepage → "Why Aseptaclean" AND the dedicated About copy, and
-// combining the two sources restated the founder's background three times in one section. Each
-// removal below is recorded in docs/page-briefs/ABOUT.md § "Intentional omissions" so a later
-// pass does not restore it. No unique fact, qualification or service boundary was dropped, and
-// no source document was edited — only which occurrence this page renders.
 import BaseLayout from "@layouts/BaseLayout.astro";
-import AcPageHero from "@components/ac/AcPageHero.astro";
-import AcTrustStrip from "@components/ac/AcTrustStrip.astro";
-import AcIntro from "@components/ac/AcIntro.astro";
-import AcSplit from "@components/ac/AcSplit.astro";
-import AcDarkBand from "@components/ac/AcDarkBand.astro";
-import AcFinalCta from "@components/ac/AcFinalCta.astro";
-import { aboutPage } from "@data/doc27CompanyPages";
-import { home } from "@data/publicCopy";
-import { legal, site } from "@data/site";
-
-// The compact About hero is package slot 02 (`property-interior-introduction`), the same
-// introduction image the homepage and Services hub use for their own introduction roles. The
-// scope dark band below is not in the package's placement index.
-//
-// REVISED 2026-09-05. That band held `equipment_gear.jpg`, a gloved-hands stock photograph, which
-// doc 21 §6 rules out on a public page and which had no recorded licence. It now takes package
-// slot 18, `home-property-scope-detail`, which is the image the package itself assigns to the
-// homepage's scope dark band — the same section role, on a different route. That is deliberate
-// cross-route reuse of an assigned image, not the invention of a new numbered slot.
-import propertyIntroduction from "../../assets/aseptaclean/property-interior-introduction.png";
+import Header from "@components/Header.astro";
+import { site, legal } from "@data/site";
 import founderPortrait from "../../assets/aseptaclean/founder-matthew-ruiz.jpeg";
-import propertyScopeDetail from "../../assets/aseptaclean/home-property-scope-detail.png";
-
-const schema = [
-  {
-    "@type": "Person",
-    "@id": new URL("/#founder", site.urls.site).href,
-    name: site.founder.name,
-    jobTitle: site.founder.title,
-    worksFor: { "@id": new URL("/#business", site.urls.site).href },
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "University of California, Riverside"
-    }
-  },
-  {
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.urls.home },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "About",
-        item: new URL("/about/", site.urls.site).href
-      }
-    ]
-  }
+import "@styles/public-landing-brand.css";
+const schema = [{"@type":"Person","@id":new URL("/#founder",site.urls.site).href,name:site.founder.name,jobTitle:site.founder.title,worksFor:{"@id":new URL("/#business",site.urls.site).href},alumniOf:{"@type":"CollegeOrUniversity",name:"University of California, Riverside"}},{"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:site.urls.home},{"@type":"ListItem",position:2,name:"About",item:new URL("/about/",site.urls.site).href}]}];
+const values = [
+["Respect for People","Every property has a story. Our job is to help, not to judge. We treat our clients, their homes and their belongings with respect, regardless of the conditions we encounter.","M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.7 4.5 4.5 0 0 1 8 2.7c0 6.5-8 11-8 11Z"],
+["Safety Comes First","We assess the conditions of each property, use appropriate protective equipment and follow procedures designed to protect our workers and others who may be affected by the cleanup.","M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4"],
+["Integrity","We explain what needs to be done, what it will cost and what is included. If something changes during the cleanup, we communicate with you before moving forward with additional work.","M12 3v17 M5 7h14 M5 7l-3 7h6L5 7 M19 7l-3 7h6l-3-7 M7 21h10"],
+["Accountability","We take responsibility for the work we agree to perform. We document our work and review the completed areas with our clients.","M9 3h6v4H9z M8 5H5v16h14V5h-3 M8 14l3 3 5-6"],
+["Privacy and Discretion","We understand that many of the situations we handle are personal. We respect your privacy and do not share identifiable project photos publicly without your permission.","M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"],
+["Continuous Improvement","We believe there is always room to improve. We invest in education, training, equipment and better procedures so we can continue improving the work we do.","M12 5c-3-2-6-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-3-1-6-1-9 1v15"]
 ];
+const training = ["Biohazard and trauma scene cleanup","Hoarding cleanup","Bloodborne pathogen safety","Respiratory protection","Personal protective equipment","Contamination control","Cleaning and disinfection procedures","Hazard communication"];
 ---
-
-<BaseLayout
-  title={aboutPage.seoTitle}
-  description={aboutPage.metaDescription}
-  canonicalPath="/about/"
-  schema={schema}
->
-  {/* Compact photographic introduction — brief: "concise introduction to Aseptaclean".
-      Two things were removed here, both duplicates:
-
-      1. `assurances` rendered "Owner-operated" and "Serving the South Bay & Peninsula" as a list
-         directly above AcTrustStrip, which renders those same two strings verbatim plus the
-         response time. Same words, twice, ~30px apart. The trust strip is the stronger version
-         (it is the shared sitewide band and carries the third fact), so the hero copy goes.
-      2. An unsourced body paragraph ("We work on properties where the condition is the
-         problem…"). It resolved to no named source — docs/20-COPY-MAP.md § Copy trace requires
-         every visible marketing sentence to resolve to one — and it restated the condition-first
-         point that home.why.close makes in the founder section below.
-
-      Removing both is also what brings the hero inside the §7 desktop budget at 1366x768. */}
-  <AcPageHero
-    eyebrow={aboutPage.eyebrow}
-    heading={aboutPage.h1}
-    headingId="about-hero-title"
-    lead={aboutPage.lead}
-    image={propertyIntroduction}
-    imageAlt="An unfurnished residential interior looking from the living room toward an adjoining hallway"
-  />
-
-  <AcTrustStrip />
-
-  {/* Founder — brief: Matthew Ruiz, his relevant background, and how it informs the approach.
-      This section stated the same background THREE times before this pass:
-
-        a. aboutPage.founderBody — "…a B.S. in Biochemistry from UC Riverside, pharmaceutical
-           manufacturing, and histology and surgical pathology."                        RETAINED
-        b. home.why.body[0]      — "Our founder's background includes biochemistry,
-           pharmaceutical manufacturing, and surgical pathology."                        REMOVED
-        c. homepage.founderCredentials — the same four facts again as a check list.      REMOVED
-
-      (a) is the strongest: it is this page's own approved About copy, it names Matthew, and it
-      is the most specific (UC Riverside, histology). (b) is the homepage's generic third-person
-      restatement of (a) and added nothing on a page whose subject is already Matthew. (c) added
-      only the word "communication" over (a). Both are still rendered on `/` by HomeFounder.
-
-      home.why.body[1] is KEPT — "That experience shaped the way…" is the transition into the
-      pull quote and now refers to (a). home.why.close is KEPT: it is the only copy that says how
-      the background informs the work, which is this section's assigned purpose. */}
-  <AcSplit
-    eyebrow="01 / The operator"
-    heading={aboutPage.founderHeading}
-    headingId="about-founder-title"
-    lead={`${site.founder.name} — ${site.founder.title}`}
-    body={[aboutPage.founderBody, home.why.body[1]]}
-    pullQuote={home.why.pullQuote}
-    image={founderPortrait}
-    imageAlt="Matthew Ruiz, founder of Aseptaclean"
-    ratio="3/4"
-  >
-    {home.why.close.map((paragraph) => <p class="about-body">{paragraph}</p>)}
-    {/* doc 21 §2.4 — verbatim, mandatory wherever the founder's background appears. */}
-    <p class="about-limit">{legal.founderAuthorityLimit}</p>
-  </AcSplit>
-
-  <AcIntro
-    eyebrow="02 / How we operate"
-    heading="Operating principles"
-    headingId="about-principles-title"
-    lead="Three things are settled before a property is scheduled."
-    tone="soft"
-  >
-    <div class="about-principles">
-      {aboutPage.operatingPrinciples.map((principle) => (
-        <div class="about-principles__item">
-          <h3 class="ac-type-h3-band">{principle.title}</h3>
-          <p>{principle.body}</p>
-        </div>
-      ))}
-    </div>
-  </AcIntro>
-
-  {/* Company context — ONE section, per the brief's
-      "…→ OperatingPrinciples → factual company context → FinalCallSection" order.
-
-      There were two sections here. The first, "Real trust starts with clear expectations.",
-      is REMOVED as pure restatement — it carried no fact the page did not already state:
-        · "We are not going to turn every small problem into a large project."
-              = home.why.close "we do not assume every difficult property is a major
-                remediation project" (founder section, three paragraphs earlier)
-        · "explain what we believe needs attention" = "Written boundaries" (principles above)
-        · "…tell you where our responsibility begins and ends" was, verbatim, the HEADING of
-                the very next section.
-      docs/20-COPY-MAP.md already parks this block ("Do not render these as additional
-      sections"), and its source text is untouched in aseptaclean-all-website-copy.md.
-
-      The second section held the only unique material — the scope and documentation
-      boundaries — so it keeps that content and inherits the removed band's dark treatment and
-      photograph, which preserves the 70/30 dark break and the page's second substantial image.
-      Its actions are off: hero and the closing band are the page's two CTAs, per
-      docs/20-COPY-MAP.md "one contextual call action where appropriate and a final call
-      section". legal.* appearing here and in the footer is the doc 21 §6 placement pattern
-      ("in the footer and near exclusions where practical") used on every service page, not
-      editorial repetition. */}
-  <AcDarkBand
-    eyebrow="03 / Scope"
-    heading="Where our responsibility"
-    headingAccent="begins and ends."
-    headingId="about-scope-title"
-    lead={legal.scopeDisclaimer}
-    body={[legal.documentationDisclaimer]}
-    image={propertyScopeDetail}
-    imageAlt="A residential living room with belongings across a worn floor, seen through to an adjoining hallway"
-    showActions={false}
-  />
-
-  <AcFinalCta
-    heading="Tell us what you are looking at."
-    headingId="about-final-title"
-    body={[
-      "You do not need to know which service you need, and you do not need to prepare the property first.",
-      "Send a few photos and tell us what is happening. We will help you determine the next step."
-    ]}
-  />
+<BaseLayout landingBrand title="About Aseptaclean | Bay Area Biohazard Cleanup Company" description="Learn about Aseptaclean, a locally owned Bay Area biohazard remediation and specialty cleanup company committed to safety, respect and professional service." canonicalPath="/about/" schema={schema}>
+  <Header slot="header" landingBrand />
+<div class="ac-about">
+<section class="ac-about-hero" aria-labelledby="about-title"><div class="ac-about-wrap hero-inner"><p class="ac-about-eyebrow">About Aseptaclean · Bay Area, California</p><h1 id="about-title"><span class="headline-line">Professional cleanup.</span><br/><span class="headline-line">Personal responsibility.</span></h1><p class="hero-lead">Aseptaclean is a locally owned company serving the San Francisco Bay Area.</p><p>We help families, homeowners, businesses and property managers deal with difficult property conditions. From biohazard cleanup to hoarding and estate cleanouts, we take on work that requires more than ordinary cleaning.</p><p>We believe people deserve professional help without judgment, clear answers to their questions and a company that takes responsibility for its work.</p><div class="ac-about-actions"><a class="ac-about-btn light" href="/contact/#contact-form">Contact Us</a><a class="ac-about-phone" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></section>
+<div class="ac-about-wrap ac-about-trust" aria-label="What you can expect"><span>✓ Owner-operated</span><span>✓ Written plan and price</span><span>✓ Respect for your privacy</span></div>
+<section class="ac-about-section mission" aria-labelledby="mission-title"><div class="ac-about-wrap ac-about-narrow"><p class="ac-about-eyebrow">Our mission</p><h2 id="mission-title">Helping people through difficult property situations.</h2><p>Our mission is to help people through difficult property situations by providing professional, thorough and respectful cleanup services.</p><p>We work to reduce the burden on our clients, protect their privacy and give them one less thing to worry about.</p></div></section>
+<section class="ac-about-section founder" aria-labelledby="founder-title"><div class="ac-about-wrap ac-about-founder"><div class="founder-copy"><p class="ac-about-eyebrow">Meet our founder</p><h2 id="founder-title">Matthew Ruiz</h2><p class="role">Founder &amp; Owner</p><p>Before founding Aseptaclean, Matthew worked in surgical pathology at Stanford Health Care and pharmaceutical manufacturing at BioMarin. He holds a bachelor's degree in biochemistry from the University of California, Riverside.</p><p>Working in healthcare and pharmaceutical cleanrooms taught him the importance of contamination control, personal protection, following procedures and paying attention to details.</p><p>It also taught him the importance of treating sensitive information with care.</p><p>These experiences shape how Aseptaclean operates today. We take the time to understand the conditions of each property, prepare for the work and develop a clear cleanup plan before we begin.</p><p>As the owner, Matthew is directly involved in assessing properties, planning projects and overseeing the work.</p><p class="scope-note">{legal.founderAuthorityLimit}</p></div><figure><img src={founderPortrait.src} alt="Matthew Ruiz, founder of Aseptaclean" width={founderPortrait.width} height={founderPortrait.height} loading="lazy"/><figcaption>Matthew Ruiz <span>Founder &amp; Owner · Aseptaclean</span></figcaption></figure></div></section>
+<section class="ac-about-section values" aria-labelledby="values-title"><div class="ac-about-wrap"><div class="section-head"><p class="ac-about-eyebrow">What guides us</p><h2 id="values-title">Our core values</h2></div><div class="ac-about-values">{values.map(([title,body,icon])=><article class="ac-about-card"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d={icon}/></svg><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+<section class="ac-about-section training" aria-labelledby="training-title"><div class="ac-about-wrap"><div class="training-grid"><div><p class="ac-about-eyebrow">Our qualifications</p><h2 id="training-title">Training and professional standards</h2><p>Specialized cleanup requires preparation, proper equipment and an understanding of the risks involved.</p><div class="registration"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z M9 12l2 2 4-4"/></svg><div><h3>CDPH Registered</h3><p>Trauma Scene Waste Management Practitioner<br/><strong>Registration No. TSW 933</strong></p><a href="https://www.cdph.ca.gov/Programs/CEH/DRSEM/Pages/EMB/MedicalWaste/Trauma-Scene.aspx">California Department of Public Health ↗</a></div></div></div><div class="training-list"><h3>Our professional background and training include:</h3><ul>{training.map(item=><li>{item}</li>)}</ul></div></div></div></section>
+<section class="ac-about-section vision" aria-labelledby="vision-title"><div class="ac-about-wrap ac-about-narrow"><p class="ac-about-eyebrow">Our vision</p><h2 id="vision-title">Raise the standard for specialized cleanup.</h2><p>Our vision is to raise the standard for biohazard remediation and specialty property cleanup.</p><p>We aim to build a company known for well-trained professionals, consistent work, honest communication and respect for the people we serve.</p><p>As we grow, we want these same standards to guide every employee, every crew and every property we work on.</p></div></section>
+<section class="ac-about-section expectation" aria-labelledby="expect-title"><div class="ac-about-wrap expectation-grid"><div><p class="ac-about-eyebrow">Working with us</p><h2 id="expect-title">What you can expect from us</h2><p>From your first phone call to the completion of your cleanup, we want you to know what is happening and what comes next.</p><p>You do not need to clean or prepare the property before contacting us.</p></div><div class="expectations"><article><h3>✓ A written scope and price</h3><p>We provide a written scope of work and price before cleanup begins.</p></article><article><h3>✓ Respect for your belongings</h3><p>We discuss what needs to stay, what can be removed and any special instructions you have for the property.</p></article><article><h3>✓ Clear communication, even from a distance</h3><p>If you cannot be there during the cleanup, we can coordinate access, provide updates and share agreed completion photos.</p></article></div></div></section>
+<section class="ac-about-section review" aria-label="Customer review"><div class="ac-about-wrap ac-about-narrow"><p class="ac-about-eyebrow">What our clients say</p><h2>I especially appreciated how easy he made everything.</h2><p class="stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote>“I wasn’t able to be there in person, but he and his team handled the work without needing much involvement from me. The quality of the cleaning was excellent, and the whole experience was much less stressful than I anticipated.”</blockquote><p class="by">— Google review</p></div></section>
+<section class="ac-about-section tint area" aria-labelledby="area-title"><div class="ac-about-wrap ac-about-narrow"><p class="ac-about-eyebrow">Locally owned</p><h2 id="area-title">Proudly serving the Bay Area</h2><p>Based in Campbell, California, Aseptaclean serves residential and commercial properties throughout Santa Clara and San Mateo counties, with additional Bay Area locations considered based on the project.</p><div class="area-links"><strong>Santa Clara County</strong><strong>San Mateo County</strong></div><details><summary>Our scope of work</summary><p>{legal.scopeDisclaimer}</p><p>{legal.documentationDisclaimer}</p></details></div></section>
+<section class="ac-about-final" aria-labelledby="final-title"><div class="ac-about-wrap ac-about-final-grid"><div><p class="ac-about-eyebrow">We're here to help</p><h2 id="final-title">Tell us how we can help.</h2><p>Whether you are dealing with a property after the loss of a loved one, a home that has become difficult to manage or a situation involving biohazards, we are here to help you understand your options.</p><p>Tell us about the property and what you need done. We will help you determine the next step.</p></div><div class="ac-about-actions"><a class="ac-about-btn light" href="/contact/#contact-form">Contact Aseptaclean</a><a class="ac-about-phone" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></section></div>
 </BaseLayout>
-
-<style>
-  .about-body {
-    margin: 14px 0 0;
-    color: var(--ac-color-ink-600);
-    font-size: var(--ac-text-body);
-    line-height: 1.65;
-  }
-
-  .about-limit {
-    margin: 22px 0 0;
-    border-left: 2px solid var(--ac-color-line-strong);
-    padding-left: 18px;
-    color: var(--ac-color-ink-500);
-    font-size: 0.875rem;
-    line-height: 1.65;
-  }
-
-  .about-principles {
-    display: grid;
-    margin-top: 40px;
-    gap: 32px 40px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    text-align: left;
-  }
-
-  .about-principles__item {
-    border-top: 1px solid var(--ac-color-line-strong);
-    padding-top: 20px;
-  }
-
-  .about-principles__item p {
-    margin: 12px 0 0;
-    color: var(--ac-color-ink-600);
-    font-size: 0.9375rem;
-    line-height: 1.65;
-  }
-
-  @media (max-width: 56rem) {
-    .about-principles {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 26px;
-    }
-  }
+<style is:global>
+.ac-about{--ink:#152e49;--blue:#214776;--line:#d4dfe7;--tint:#edf3f7;--copy:#354e62;--dark:#142f4d;font-family:Inter,"Inter Variable",Arial,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:white}.ac-about *{box-sizing:border-box}.ac-about :is(h1,h2,h3,p,figure,blockquote){margin:0}.ac-about :is(h1,h2,h3){line-height:1.08;letter-spacing:-.045em;text-wrap:balance;color:inherit}.ac-about h1{font-size:clamp(2.65rem,4vw,4.7rem);font-weight:800}.ac-about h2{font-size:clamp(2rem,3.1vw,3rem);font-weight:700}.ac-about h3{font-size:1.35rem;font-weight:700;letter-spacing:-.045em;line-height:1.08}.ac-about p{color:var(--copy)}.ac-about a{color:var(--blue)}.ac-about-wrap{width:min(1120px,90%);margin-inline:auto}.ac-about-narrow{max-width:790px}.ac-about-section{padding-block:clamp(42px,6vw,80px)}.ac-about-section.tint{background:var(--tint)}.ac-about .ac-about-eyebrow{font-size:.85rem;text-transform:uppercase;font-weight:730;letter-spacing:.12em;margin-bottom:13px;color:var(--copy)}.ac-about-section h2+p,.ac-about-section p+p{margin-top:15px}.ac-about-hero{background:#f7fafd;color:var(--ink);padding-block:clamp(42px,6vw,85px);text-align:center}.ac-about-hero .hero-inner{max-width:1120px}.ac-about-hero h1{max-width:24ch;margin-inline:auto}.ac-about-hero p:not(.ac-about-eyebrow){max-width:65ch;color:var(--copy);margin:16px auto 0}.ac-about-hero p.hero-lead{font-size:1.1rem;margin:20px auto}.ac-about-hero .ac-about-eyebrow{color:var(--copy);text-transform:none;margin:0 0 10px}.ac-about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:24px}.ac-about .ac-about-btn{display:inline-flex;align-items:center;justify-content:center;border-radius:30px;padding:13px 24px;background:var(--blue);color:white;min-height:0;text-decoration:none;font-weight:700;text-align:center}.ac-about .ac-about-btn.light{background:var(--blue);color:white}.ac-about .ac-about-btn:hover{background:#102b4c}.ac-about .ac-about-phone{font-weight:650;color:var(--blue);text-underline-offset:4px}.ac-about-hero .ac-about-actions{justify-content:center;gap:20px;margin-top:18px}.ac-about-hero .ac-about-btn{margin-top:8px}.ac-about-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;padding-block:28px}.ac-about-trust span{font-weight:650;border-left:3px solid #6894b2;padding:4px 12px}.ac-about :is(.mission,.vision,.area){text-align:center}.ac-about :is(.mission,.vision) p:not(.ac-about-eyebrow){font-size:1.08rem}.ac-about-founder{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:clamp(28px,5vw,74px);align-items:center}.ac-about .founder-copy{grid-column:2;grid-row:1}.ac-about-founder figure{grid-column:1;grid-row:1;max-width:350px;justify-self:center;width:100%}.ac-about-founder img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:5px}.ac-about-founder figcaption{font-size:.95rem;font-weight:700;margin-top:12px}.ac-about-founder figcaption span{display:block;font-size:.82rem;font-weight:400;color:var(--copy)}.ac-about .role{font-weight:650;margin-top:9px}.ac-about .scope-note{font-size:.83rem;border-left:2px solid var(--line);padding-left:12px;margin-top:18px;color:var(--copy)}.ac-about .section-head{text-align:center;margin-bottom:32px}.ac-about-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px}.ac-about-card{background:white;border-top:3px solid #6894b2;padding:24px}.ac-about-card svg,.ac-about .registration svg{width:30px;height:30px;color:var(--blue);margin-bottom:13px}.ac-about-card p{margin-top:10px}.ac-about :is(.training-grid,.expectation-grid){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,74px);align-items:start}.ac-about .registration{display:flex;gap:16px;padding:21px;background:#f7fafd;border:1px solid var(--line);border-top:3px solid #6894b2;margin-top:24px}.ac-about .registration svg{flex:none;margin:0}.ac-about .registration h3{font-size:1.15rem}.ac-about .registration p{margin-top:8px;font-size:.95rem}.ac-about .registration a{display:inline-block;margin-top:10px;font-size:.85rem;text-underline-offset:3px}.ac-about .training-list{background:#f7fafd;padding:24px;border:1px solid var(--line);border-top:3px solid #6894b2}.ac-about .training-list h3{font-size:1.12rem}.ac-about .training-list ul{list-style:none;padding:0;margin:15px 0 0}.ac-about .training-list li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}.ac-about .training-list li:last-child{border-bottom:0}.ac-about .training-list li:before{content:'✓';color:var(--blue);font-weight:700}.ac-about .expectations article{border-top:1px solid var(--line);padding:16px 0}.ac-about .expectations article:last-child{padding-bottom:0}.ac-about .expectations h3{font-size:1.12rem}.ac-about .expectations p{margin-top:8px}.ac-about .review{text-align:center}.ac-about .review h2{font-size:clamp(1.65rem,3vw,2.3rem)}.ac-about .review .stars{color:#895f1c;letter-spacing:3px;margin:14px 0 8px;font-size:1.25rem}.ac-about .review blockquote{font:1.28rem/1.55 Georgia,serif;color:var(--copy)}.ac-about .review .by{margin-top:10px;font-size:.88rem}.ac-about .area-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:24px 0}.ac-about .area details{border-top:1px solid var(--line);padding-top:15px;text-align:left;font-size:.9rem}.ac-about .area summary{font-weight:650;cursor:pointer}.ac-about .area details p{margin-top:12px}.ac-about-final{background:white;color:var(--ink);padding-block:clamp(42px,6vw,80px)}.ac-about-final-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.7fr);gap:48px;align-items:center}.ac-about-final p:not(.ac-about-eyebrow){color:var(--copy);margin-top:16px}.ac-about-final .ac-about-actions{align-items:flex-start;flex-direction:column;margin:0;background:var(--tint);padding:28px}.ac-about :focus-visible{outline:3px solid #bd7722;outline-offset:3px}.ac-about-section:is(.values,.vision){background:var(--tint)}.ac-about-section:is(.founder,.mission,.training,.expectation){background:white}
+body:has(.ac-about) .foot__tagline{display:none}
+body:has(.ac-about) .foot{background:#142f4d;color:#dae5ee}
+body:has(.ac-about) .foot :is(.foot__cities-note,.foot__bot){color:#dae5ee}
+body:has(.ac-about) .site-nav__cta{background:#214776;border-radius:30px}
+@media(max-width:850px){.ac-about-founder,.ac-about :is(.training-grid,.expectation-grid),.ac-about-final-grid{grid-template-columns:1fr;gap:28px}.ac-about .founder-copy,.ac-about-founder figure{grid-column:auto;grid-row:auto}.ac-about-founder figure{max-width:280px}.ac-about-values{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-about-hero .hero-inner{text-align:center}.ac-about-hero h1,.ac-about-hero p{margin-inline:auto}.ac-about-hero .ac-about-actions{justify-content:center}.ac-about-trust{gap:12px}.ac-about-final .ac-about-actions{align-items:flex-start;flex-direction:row}}
+@media(max-width:650px){.ac-about-hero .ac-about-actions{gap:10px}.ac-about-hero .ac-about-phone{padding:8px}}
+@media(max-width:580px){.ac-about-values,.ac-about-trust{grid-template-columns:1fr;gap:15px}.ac-about-card{padding:24px}.ac-about-trust{padding-block:20px;gap:8px}.ac-about-trust span{padding-block:0}.ac-about-hero h1{font-size:min(7.8vw,2.9rem);max-width:none;text-wrap:normal}.ac-about-hero h1 .headline-line{display:block;white-space:nowrap}.ac-about-hero h1 br{display:none}.ac-about-hero p.hero-lead{font-size:1.1rem}.ac-about-hero p:not(.ac-about-eyebrow){margin-top:13px}.ac-about-actions{flex-direction:column;align-items:stretch;gap:14px}.ac-about-hero .ac-about-actions{align-items:center;flex-direction:row;justify-content:center}.ac-about-hero .ac-about-phone{white-space:nowrap}.ac-about-final .ac-about-actions{flex-direction:column;align-items:stretch;padding:20px}.ac-about-final .ac-about-phone{text-align:center}.ac-about .review blockquote{font-size:1.1rem}.ac-about .area-links{gap:9px;flex-direction:column}.ac-about :is(.registration,.training-list){padding:18px}.ac-about-founder figcaption{text-align:center}}
 </style>
