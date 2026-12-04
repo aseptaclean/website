@@ -1,4 +1,5 @@
 ---
+import '@styles/public-landing-brand.css';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { cityServices } from '@data/cityServices';
 import { launchServiceLinks } from '@data/launchArchitecture';
@@ -10,19 +11,75 @@ const counties = [
 ];
 const anchor=(s:string)=>s.toLowerCase().replaceAll(' ','-');
 ---
-<BaseLayout title="Cleanup Service Areas | Santa Clara & San Mateo Counties | Aseptaclean" canonicalPath="/service-areas/" description="Find Aseptaclean cleanup services by city in Santa Clara and San Mateo counties. Explore estate cleanout, hoarding cleanup and rodent droppings cleanup.">
+<BaseLayout landingBrand title="Cleanup Service Areas | Santa Clara & San Mateo Counties | Aseptaclean" canonicalPath="/service-areas/" description="Find Aseptaclean cleanup services by city in Santa Clara and San Mateo counties. Explore estate cleanout, hoarding cleanup and rodent droppings cleanup.">
 <div class="area-directory">
-<h1>Cleanup service areas</h1>
-<p class="lead">We serve homes and businesses in Santa Clara and San Mateo counties. Choose your county to find your city.</p>
-<nav class="jumps" aria-label="Jump to county">{counties.map(c=><a href={'#'+anchor(c.name)}>{c.name} County ↓</a>)}</nav>
-{counties.map(county=><section id={anchor(county.name)}><h2>{county.name} County</h2>
-{county.cities.filter(c=>cityServices.some(p=>p.city===c)).map(city=><div class="row"><h3>{city}</h3><div>{cityServices.filter(p=>p.city===city).map(p=><a href={p.path} aria-label={p.label+' in '+city}>{p.label} →</a>)}</div></div>)}
-<details><summary>Other cities we serve in {county.name} County</summary><p>{county.cities.filter(c=>!cityServices.some(p=>p.city===c)).join(', ')}</p></details></section>)}
-<section><h2>Browse all cleanup services</h2><div class="all">{launchServiceLinks.map(s=><a href={s.href}>{s.label} →</a>)}</div></section>
-<details><summary>Local planning guides</summary><div class="all">{cityHubLinks.map(c=><a href={c.href}>{c.city}</a>)}</div></details>
-<p class="last">Have a property outside these cities? Send us the ZIP code and what needs cleaning so we can confirm availability.</p>
-</div><RequestForm />
+  <section class="hero" aria-labelledby="area-heading">
+    <div class="opening">
+      <h1 id="area-heading">Cleanup service areas</h1>
+      <p class="body">We serve homes and businesses in Santa Clara and San Mateo counties. Choose your county to find your city.</p>
+      <nav class="county-links" aria-label="Jump to county">
+        {counties.map(county => <a class="action" href={'#' + anchor(county.name)}>{county.name} County</a>)}
+      </nav>
+    </div>
+  </section>
+
+  {counties.map((county, index) => (
+    <section id={anchor(county.name)} class:list={['section', { warm: index === 1 }]}>
+      <div class="directory-wrap">
+        <h2>{county.name} County</h2>
+        {county.cities.filter(city => cityServices.some(page => page.city === city)).map(city => (
+          <div class="row">
+            <h3>{city}</h3>
+            <div class="service-links">
+              {cityServices.filter(page => page.city === city).map(page => (
+                <a href={page.path} aria-label={page.label + ' in ' + city}>{page.label}</a>
+              ))}
+            </div>
+          </div>
+        ))}
+        <details>
+          <summary>Other cities we serve in {county.name} County</summary>
+          <p>{county.cities.filter(city => !cityServices.some(page => page.city === city)).join(', ')}</p>
+        </details>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="directory-wrap">
+      <h2>Browse all cleanup services</h2>
+      <div class="service-links">{launchServiceLinks.map(service => <a href={service.href}>{service.label}</a>)}</div>
+      <details>
+        <summary>Local planning guides</summary>
+        <div class="service-links">{cityHubLinks.map(city => <a href={city.href}>{city.city}</a>)}</div>
+      </details>
+      <p>Have a property outside these cities? Send us the ZIP code and what needs cleaning so we can confirm availability.</p>
+    </div>
+  </section>
+</div>
+<RequestForm />
 </BaseLayout>
+
 <style>
-.area-directory{max-width:1020px;margin:auto;padding:clamp(40px,6vw,82px) clamp(18px,5vw,55px);color:#183449;font-family:var(--ac-font-sans)}.area-directory h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.04em;margin:0}.lead{max-width:58ch;font-size:clamp(17px,2vw,21px);line-height:1.55}.jumps,.all,.row>div{display:flex;flex-wrap:wrap;gap:8px 22px}.area-directory a{color:#174f70;text-decoration:underline;text-underline-offset:4px;font-weight:600}.jumps a{padding:12px 16px;background:#eaf1f4;border-radius:5px}.area-directory section{margin-top:44px;scroll-margin-top:18px}.area-directory h2{font-size:clamp(25px,4vw,35px);margin:0 0 14px}.row{display:grid;grid-template-columns:minmax(130px,30%) 1fr;align-items:baseline;border-top:1px solid #ccd7df;padding:14px 0}.row h3{margin:0;font-size:18px}.row a,.all a{display:inline-block;padding:5px 0}.area-directory details{margin-top:16px;background:#f2f5f6;padding:13px 16px}.area-directory summary{cursor:pointer;font-weight:600}.area-directory details p,.last{line-height:1.65}.last{margin:36px 0 0}@media(max-width:600px){.row{grid-template-columns:1fr;gap:5px}.jumps{gap:6px}.jumps a{font-size:14px;padding:10px}.row>div{gap:3px 14px}}
+  .area-directory { color: var(--landing-ink); }
+  .opening { grid-column: 1 / -1; text-align: center; }
+  .opening .body { margin-inline: auto; }
+  .county-links, .service-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  .county-links { justify-content: center; margin-top: 1.5rem; gap: .75rem; }
+  .county-links a { text-decoration: none; }
+  .directory-wrap { width: min(90%, 1120px); margin-inline: auto; }
+  .directory-wrap h2 { margin: 0 0 1.5rem; }
+  .row { display: grid; grid-template-columns: minmax(9rem, 30%) 1fr; align-items: baseline; border-top: 1px solid var(--landing-line); padding-block: 1rem; }
+  .row h3 { margin: 0; }
+  .service-links a { color: var(--landing-blue); font-weight: 650; text-decoration: underline; text-underline-offset: .2em; padding-block: .35rem; }
+  details { margin-top: 1rem; padding-block: .75rem; border-block: 1px solid var(--landing-line); }
+  summary { display: flex; justify-content: space-between; gap: 1rem; align-items: center; cursor: pointer; font-weight: 700; padding-block: .5rem; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; }
+  details[open] > summary::after { content: '−'; }
+  .directory-wrap p { color: var(--landing-copy); max-width: 65ch; line-height: 1.55; }
+  @media (max-width: 600px) {
+    .row { grid-template-columns: 1fr; gap: .25rem; }
+    .county-links { flex-direction: column; align-items: center; }
+  }
 </style>
