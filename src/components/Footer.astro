@@ -46,6 +46,7 @@ const termlyConsentEnabled = site.integrations.termly.consentEnabled;
         {phoneHref && (
           <p class="foot__phone"><a href={phoneHref}>{site.business.phone}</a></p>
         )}
+        <p>{site.business.hours}</p>
         <p class="foot__email"><a href={`mailto:${site.business.email}`}>{site.business.email}</a></p>
       </div>
 

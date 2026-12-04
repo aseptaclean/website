@@ -669,7 +669,7 @@ legal            Aseptaclean, LLC
 founder          Matthew Ruiz — Founder & Principal Operator
 phone            (408) 785-7588   tel:+14087857588   sms:+14087857588
 email            info@aseptaclean.com        (inbox test still required)
-hours            Mon–Sat 7:00 AM – 7:00 PM PT, closed Sunday
+hours            Open 24/7
 address          service-area business — no published street address, ever
 region           South Bay & Peninsula        (NOT "Santa Clara County" — Atherton is San Mateo)
 insurance        wording recorded; current COI verification required before publication

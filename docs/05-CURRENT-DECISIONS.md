@@ -2926,3 +2926,7 @@ Owner approved the proposed additions for the two-county landing page. Added res
 ## 2026-12-01 — Mobile reassurance line break
 
 At the owner's request, group “No judgment. No lectures.” on the second line of the hero reassurance at widths up to 650px. Use a block span at the mobile breakpoint. Production build and responsive checks passed at 320, 390, 720, 820, and 1440px.
+
+## 2026-12-03 — Website business hours
+
+The owner set website business hours to Open 24/7. This replaces the Monday–Saturday schedule in the production configuration, public pages, campaign pages, and LocalBusiness structured data. No change to response or arrival commitments.

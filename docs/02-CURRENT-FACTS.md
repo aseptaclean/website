@@ -11,7 +11,7 @@ This replaces the stale owner-inputs sheet as a current build summary. It is a r
 | Background | Biochemistry, pharmaceutical manufacturing, histology and surgical pathology | Preserve factual wording; do not imply medical or contractor credentials. |
 | TSW registration | Latest supplied decision entries record owner-confirmed active TSW #933 and homepage display authorization | Supersedes the old “pending/unverified” document statement. Preserve actual verification evidence in the repository. Do not expand this into unlimited licensed services. |
 | Insurance | Copy says insured; latest supplied build log says the configured fact remains unset pending COI verification | Do not turn the source sentence into a verified fact. Preserve current evidence-based display check; flag only this claim if unresolved. |
-| Hours | Older sheet: Mon–Sat 7 AM–7 PM Pacific, closed Sunday | Date-sensitive: use current verified business configuration. Do not invent 24/7, emergency response times, or immediate availability from competitor screenshots. |
+| Hours | Open 24/7 | Owner confirmed December 3, 2026. Business hours do not establish a response or arrival time. |
 | Geography | Main copy says South Bay & Peninsula; other documents propose four counties; latest log leaves broader coverage unresolved | Use the existing verified area list. No automatic four-county or all-Bay-Area expansion. |
 | Phone/SMS | Phone and SMS recorded in old sheet | A phone number does not prove every SMS/photo workflow is operational. Check the real integration. |
 

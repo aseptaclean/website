@@ -42,7 +42,7 @@ id = "5e5faee201c34b36b76ecda6de34927f"
 # Keep in sync with .env.production, which stays gitignored and drives local builds.
 [vars]
 PUBLIC_ASSESSMENT_FEE = "195"
-PUBLIC_BUSINESS_HOURS = "Monday–Saturday, 7:00 AM–7:00 PM Pacific Time; closed Sunday"
+PUBLIC_BUSINESS_HOURS = "Open 24/7"
 PUBLIC_BUSINESS_NAME = "Aseptaclean"
 PUBLIC_DEPLOYMENT_ENV = "production"
 PUBLIC_EMAIL = "info@aseptaclean.com"

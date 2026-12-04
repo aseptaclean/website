@@ -57,14 +57,10 @@ export const site = {
     privacyContact: value("PUBLIC_PRIVACY_CONTACT"),
     hours: value(
       "PUBLIC_BUSINESS_HOURS",
-      "Monday–Saturday, 7:00 AM–7:00 PM Pacific Time; closed Sunday"
+      "Open 24/7"
     ),
-    // Machine-readable form of `hours` above, for schema.org `openingHours`. Same owner fact
-    // (AGENTS.md §3 "Mon–Sat 7:00 AM – 7:00 PM PT, closed Sunday"), expressed in the compact
-    // format the property requires — the prose string is not a valid `openingHours` value.
-    // Kept here rather than built in SeoHead because AGENTS.md §3 forbids hardcoding any
-    // business fact in a component. Change both together or they drift.
-    hoursSchema: "Mo-Sa 07:00-19:00",
+    // All seven days, in the compact schema.org openingHours format.
+    hoursSchema: "Mo-Su 00:00-23:59",
     // No fallback. AGENTS.md §3 / doc 21 §2.5: no current COI is verified in this repository,
     // so this trust statement stays release-gated — suppressed, not defaulted to the recorded
     // wording — until the owner or broker verifies it against current documentation.
