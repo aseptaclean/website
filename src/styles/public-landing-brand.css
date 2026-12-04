@@ -84,7 +84,7 @@ body.landing-brand {
   text-underline-offset: .2em;
 }
 .landing-brand #main-content .action:not(.outline):hover { background: #102b4c; color: white; }
-body.landing-brand :is(header,.site-nav) img[src$="aseptaclean-header.webp"] {
+body.landing-brand :is(header,.site-nav):not(.ac-public-nav) img[src$="aseptaclean-header.webp"] {
   display: block;
   width: clamp(180px, 21vw, 260px);
   max-width: 100%;
@@ -104,5 +104,5 @@ body.landing-brand footer img[src$="aseptaclean-footer.webp"] { width: 255px; ma
   .landing-brand #main-content .hero .actions { justify-content: center; }
 }
 @media(max-width: 650px) {
-  body.landing-brand :is(header,.site-nav) img[src$="aseptaclean-header.webp"] { width: clamp(150px, 46vw, 200px); }
+  body.landing-brand :is(header,.site-nav):not(.ac-public-nav) img[src$="aseptaclean-header.webp"] { width: clamp(150px, 46vw, 200px); }
 }

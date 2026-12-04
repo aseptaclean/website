@@ -26,11 +26,12 @@ const phoneHref = site.business.phoneUri;
       font-size:.875rem; font-weight:700; line-height:1.25;
       text-align:center; text-decoration:none;
     }
-    .mbar[data-ac-mobile-cta] .mbar__call { background:#1c355e; color:#fff; }
+    .mbar[data-ac-mobile-cta] .mbar__call { background:#1c355e; color:#fff!important; }
     .mbar[data-ac-mobile-cta] .mbar__message { background:#fff; color:#122840; border-left:1px solid #d4dfe7; }
     .mbar[data-ac-mobile-cta] a:focus-visible { outline:3px solid #bd7722; outline-offset:-3px; }
     body.is-navigation-open .mbar[data-ac-mobile-cta],
     body:has(details.mobilemenu[open]) .mbar[data-ac-mobile-cta],
+    body:has(.ac-public-nav .mobile[open]) .mbar[data-ac-mobile-cta],
     body:has(details.mobile-nav[open]) .mbar[data-ac-mobile-cta],
     body:has(:is(input:not([type=hidden]),textarea,select,[contenteditable=true]):focus) .mbar[data-ac-mobile-cta],
     .mbar[data-ac-mobile-cta][hidden] { display:none; }

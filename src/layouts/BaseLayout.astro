@@ -3,7 +3,7 @@ import Footer from "@components/Footer.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
-import Header from "@components/Header.astro";
+import PublicNavigation from "@components/PublicNavigation.astro";
 import MobileCTA from "@components/MobileCTA.astro";
 import SeoHead from "@components/SeoHead.astro";
 import { site } from "@data/site";
@@ -122,7 +122,7 @@ const isHome = Astro.url.pathname === "/";
         LocalBusiness JSON-LD, and the service descriptor is the homepage hero eyebrow.
         StatusRibbon.astro is retained, unreferenced, rather than deleted — no route outside this
         redesign imports it, but it is the only carrier of that descriptor pattern. */}
-    <slot name="header"><Header homepage={isHome} /></slot>
+    <slot name="header"><PublicNavigation /></slot>
     <main id="main-content" tabindex="-1">
       <slot />
     </main>

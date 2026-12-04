@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
-import Header from "@components/Header.astro";
+import PublicNavigation from "@components/PublicNavigation.astro";
 import { site, legal } from "@data/site";
 import founderPortrait from "../../assets/aseptaclean/founder-matthew-ruiz.jpeg";
 import "@styles/public-landing-brand.css";
@@ -16,7 +16,7 @@ const values = [
 const training = ["Biohazard and trauma scene cleanup","Hoarding cleanup","Bloodborne pathogen safety","Respiratory protection","Personal protective equipment","Contamination control","Cleaning and disinfection procedures","Hazard communication"];
 ---
 <BaseLayout landingBrand title="About Aseptaclean | Bay Area Biohazard Cleanup Company" description="Learn about Aseptaclean, a locally owned Bay Area biohazard remediation and specialty cleanup company committed to safety, respect and professional service." canonicalPath="/about/" schema={schema}>
-  <Header slot="header" landingBrand />
+  <PublicNavigation slot="header" />
 <div class="ac-about">
 <section class="ac-about-hero" aria-labelledby="about-title"><div class="ac-about-wrap hero-inner"><p class="ac-about-eyebrow">About Aseptaclean · Bay Area, California</p><h1 id="about-title"><span class="headline-line">Professional cleanup.</span><br/><span class="headline-line">Personal responsibility.</span></h1><p class="hero-lead">Aseptaclean is a locally owned company serving the San Francisco Bay Area.</p><p>We help families, homeowners, businesses and property managers deal with difficult property conditions. From biohazard cleanup to hoarding and estate cleanouts, we take on work that requires more than ordinary cleaning.</p><p>We believe people deserve professional help without judgment, clear answers to their questions and a company that takes responsibility for its work.</p><div class="ac-about-actions"><a class="ac-about-btn light" href="/contact/#contact-form">Contact Us</a><a class="ac-about-phone" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></section>
 <div class="ac-about-wrap ac-about-trust" aria-label="What you can expect"><span>✓ Owner-operated</span><span>✓ Written plan and price</span><span>✓ Respect for your privacy</span></div>

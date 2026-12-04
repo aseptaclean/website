@@ -3,7 +3,7 @@ import "@styles/public-landing-brand.css";
 // Homepage-only kit v1.2. Wording: kit/01-APPROVED-COPY.md; visual: reference/home-preview.html.
 import BaseLayout from "@layouts/BaseLayout.astro";
 import AcCompactForm from "@components/ac/AcCompactForm.astro";
-import HomeHeader from "@components/home/HomeHeader.astro";
+import PublicNavigation from "@components/PublicNavigation.astro";
 import HomeFooter from "@components/home/HomeFooter.astro";
 import HomeIcon from "@components/home/HomeIcon.astro";
 import AssignedPhoto from "@components/ac/AssignedPhoto.astro";
@@ -34,7 +34,7 @@ const schema = homeKitServices.map((card, index) => ({
 <BaseLayout landingBrand title="Aseptaclean | Biohazard Remediation & Specialty Property Cleanup"
  description="Aseptaclean provides biohazard remediation and specialty property cleanup in San Jose and surrounding areas, including trauma, hoarding, and rodent waste cleanup."
  canonicalPath="/" schema={schema} showMobileCta={false} homeKit>
- <HomeHeader slot="header" />
+ <PublicNavigation slot="header" />
  <HomeFooter slot="footer" />
 
 <section class="hero" id="hero"><span id="ac-top" class="legacy-anchor" aria-hidden="true"></span><AssignedPhoto src={homeHero} alt="Protective-clothed technician cleaning a garage workbench." kind="hero" position="center 58%" /><div class="wrap"><div class="hero-copy"><p class="eyebrow">ASEPTACLEAN · SOUTH BAY &amp; PENINSULA</p><h1 class="ac-type-home-h1"><span class="ac-heading-line">Specialized Property Cleanup.</span> <span class="ac-heading-line">A Clear Path Forward.</span></h1><p class="body">Biohazard remediation, estate cleanouts, and specialty cleaning for homes and businesses. Tell us what needs attention. We’ll explain how we can help.</p><div class="actions"><a class="action light" href="#home-contact">Request an Assessment <HomeIcon name="arrow-up-right" /></a><a class="action outline" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></div></section>

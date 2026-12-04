@@ -11,7 +11,7 @@ import detailedFaucet from '../../assets/aseptaclean/public-pages/detailed-deep-
 import detailedSofa from '../../assets/aseptaclean/public-pages/detailed-deep-service/03-detailed-service-protect-sofa.webp';
 import detailedTrack from '../../assets/aseptaclean/public-pages/detailed-deep-service/04-detailed-service-shower-track-review.webp';
 import AcCompactForm from "@components/ac/AcCompactForm.astro";
-import DetailedHeader from "@components/detailed/DetailedHeader.astro";
+import PublicNavigation from "@components/PublicNavigation.astro";
 import DetailedIcon from "@components/detailed/DetailedIcon.astro";
 import { legal, site } from "@data/site";
 import "@styles/detailed-deep-service-kit.css";
@@ -36,7 +36,7 @@ const schema = [
 ---
 
 <BaseLayout landingBrand title="Detailed Deep Cleaning in San Jose | Aseptaclean" description="Detailed deep cleaning for homes that need more than a standard cleaning checklist — heavy kitchen and bathroom buildup, neglected detail, move-in and move-out resets." canonicalPath="/deep-cleaning-san-jose/" schema={schema} mobileCtaFormHref="#detailed-contact" detailedKit>
-  <DetailedHeader slot="header" />
+  <PublicNavigation slot="header" />
   <footer slot="footer">
     <div class="wrap"><div class="footergrid">
       <div><a class="brand" href="/" aria-label="Aseptaclean — home"><LandingBrand footer /></a><p>Specialty property cleanup.<br />A clear path forward.</p><p><a href={site.business.phoneUri}>Call {site.business.phone}</a></p><p>{site.business.hours}</p></div>
