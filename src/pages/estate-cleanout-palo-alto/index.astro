@@ -1,0 +1,6 @@
+---
+import Service from "@components/city/EstateService.astro";
+import { cityServices } from "@data/cityServices";
+const page = cityServices.find(p => p.path === Astro.url.pathname)!;
+---
+<Service {page} />

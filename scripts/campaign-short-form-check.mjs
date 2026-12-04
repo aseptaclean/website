@@ -223,6 +223,11 @@ check(service, "organic request with city, description and photo is accepted", s
 const storedService = [...serviceBucket.objects.entries()].find(([key]) => key.endsWith("submission.json"));
 const serviceData = storedService && JSON.parse(storedService[1]).data;
 check(service, "organic route and city reach the lead record", serviceData?.property_city === "Campbell" && serviceData?.campaign_context === service.key);
+for (const city of ["palo-alto", "cupertino"]) {
+  const cityPage = { ...service, route: `/rodent-droppings-cleanup-${city}/` };
+  const response = await post(formFor(cityPage, { property_city: city, property_detail: "Packed garage" }));
+  check(service, `organic city route ${city} accepts a walkthrough request`, response.status === 201);
+}
 const wrongPage = formFor({ ...service, route: "/contact/" });
 check(service, "unrelated page cannot use the compact service contract", (await post(wrongPage)).status === 422);
 

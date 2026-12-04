@@ -9,6 +9,8 @@
 // hub has no single job to cite). Its first section after the hero is the county framing
 // paragraph plus the pill grid, structurally distinct from every recognition/scope pattern
 // used elsewhere in this batch.
+import CityLinks from "@components/city/CityLinks.astro";
+import "@styles/city-services.css";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import PageHeader from "@components/PageHeader.astro";
 import AreasWeServe from "@components/AreasWeServe.astro";
@@ -52,6 +54,7 @@ const schema = [
     crumb="Service Areas"
   />
 
+  <CityLinks />
   <AreasWeServe />
 
   <section class="clusters" aria-labelledby="clusters-title">

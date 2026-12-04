@@ -1,3 +1,4 @@
+import { cityServices } from "../../src/data/cityServices";
 export interface R2ObjectBody {
   json<T>(): Promise<T>;
 }
@@ -148,10 +149,13 @@ const compactCampaignFor = (
     return undefined;
   }
   const config = compactCampaigns[context as CompactCampaignContext];
+  const allowedRoutes: readonly string[] = context === "rodent_service"
+    ? [config.route, ...cityServices.filter(page => page.service === "rodent").map(page => page.path)]
+    : [config.route];
   const sourceMatches = [data.entry_route, data.landing_page, data.submitted_from].some(
     (value) =>
       typeof value === "string" &&
-      (value === config.route || value.startsWith(`${config.route}#`))
+      allowedRoutes.includes(value.split("#", 1)[0] ?? "")
   );
   if (!sourceMatches || data.property_situation !== config.situation) {
     errors.campaign_context = "The form configuration does not match this page.";

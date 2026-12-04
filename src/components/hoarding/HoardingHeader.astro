@@ -10,7 +10,7 @@ const links = [
  {label:'Your Quote', href:'#hoarding-pricing'}, {label:'FAQs', href:'#hoarding-faq'}, {label:'Contact', href:'#hoarding-contact'}
 ];
 ---
-<div class="utility"><div class="wrap"><span>Specialty property cleanup · {region}</span><span>Hoarding Cleanup</span></div></div>
+<div class="utility"><div class="wrap"><span>Specialty property cleanup{region && " · " + region}</span><span>Hoarding Cleanup</span></div></div>
 <header class="hoarding-kit-header" class:list={{ "regional-header": !!logo }}>
  <div class="wrap navrow">
   <a class="brand" href="/" aria-label="Aseptaclean — home"><img src={logo ?? site.business.logoUrl} width={logo ? 2048 : 900} height={logo ? 682 : 215} alt={logo ? "AseptaClean — Biohazard & Hoarding Cleanup" : "Aseptaclean"} /></a>
@@ -22,7 +22,7 @@ const links = [
   <details class="menu mobilemenu" data-hoarding-menu><summary aria-label="Open navigation"><HoardingIcon name="menu" /></summary><div class="dropdown">
    <ServiceDisclosure id="hoarding-mobile" mobile />
    {links.map(link => <a href={link.href}>{link.label}</a>)}
-   <a href="/about/">About</a><a href="#hoarding-area">Service Area</a><a href="#hoarding-contact">Request an Assessment</a><a href={site.business.phoneUri}>Call {site.business.phone}</a>
+   <a href="/about/">About</a><a href={region ? "#hoarding-area" : "/service-areas/"}>Service Area</a><a href="#hoarding-contact">Request an Assessment</a><a href={site.business.phoneUri}>Call {site.business.phone}</a>
   </div></details>
  </div>
 </header>

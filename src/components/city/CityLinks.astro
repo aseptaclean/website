@@ -1,0 +1,13 @@
+---
+import { cityServices } from '@data/cityServices';
+const { service } = Astro.props as { service?: string };
+const pages = cityServices.filter(p => !service || p.service === service);
+const counties = [...new Set(pages.map(p => p.county))];
+---
+<nav class="city-detail" aria-label="Cleanup services by city">
+  <h2>{service ? 'Areas we serve' : 'Cleanup services by city'}</h2>
+  {counties.map(county => <section><h3>{county} County</h3>
+    <ul>{pages.filter(p => p.county === county).sort((a,b)=>a.city.localeCompare(b.city)).map(p => <li><a href={p.path} aria-current={p.path === Astro.url.pathname ? 'page' : undefined}>{p.title.replace(', CA','')}</a></li>)}</ul>
+  </section>)}
+  {service && <a href="/service-areas/">View all service areas</a>}
+</nav>

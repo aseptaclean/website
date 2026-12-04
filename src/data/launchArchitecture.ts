@@ -1,3 +1,4 @@
+import { cityServices } from './cityServices';
 // PUBLIC SERVICE ORDER — docs/SITEMAP-MASTER.md "Navigation", 2026-09-04. That file sets the
 // dropdown/footer/grid order explicitly, and docs/20-COPY-MAP.md restates it: "Public service
 // order follows SITEMAP-MASTER.md." This replaces the earlier crime-scene-first ordering.
@@ -95,7 +96,7 @@ export const launchLandingPaths = [
 ] as const;
 
 export const launchIndexablePaths = new Set<string>(
-  [...launchPrimaryPaths, ...launchLandingPaths].filter(
+  [...launchPrimaryPaths, ...launchLandingPaths, "/service-areas/", ...cityServices.map(p => p.path)].filter(
     (path) => !(path in launchIndexableExceptions)
   )
 );

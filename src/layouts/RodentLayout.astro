@@ -11,6 +11,7 @@ interface Props {
   title: string;
   description: string;
   canonicalPath: string;
+  cityPage?: import("@data/cityServices").CityService;
   landing?: boolean;
   faqs?: string[][];
 }
@@ -19,6 +20,7 @@ const {
   title,
   description,
   canonicalPath,
+  cityPage,
   landing = false,
   faqs = [],
 } = Astro.props;
@@ -35,7 +37,7 @@ const schema = landing
         description,
         url,
         provider: { "@id": new URL("/#business", site.urls.site).href },
-        areaServed: ["Santa Clara County", "San Mateo County"].map((name) => ({
+        areaServed: cityPage ? { "@type": "City", name: cityPage.city } : ["Santa Clara County", "San Mateo County"].map((name) => ({
           "@type": "AdministrativeArea",
           name,
         })),
@@ -133,7 +135,7 @@ const schema = landing
             <h2>Contact</h2>
             <a href={site.business.phoneUri}>{site.business.phone}</a>
             <p>{site.business.hours}</p>
-            <p>Santa Clara &amp; San Mateo Counties</p>
+            <p>{cityPage ? cityPage.city + ", " + cityPage.county + " County" : "Santa Clara & San Mateo Counties"}</p>
           </div>
         </div>
         <div class="footer-bottom">

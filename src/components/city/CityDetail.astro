@@ -1,0 +1,9 @@
+---
+import type { CityService } from '@data/cityServices';
+const { page } = Astro.props as { page: CityService };
+---
+<section class="city-detail" id="local-service">
+  <h2>{page.heading}</h2>
+  {page.paragraphs.map(text => <p>{text}</p>)}
+  {page.resource && <a href={page.resource.href}>{page.resource.label}</a>}
+</section>
