@@ -305,7 +305,7 @@ export const windowCleaningPage: Doc27ServicePage = {
 export const extremeCleaningPage: Doc27ServicePage = {
   slug: "/extreme-cleaning-san-jose/",
   gate: null,
-  complianceClause: "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
+  complianceClause: null,
   indexable: true,
   doc27H1: "Extreme-Condition Cleaning",
   section: {
@@ -436,7 +436,7 @@ export const crimeScenePage: Doc27ServicePage = {
 export const animalPage: Doc27ServicePage = {
   slug: "/animal-waste-cleanup-san-jose/",
   gate: "Compliance release pending — docs/27-COPY-CANONICAL.md §21 release inputs (insurance wording for the specific terminology, pest-control/cleanup licensing boundary confirmation, disposal procedure, PPE and work-zone limits, final claims review) are not on record. Ships noindex per §21 'Current status' and §13 'gated'; owner decision 2026-08-16 chose the gated path over SITEMAP-MASTER's ungated column.",
-  complianceClause: "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
+  complianceClause: null,
   indexable: false,
   doc27H1: "Animal Waste Cleanup",
   section: null,
@@ -487,7 +487,7 @@ export const animalPage: Doc27ServicePage = {
 export const rodentPage: Doc27ServicePage = {
   slug: "/rodent-dropping-cleanup-san-jose/",
   gate: "Compliance release pending — docs/27-COPY-CANONICAL.md §21 release inputs (insurance wording for the specific terminology, pest-control/cleanup licensing boundary confirmation, disposal procedure, PPE and work-zone limits, final claims review) are not on record. Ships noindex per §21 'Current status' and §13 'gated'; owner decision 2026-08-16 chose the gated path over SITEMAP-MASTER's ungated column.",
-  complianceClause: "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
+  complianceClause: null,
   indexable: false,
   doc27H1: "Rodent Dropping Cleanup",
   section: null,
@@ -538,7 +538,7 @@ export const rodentPage: Doc27ServicePage = {
 export const pigeonPage: Doc27ServicePage = {
   slug: "/pigeon-dropping-cleanup-san-jose/",
   gate: "Compliance release pending — docs/27-COPY-CANONICAL.md §21 release inputs (insurance wording for the specific terminology, pest-control/cleanup licensing boundary confirmation, disposal procedure, PPE and work-zone limits, final claims review) are not on record. Ships noindex per §21 'Current status' and §13 'gated'; owner decision 2026-08-16 chose the gated path over SITEMAP-MASTER's ungated column.",
-  complianceClause: "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
+  complianceClause: null,
   indexable: false,
   doc27H1: "Pigeon Dropping Cleanup",
   section: null,

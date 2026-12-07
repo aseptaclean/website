@@ -11,7 +11,7 @@
 // the same strings /about/ already renders — plus the mandatory founderAuthorityLimit clause
 // (doc 21 §2.4) wherever the founder's background appears.
 import { aboutPage } from "@data/doc27CompanyPages";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 ---
 
 <section class="founder" aria-labelledby="founder-title">
@@ -19,7 +19,7 @@ import { legal, site } from "@data/site";
     <p class="founder__eyebrow">Founder &amp; Principal Operator</p>
     <h2 id="founder-title" class="ac-type-h2-home-feature">{aboutPage.founderHeading}</h2>
     <p class="founder__body">{aboutPage.founderBody}</p>
-    <p class="founder__limit">{legal.founderAuthorityLimit}</p>
+
     <a class="founder__link" href="/about/">
       More about {site.founder.name} <span aria-hidden="true">&rarr;</span>
     </a>

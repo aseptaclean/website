@@ -2934,3 +2934,7 @@ The owner set website business hours to Open 24/7. This replaces the Monday–Sa
 ### 2026-12-03 — Unpublished navigation CSS audit
 
 The homepage and multiple service templates overrode call-link contrast and logo sizing in the draft header. Kept the shared header responsible for its logo, type, and call-link contrast. Matched the area directory to the public font token and hid the mobile contact bar while the new menu is open. Chromium checked all 60 production HTML files at 320, 390, 720, 820, and 1440 CSS pixels. All stylesheets loaded, no document overflow occurred, and all 52 shared headers opened their menu and rendered white call text. Review captures are /tmp/audit-{390,1440}-*.jpg. Campaign header variants retain their separate design. Draft only.
+
+## 2026-12-07 — Remove the four public disclaimer passages
+
+The owner retired the general contractor and scope disclaimer, the project-record qualification, the cleaning-only notice, and the founder-authority qualification from all public and campaign pages. This supersedes earlier instructions to display those passages.

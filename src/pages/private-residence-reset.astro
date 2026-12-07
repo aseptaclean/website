@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import ResidenceBaselineRecord from "@components/ResidenceBaselineRecord.astro";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 const stages = [
   ["Scope", "Agree on the desired outcome, priority rooms, included details, restrictions, access, and timing."],
@@ -201,7 +201,7 @@ const schema = [
           <ul>{separate.map((item) => <li>{item}</li>)}</ul>
         </section>
       </div>
-      <p class="residence-scope__disclaimer">{legal.scopeDisclaimer}</p>
+
     </div>
   </section>
 

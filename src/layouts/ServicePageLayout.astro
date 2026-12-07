@@ -31,7 +31,7 @@ import type { Doc27ServicePage } from "@data/doc27ServicePages";
 import type { ServiceSlug } from "@data/cityFacts";
 import { getServiceCityLinks } from "@data/serviceCityPages";
 import { sharedFourStep } from "@data/servicePages";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 interface Props {
   page: Doc27ServicePage;
@@ -80,7 +80,6 @@ const alsoServingLinks = alsoServing ? getServiceCityLinks(alsoServing) : [];
 const s = page.section ?? {};
 const fitHeading = s.fitHeading ?? "This service may fit when";
 const outcomeHeading = page.outcomeHeading;
-const boundariesHeading = s.boundariesHeading ?? "What is not included";
 
 // FOUR NEW OVERRIDE SLOTS, added 2026-08-21 with the sitewide copy pass.
 //
@@ -267,9 +266,7 @@ const schema = [
               </li>
             ))}
           </ul>
-          <p class="ac-panel__f">
-            <span class="visually-hidden">{boundariesHeading}. </span>{legal.scopeDisclaimer}
-          </p>
+
         </div>
       </div>
     </div>

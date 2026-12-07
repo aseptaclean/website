@@ -109,7 +109,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "@layouts/BaseLayout.astro";
 import heroImage from "../../assets/aseptaclean/home-property-scope-detail.png";
 import { srcsetWidths } from "@components/imageWidths";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 // HERO REPOINTED 2026-09-05 to the owner image package, slot 18 `home-property-scope-detail`.
 //
@@ -596,9 +596,7 @@ const schema = [
             New condition, new decision. We do not silently expand the project — we stop in that
             area and tell you before going further.
           </p>
-          <p class="pc-clause">
-            Cleaning only — not a decontamination, sterilization, or health-safety determination.
-          </p>
+
         </div>
       </div>
 
@@ -614,7 +612,7 @@ const schema = [
           property still needs decisions, more than one area to work through, or cleaning linked
           to the clearing.
         </p>
-        <p class="pc-disclaimer">{legal.scopeDisclaimer}</p>
+
       </div>
     </div>
   </section>

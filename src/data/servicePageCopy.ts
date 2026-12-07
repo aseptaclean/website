@@ -52,7 +52,6 @@ export type Section =
        * Renders the founder-authority-limit clause beneath the section. Mandatory wherever the
        * founder's background appears — docs/02-CURRENT-FACTS.md "Preserve factual boundaries".
        */
-      founderLimit?: boolean;
       /** Paragraphs after the pull quote, where the source continues past its bold line. */
       closing?: string[];
     }
@@ -313,7 +312,6 @@ export const servicePageCopy: ServicePageRecord[] = [
           "We establish the plan.",
           "Then we work through the property in the right order."
         ],
-        founderLimit: true,
         // The section's subject is the founder's own background, so it carries the real
         // photograph of him rather than a stock figure in coveralls.
         image: "founder-matthew-ruiz",
@@ -539,7 +537,6 @@ export const servicePageCopy: ServicePageRecord[] = [
           "And we do not rush through a property just to create a dramatic before-and-after.",
           "We want the work to make sense for the condition that is actually there."
         ],
-        founderLimit: true,
         // Real founder photograph — the section is about his background. Replaces a stock figure
         // in coveralls and a respirator.
         image: "founder-matthew-ruiz",
@@ -892,7 +889,6 @@ export const servicePageCopy: ServicePageRecord[] = [
           "We look first.",
           "Then we build the work around the condition."
         ],
-        founderLimit: true,
         // Real founder photograph — the section is about his background. Replaces a stock
         // suburban house exterior, which illustrated nothing the section says.
         image: "founder-matthew-ruiz",

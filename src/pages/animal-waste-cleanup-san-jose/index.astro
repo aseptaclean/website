@@ -133,7 +133,7 @@
 // the page's own voice. Replace with real property-condition photography (wide room shot +
 // affected-surface detail, same-area before/during/after) once it exists.
 import BaseLayout from "@layouts/BaseLayout.astro";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 const canonicalPath = "/animal-waste-cleanup-san-jose/";
 
@@ -247,11 +247,6 @@ const process = [
     detail: "When the job is done, we review the cleaned area against the agreed scope."
   }
 ] as const;
-
-// Doc 21 §2.3's animal/organic limiting clause — verbatim, mandatory wherever animal or organic
-// condition work is described. Word-for-word from the source; do not paraphrase.
-const complianceClause =
-  "Cleaning only — not a decontamination, sterilization, or health-safety determination.";
 
 // §40's "WHAT WE DO NOT HANDLE ON THIS PAGE" list, trimmed to what this page needs to state and
 // reconciled against doc 21 — no pest-identification or trapping claim implied by omission.
@@ -510,7 +505,7 @@ const schema = [
         </p>
       </div>
 
-      <p class="aw-clause">{complianceClause}</p>
+
     </div>
   </section>
 
@@ -568,7 +563,7 @@ const schema = [
         </p>
       </div>
 
-      <p class="aw-disclaimer">{legal.scopeDisclaimer}</p>
+
     </div>
   </section>
 

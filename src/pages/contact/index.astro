@@ -4,7 +4,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import AcCompactForm from "@components/ac/AcCompactForm.astro";
 import Icon from "@components/estate/EstateLandingIcon.astro";
 import { contactPage } from "@data/doc27CompanyPages";
-import { site, legal } from "@data/site";
+import { site } from "@data/site";
 import "@styles/contact-kit.css";
 const schema = [
   {
@@ -29,5 +29,5 @@ const schema = [
 <footer slot="footer"><div class="wrap contact-open-footer"><div><a class="brand" href="/">Aseptaclean</a><p>© 2026 Aseptaclean. All rights reserved.</p></div><a href="/">Back to main website ↗</a></div><div class="wrap contact-legal"><div class="contact-legal-links" aria-label="Legal and preferences">
 <a href={site.urls.privacyPolicy}>Privacy Policy</a><a href={site.urls.terms}>Terms &amp; Conditions</a><a href={site.urls.cookiePolicy}>Cookie Policy</a>
 {site.integrations.termly.consentEnabled && <button type="button" class="termly-display-preferences">Cookie Preferences</button>}
-</div><p><span data-nosnippet>Aseptaclean is not a licensed general contractor, remediation contractor, pest-control operator, or appraiser.</span></p><p><span data-nosnippet>{legal.scopeDisclaimer} {legal.documentationDisclaimer}</span></p></div></footer>
+</div></div></footer>
 </BaseLayout>

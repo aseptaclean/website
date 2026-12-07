@@ -28,7 +28,7 @@
 // NOT A RED-AND-GREEN PANEL PAIR. §20A.16 says the purpose is to help the wrong customer
 // self-select out, not to sound hostile — so the two columns are ruled lists on one surface with
 // no border box, no colour coding and no icon, exactly as the component it replaces resolved it.
-import { homepage, legal, site } from "@data/site";
+import { homepage, site } from "@data/site";
 import { servicesHub } from "@data/servicePages";
 
 const { boundary, why } = servicesHub;
@@ -95,8 +95,7 @@ const cities = site.location.cities;
       <p class="boundary__cities">
         {site.location.serviceArea} — {cities.join(", ")}.
       </p>
-      {/* legal.scopeDisclaimer — verbatim-mandatory, read from site data so it cannot drift. */}
-      <p class="boundary__disclaimer">{legal.scopeDisclaimer}</p>
+
     </div>
   </div>
 </section>

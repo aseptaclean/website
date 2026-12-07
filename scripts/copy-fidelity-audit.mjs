@@ -150,7 +150,6 @@ const PLACEMENT = {
       "Tell Us What You Found", "Review the Scope", "Complete the Cleanup", "Review the Work",
       "Before work begins", "Know what’s included.", "Know what comes next.",
       "Cleanup & Removal", "Separate Services",
-      "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
       "Aseptaclean does not inspect for, identify, exclude, trap, or treat pests.",
       "Common questions", "A few things you may be wondering.",
       "Do you clean attics and crawl spaces?", "Can you remove affected insulation?",

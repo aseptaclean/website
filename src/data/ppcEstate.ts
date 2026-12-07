@@ -512,7 +512,6 @@ export const ppcEstate = {
         // The brief's own sentence is unchanged and still leads the answer.
         answer:
           "We assess those conditions and explain the cleanup needed. Your proposal identifies what is included. Newly exposed conditions may require a change to the scope. " +
-          "Cleaning only — not a decontamination, sterilization, or health-safety determination. " +
           "Aseptaclean may clean accepted conditions left behind after an appropriately licensed pest operator has confirmed the active pest issue is resolved. Aseptaclean does not inspect for, identify, exclude, trap, or treat pests."
       },
       {

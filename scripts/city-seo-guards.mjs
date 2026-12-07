@@ -96,13 +96,7 @@ if (!existsSync(dist)) {
 // Astro uses. esbuild is already a build-time dependency of this repo (see the qa:phase3:endpoint
 // script, which bundles the lead endpoint the same way).
 //
-// src/data/site.ts is bundled too, for one string: `legal.scopeDisclaimer`, the mandated
-// negation clause the claims guard must whitelist rather than fail (docs/21 §2.2, in as many
-// words). Reading it from the same module the pages render means editing the legal copy updates
-// the whitelist in the same change — a hand-copied clause here would go stale silently and start
-// failing correct pages. site.ts reads `import.meta.env`, which plain Node does not define, so
-// esbuild substitutes an empty object and every `value()` call falls through to its literal
-// default. `scopeDisclaimer` has no env input, so the string is exactly what ships.
+// The assessment wording is read from the same site data as the public pages.
 // ---------------------------------------------------------------------------------------------
 const loadData = async () => {
   let esbuild;
@@ -128,7 +122,7 @@ const loadData = async () => {
           serviceDefinitions
         } from "./src/data/serviceCityPages";
         export { isBuilt, isIndexable, isInSitemap } from "./src/data/publication";
-        export { legal, site } from "./src/data/site";
+        export { site } from "./src/data/site";
       `,
       resolveDir: root,
       loader: "ts"
@@ -726,7 +720,6 @@ const negated = (text, index) => NEGATORS.test(text.slice(Math.max(0, index - 45
 // intended strictness: the clauses are verbatim requirements, and a page that reworded one has a
 // real problem the guard should surface.
 const NEGATION_CLAUSES = [
-  normalize(data.legal.scopeDisclaimer),
   // THE ONE PERMITTED PRICE FIGURE. docs/27 §7, owner-approved verbatim: photo review is free,
   // and the on-site assessment is $195. It is the only dollar amount that may appear in customer
   // copy anywhere on this site, so the approved paragraph is masked rather than flagged. Built
@@ -735,13 +728,7 @@ const NEGATION_CLAUSES = [
   // written at a call site instead of taken from the approved copy, still fails. No city page
   // renders this today; the entry exists so that adding the fee block to one is not a build
   // failure against a paragraph the owner already approved.
-  normalize(data.site.offer.assessmentFraming(data.site.offer.assessmentFee)),
-  // docs/21 §2.3 and §2.4, verbatim and mandatory. Neither currently renders on a city route;
-  // both are listed so that adding the animal/organic block or the founder bio to one of these
-  // pages later does not turn a required sentence into a build failure.
-  "Cleaning only - not a decontamination, sterilization, or health-safety determination.",
-  "This background reflects controlled-process discipline. It does not grant contractor, " +
-    "remediation, medical, environmental, or regulatory authority."
+  normalize(data.site.offer.assessmentFraming(data.site.offer.assessmentFee))
 ].map((clause) => normalize(clause));
 
 const maskNegations = (text) => {

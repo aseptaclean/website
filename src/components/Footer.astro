@@ -9,7 +9,7 @@ import LandingBrand from "@components/ac/LandingBrand.astro";
 // docs/21-CLAIMS-AND-COMPLIANCE-LAW.md §2.3/§2.4 by way of src/data/site.ts, and §9.15.5 adds
 // a line rather than replacing them.
 import { launchServiceLinks } from "@data/launchArchitecture";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 interface Props { homepage?: boolean; landingBrand?: boolean; }
 const { homepage = false, landingBrand = false } = Astro.props;
@@ -111,10 +111,9 @@ const termlyConsentEnabled = site.integrations.termly.consentEnabled;
       </nav>
 
       <p>
-        © {year} {site.business.legalName} · <span data-nosnippet>Aseptaclean is not a licensed general contractor,
-        remediation contractor, pest-control operator, or appraiser.</span>
+        © {year} {site.business.legalName}
       </p>
-      <p><span data-nosnippet>{legal.scopeDisclaimer} {legal.documentationDisclaimer}</span></p>
+
       {termlyConsentEnabled && (
         <noscript>
           <p>

@@ -540,15 +540,7 @@ export const legal = {
     lead: "I understand that my information and property media will be used to evaluate the requested project. I have also read the",
     termsLabel: "Terms and Conditions",
     tail: "."
-  },
-  scopeDisclaimer:
-    "Aseptaclean performs property clearing and approved cleaning within its current lawful and insured scope. Aseptaclean is not a licensed general contractor, remediation contractor, pest-control operator, appraiser, or provider of medical or legal services.",
-  documentationDisclaimer:
-    "Project records document the work performed. They are not regulatory clearance, inspection approval, environmental certification, or a determination that a property is safe or habitable.",
-  // docs/21-CLAIMS-AND-COMPLIANCE-LAW.md §2.4 — verbatim, mandatory wherever the founder's
-  // background appears.
-  founderAuthorityLimit:
-    "This background reflects controlled-process discipline. It does not grant contractor, remediation, medical, environmental, or regulatory authority."
+  }
 } as const;
 
 export const homepage = {
@@ -716,7 +708,7 @@ export const homepage = {
     {
       title: "Animal & organic condition cleaning",
       detail:
-        "Heavy organic conditions and animal waste, cleaned under our organic pathogen endorsement. Cleaning only — not a decontamination, sterilization, or health-safety determination.",
+        "Heavy organic conditions and animal waste, cleaned under our organic pathogen endorsement.",
       imageLabel: "Completed job photo",
       imageStatus: "owned"
     }

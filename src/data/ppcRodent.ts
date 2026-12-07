@@ -163,7 +163,7 @@ export const ppcRodent = {
         // see docs/05-CURRENT-DECISIONS.md, 2026-09-16.
         question: "What if rodents are still getting in?",
         answer:
-          "Tell us when you call. Rodents can leave new waste after cleanup. We discuss when to clean based on the pest-control work your home needs. We do not trap rodents, treat pests, or seal entry holes. Cleaning only — not a decontamination, sterilization, or health-safety determination. Aseptaclean may clean accepted conditions left behind after an appropriately licensed pest operator has confirmed the active pest issue is resolved. Aseptaclean does not inspect for, identify, exclude, trap, or treat pests."
+          "Tell us when you call. Rodents can leave new waste after cleanup. We discuss when to clean based on the pest-control work your home needs. We do not trap rodents, treat pests, or seal entry holes. Aseptaclean may clean accepted conditions left behind after an appropriately licensed pest operator has confirmed the active pest issue is resolved. Aseptaclean does not inspect for, identify, exclude, trap, or treat pests."
       },
       {
         question: "What should I do before your visit?",

@@ -18,7 +18,7 @@
 // (docs/21-CLAIMS-AND-COMPLIANCE-LAW.md §2.4), read from site data so it cannot drift — the same
 // clause /about/ already renders beneath homepage.founderCredentials.
 import AuthorityBand from "@components/AuthorityBand.astro";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 ---
 
 <AuthorityBand
@@ -43,7 +43,7 @@ import { legal, site } from "@data/site";
       a major remediation project. We bring a careful, condition-first mindset to the work and
       explain what we see in plain English.
     </p>
-    <p class="home-founder__limit">{legal.founderAuthorityLimit}</p>
+
   </div>
 </AuthorityBand>
 

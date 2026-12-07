@@ -11,7 +11,7 @@
 // line under the same site.business.insuranceStatus suppression CredentialBar.astro and the
 // crime-scene route use, so it never renders an unconfirmed claim.
 import AuthorityBand from "@components/AuthorityBand.astro";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 const insuranceVerified = Boolean(site.business.insuranceStatus);
 ---
@@ -39,7 +39,7 @@ const insuranceVerified = Boolean(site.business.insuranceStatus);
       condition is a major remediation project. We bring a careful, condition-first mindset to
       the work and explain what we see in plain English.
     </p>
-    <p class="svc-authority__limit">{legal.founderAuthorityLimit}</p>
+
   </div>
 </AuthorityBand>
 

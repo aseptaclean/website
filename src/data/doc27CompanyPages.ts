@@ -78,7 +78,7 @@ export const processPage = {
   ],
   recordHeading: "A clear end point for the approved work.",
   recordBody:
-    "The Property Handoff Record summarizes the approved scope, completion status and documented exceptions. It is a project record—not a regulatory clearance, inspection approval, environmental certification or determination that a property is safe or habitable."
+    "The Property Handoff Record summarizes the approved scope, completion status and documented exceptions."
 } as const;
 
 export const projectsPage = {

@@ -32,7 +32,7 @@ import AcCheckList from "./AcCheckList.astro";
 import AcCompactForm from "./AcCompactForm.astro";
 import FaqAccordion from "@components/FaqAccordion.astro";
 import { launchServiceLinks } from "@data/launchArchitecture";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 import type { ServicePageRecord } from "@data/servicePageCopy";
 
 // Image registry. Keyed by the string names the copy records use, so a data file never imports
@@ -245,7 +245,7 @@ if (faqSection && faqSection.kind === "faq") {
           {section.closing?.map((paragraph) => <p class="svc-closing">{paragraph}</p>)}
           {/* Mandatory wherever the founder's background appears —
               docs/02-CURRENT-FACTS.md "Preserve factual boundaries". Never reworded. */}
-          {section.founderLimit && <p class="svc-limit">{legal.founderAuthorityLimit}</p>}
+
         </AcSplit>
       );
     }

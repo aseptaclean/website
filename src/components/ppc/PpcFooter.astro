@@ -15,7 +15,7 @@
 // disclosure was removed 2026-09-05 at the owner's instruction along with the sitewide reference
 // captions (docs/06-ASSET-MANIFEST.md § "Caption removal"), so the component takes no props. The
 // scope and documentation disclaimers below are unrelated to that change and still ship.
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 
 const year = new Date().getFullYear();
 const phoneHref = site.business.phoneUri;
@@ -65,10 +65,9 @@ const termlyConsentEnabled = site.integrations.termly.consentEnabled;
       </nav>
 
       <p>
-        © {year} {site.business.legalName} · <span data-nosnippet>Aseptaclean is not a licensed general contractor,
-        remediation contractor, pest-control operator, or appraiser.</span>
+        © {year} {site.business.legalName}
       </p>
-      <p><span data-nosnippet>{legal.scopeDisclaimer} {legal.documentationDisclaimer}</span></p>
+
       {termlyConsentEnabled && (
         <noscript>
           <p>

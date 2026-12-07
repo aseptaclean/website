@@ -219,7 +219,6 @@ export const rodentServicePage = {
     ],
     closing: ["We remove soiled materials when they are part of your approved cleanup plan."],
     complianceClauses: [
-      "Cleaning only — not a decontamination, sterilization, or health-safety determination.",
       "Aseptaclean may clean accepted conditions left behind after an appropriately licensed pest operator has confirmed the active pest issue is resolved. Aseptaclean does not inspect for, identify, exclude, trap, or treat pests."
     ]
   },

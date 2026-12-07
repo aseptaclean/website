@@ -50,7 +50,7 @@ import {
 import { cityHubPages } from "@data/cityHubPages";
 import { builtOnly, isIndexable } from "@data/publication";
 import { sharedFourStep } from "@data/servicePages";
-import { legal, site } from "@data/site";
+import { site } from "@data/site";
 import "@styles/city-pages.css";
 
 // `draft` records produce no route — see src/data/publication.ts. `noindex` records are built.
@@ -292,11 +292,7 @@ const schema = [
               </li>
             ))}
           </ul>
-          <p class="ac-panel__f">
-            <span class="visually-hidden">
-              {scope.section?.boundariesHeading ?? "What is not included"}.{" "}
-            </span>{legal.scopeDisclaimer}
-          </p>
+
         </div>
       </div>
     </div>
