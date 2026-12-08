@@ -1,4 +1,5 @@
 ---
+import PublicNavigation from "@components/PublicNavigation.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
@@ -88,14 +89,7 @@ const schema = [
 <body>
 <AnalyticsNoscript />
 <a class="skip" href="#main">Skip to content</a>
-<header class="topbar">
-<div class="container"><a href="/" aria-label="Aseptaclean home"><img src="/assets/brand/aseptaclean-header.webp" alt="Aseptaclean — Biohazard &amp; Hoarding Cleanup"></a>
-<nav class="shortnav" aria-label="Page sections"><a href="#work">Cleanup services</a><a href="#area">Service area</a>
-</nav>
-<div class="top-contact"><span>South Bay &amp; Peninsula</span><a href="tel:+14087857588">(408) 785-7588</a>
-</div>
-</div>
-</header>
+<PublicNavigation />
 <main id="main">
 <section class="open-new">
 <div class="wrap opengrid"><img class="opening-photo" src="/assets/rodent-cleanup/garage.webp" alt="Inspection of garage shelving">
