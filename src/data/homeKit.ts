@@ -32,7 +32,6 @@ const assignedAlts = [
 ];
 export const homeKitServices = launchServiceLinks.map((service, index) => ({
   ...service,
-  label: index === 4 ? "Rodent & Animal Waste Cleanup" : service.label,
   description: descriptions[index],
   photo: `p${index + 3}`,
   image: assignedImages[index],

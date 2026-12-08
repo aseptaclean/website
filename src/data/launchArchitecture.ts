@@ -30,8 +30,8 @@ export const launchServiceLinks = [
     href: "/crime-scene-trauma-cleanup-san-jose/"
   },
   {
-    label: "Rodent Droppings & Animal Waste Cleanup",
-    navLabel: "Rodent & Animal Waste",
+    label: "Rodent Biohazard Cleanup",
+    navLabel: "Rodent Biohazard Cleanup",
     href: "/rodent-dropping-cleanup-san-jose/"
   },
   {

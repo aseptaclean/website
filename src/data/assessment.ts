@@ -9,7 +9,7 @@ export const assessment = {
   version: "2026-09-03.2",
   // SERVICE CHOICES — display labels and order per docs/03-INTEGRATION-CONTRACT.md "Forms",
   // 2026-09-04: "Display service choices: Hoarding Cleanup; Extreme Cleaning; Detailed Deep
-  // Cleaning; Crime Scene & Trauma Cleanup; Rodent Droppings & Animal Waste Cleanup; Not Sure.
+  // Cleaning; Crime Scene & Trauma Cleanup; Rodent Biohazard Cleanup; Not Sure.
   // Map these labels to existing internal enum values."
   //
   // ****  `value` IS THE CRM CONTRACT AND IS FROZEN.  ****
@@ -56,7 +56,7 @@ export const assessment = {
     },
     {
       value: "Rodent droppings or animal waste",
-      label: "Rodent Droppings & Animal Waste Cleanup",
+      label: "Rodent Biohazard Cleanup",
       route: "/rodent-dropping-cleanup-san-jose/"
     },
     { value: "Not sure", label: "Not Sure", route: undefined }

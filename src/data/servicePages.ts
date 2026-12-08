@@ -338,11 +338,11 @@ export const servicesHub = {
     },
     {
       name: "You found mouse or rat droppings, urine, or animal waste.",
-      body: "Start with Rodent Droppings & Animal Waste Cleanup.",
+      body: "Start with Rodent Biohazard Cleanup.",
       verdict: "Pest control stops the activity. We address what was left behind.",
       fit: true,
       href: rodentPage.slug as string | null,
-      linkLabel: "Rodent Droppings & Animal Waste Cleanup" as string | null,
+      linkLabel: "Rodent Biohazard Cleanup" as string | null,
       examples: [] as readonly string[]
     },
     {
@@ -429,7 +429,7 @@ export const servicesHub = {
         },
         {
           page: rodentPage,
-          label: "Rodent Droppings & Animal Waste Cleanup",
+          label: "Rodent Biohazard Cleanup",
           thesis: "Pest control stops the activity. We address what was left behind.",
           detail:
             "Rodents can leave more than visible droppings. Urine, nesting material, contaminated debris, odors, and affected surfaces may remain after the rodents have been removed. Aseptaclean focuses on the cleanup side of the problem — we assess where activity occurred, determine what accessible areas need attention, and clean the affected property according to the agreed scope. Aseptaclean does not provide trapping, extermination, or rodent exclusion.",

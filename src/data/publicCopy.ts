@@ -114,7 +114,7 @@ export const home = {
       href: "/crime-scene-trauma-cleanup-san-jose/"
     },
     {
-      title: "Rodent Droppings & Animal Waste Cleanup",
+      title: "Rodent Biohazard Cleanup",
       description:
         "Rodents can leave more than visible droppings. Urine, nesting material, contaminated debris, odors, and affected surfaces may remain after the rodents have been removed.",
       href: "/rodent-dropping-cleanup-san-jose/"
@@ -203,7 +203,7 @@ export const home = {
 
   /** "We do not pretend every problem belongs to us." */
   focus: [
-    "Rodent Droppings & Animal Waste Cleanup",
+    "Rodent Biohazard Cleanup",
     "Hoarding Cleanup",
     "Extreme Cleaning",
     "Detailed Deep Cleaning"
@@ -370,7 +370,7 @@ export const servicesHub = {
       href: "/crime-scene-trauma-cleanup-san-jose/"
     },
     {
-      title: "Rodent Droppings & Animal Waste Cleanup",
+      title: "Rodent Biohazard Cleanup",
       subtitle: "Pest control stops the activity. We address what was left behind.",
       body: [
         "Rodents can leave more than visible droppings.",
@@ -386,7 +386,7 @@ export const servicesHub = {
         "Animal feces",
         "Properties requiring cleanup after pest-control work"
       ],
-      linkLabel: "Learn About Rodent Droppings & Animal Waste Cleanup",
+      linkLabel: "Learn About Rodent Biohazard Cleanup",
       href: "/rodent-dropping-cleanup-san-jose/"
     }
   ],
@@ -451,7 +451,7 @@ export const servicesHub = {
     },
     {
       situation: "You found mouse or rat droppings, urine, or animal waste.",
-      service: "Rodent Droppings & Animal Waste Cleanup",
+      service: "Rodent Biohazard Cleanup",
       href: "/rodent-dropping-cleanup-san-jose/"
     }
   ]
