@@ -1,4 +1,326 @@
 ---
-import Service from "@components/city/HoardingService.astro";
+import { getImage } from "astro:assets";
+import PublicNavigation from "@components/PublicNavigation.astro";
+import Footer from "@components/Footer.astro";
+import Analytics from "@components/Analytics.astro";
+import AnalyticsHead from "@components/AnalyticsHead.astro";
+import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
+import SeoHead from "@components/SeoHead.astro";
+import HoardingWalkthrough from "@components/hoarding/HoardingWalkthrough.astro";
+import { site } from "@data/site";
+import bedroom from "../../assets/aseptaclean/public-pages/hoarding-service/02-hoarding-service-full-bedroom.webp";
+import kitchenSource from "../../assets/aseptaclean/detailed-deep-cleaning-kitchen.png";
+import countyMap from "../../assets/aseptaclean/california-service-area.svg?raw";
+import "@styles/rodent-service-approved.css";
+import "@styles/hoarding-service-approved.css";
+
+const [hero, kitchen] = await Promise.all([bedroom, kitchenSource].map(src =>
+  getImage({ src, width: src.width, height: src.height, format: "webp", quality: 82 })
+));
+const canonicalPath = "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/";
+const title = "Hoarding Cleanup in the Bay Area | Aseptaclean";
+const description = "Get help clearing and cleaning a Bay Area home, even if you live far away. Tell us what to keep and get a written cleanup plan and price before you book.";
+const consent = site.integrations.termly;
+const counties = ["Santa Clara", "San Mateo", "Marin", "Santa Cruz", "Monterey"];
+const faqs = [
+  [
+    "How much does hoarding cleanup cost?",
+    "Our projects range from $2,500 to $30,000 or more. The price depends on how much we need to sort and haul, how easy it is to reach each room, and how much cleaning the home needs. The walkthrough is free, and you receive a written estimate before booking."
+  ],
+  [
+    "Do I need to sort anything before the walkthrough?",
+    "You can leave everything where it is. If you know there are important papers, keys, or keepsakes somewhere in the home, tell us what to look for. You don’t need to know exactly where they are."
+  ],
+  [
+    "What if my family still wants to go through some things?",
+    "We can leave a drawer, a closet, or a whole room alone. Tell us what your family wants to go through, and we’ll include those instructions in the cleanup plan."
+  ],
+  [
+    "Can I arrange a cleanup for a home I inherited?",
+    "Yes. If the home is full of belongings, tell us which rooms you want cleared and what the family would like to keep. We agree on who can approve decisions and who we should call if a question comes up."
+  ],
+  [
+    "Do I have to be there during the cleanup?",
+    "You can arrange the work by phone and have someone meet us at the property or provide lockbox access. Before the crew starts, we go over what to keep, what to remove, and how to reach you."
+  ],
+  [
+    "How long will the cleanup take?",
+    "We can give you a time estimate once we see the home. Sorting through loose papers takes longer than removing furniture you’ve already approved. Stairs, hauling distance, and the amount of cleaning also affect the schedule."
+  ]
+];
+const url = new URL(canonicalPath, site.urls.site).href;
+const schema = [
+ { "@type": "Service", serviceType: "Hoarding Cleanup", name: title, description, url,
+   provider: { "@id": new URL("/#business", site.urls.site).href },
+   areaServed: counties.map(name=>({"@type":"AdministrativeArea",name:name+" County"})) },
+ { "@type":"FAQPage",mainEntity:faqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}})) },
+ { "@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:site.urls.site},{"@type":"ListItem",position:2,name:"Hoarding Cleanup",item:url}] }
+];
 ---
-<Service />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  {consent.consentEnabled && <script is:inline id={consent.websiteUuid} src={consent.consentScriptUrl} data-name="termly-embed-banner"></script>}
+  <AnalyticsHead />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="icon" href={site.business.siteIconUrl}/>
+  <SeoHead {title} {description} {canonicalPath} {schema}/>
+</head>
+<body>
+<AnalyticsNoscript />
+<a class="skip" href="#main">Skip to content</a>
+<PublicNavigation />
+<main id="main">
+<section class="open-new">
+<div class="wrap opengrid"><img class="opening-photo" src={hero.src} alt="Bedroom filled with clothes and household belongings.">
+<div class="opening-text">
+<h1>Hoarding Cleanup Services<span id="hoarding-top" class="hc-anchor" aria-hidden="true"></span>
+</h1>
+<p>Serving Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties.</p>
+<h2>One crew to clear and clean the whole home.</h2>
+<p>If you’re facing a house full of belongings, you can call us with everything still in place. Tell us what you want to keep. One crew sorts through the home, hauls away what you approve, and cleans the rooms in your plan.</p>
+<p>You can walk through the home with us or arrange the work from out of town.</p>
+<div class="highlights"><strong>
+<svg aria-hidden="true" focusable="false" viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 7h11v4h-5l-2 4H9l2-5H8V8z M18 11l2 4 M9 15h5l3 6v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6z M7 23h5">
+</path> <path d="m24 6 3-1m-3 4h4m-4 3 3 1">
+</path>
+</svg>Room-by-room cleaning</strong><strong>
+<svg aria-hidden="true" focusable="false" viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 15V9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6 M7 15a2.5 2.5 0 0 0-5 0v5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-5a2.5 2.5 0 0 0-5 0v3H7z M6 23v2m20-2v2 M10 28h12m-3-2.5L22 28l-3 2.5">
+</path>
+</svg>Belongings set aside</strong><strong>
+<svg aria-hidden="true" focusable="false" viewbox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="m13 9-3-5 5 1 2-2 4 1-3 5 M12 10h8 M13 12c-1.5 2.5-8 7.5-8 12 0 3 2.5 5 6 5h10c3.5 0 6-2 6-5 0-4.5-6.5-9.5-8-12 M16 12l-2 4m4-4 2 4 M9 23c0 1.4.8 2.4 2 2.7">
+</path>
+</svg>Approved items hauled away</strong>
+</div>
+<div class="actions why-actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Aseptaclean at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</div>
+</div>
+</section>
+<section class="wash" id="work">
+<div class="wrap block">
+<div class="service-grid">
+<div class="service-copy">
+<p class="kicker">Why Hire a Biohazard Cleaning Company?</p>
+<h2>A crew trained for hoarding cleanup<span id="service-copy" class="hc-anchor" aria-hidden="true"></span><span id="services" class="hc-anchor" aria-hidden="true"></span><span id="hoarding-scope" class="hc-anchor" aria-hidden="true"></span>
+</h2>
+<p>When a home is packed with belongings, hauling everything away is only part of the job. Someone still has to look for family papers and keepsakes, move heavy furniture, and clean the rooms as they’re cleared. If the crew uncovers rodent waste or spoiled food, that needs attention, too.</p>
+<p><strong>Aseptaclean handles the sorting, hauling, and deep cleaning with one crew.</strong> During your free walkthrough, we go room by room so you can tell us what stays and what goes. You get a written price for the work you approve before we start.</p>
+</div>
+<div class="service-image"><img src={kitchen.src} alt="Kitchen with a refrigerator, stove, and wood cabinets.">
+</div>
+</div>
+<div class="hg-service-list">
+<h3>What our crew can do<span id="hoarding-belongings" class="hc-anchor" aria-hidden="true"></span>
+</h3>
+<div class="hg-service-groups">
+<div>
+<h4>Sort and protect belongings</h4>
+<ul>
+<li>Sort belongings by what you want to keep, donate, or discard</li>
+<li>Set aside valuables, family photos, and important papers</li>
+<li>Pack and organize items for storage</li>
+<li>Arrange confidential shredding of papers you approve</li>
+</ul>
+</div>
+<div>
+<h4>Clear rooms and haul items away</h4>
+<ul>
+<li>Remove clutter, bagged trash, and bulky items</li>
+<li>Move heavy furniture and haul away unwanted pieces</li>
+<li>Coordinate donations of usable items</li>
+<li>Clear belongings and debris from vehicles</li>
+</ul>
+</div>
+<div>
+<h4>Deep clean the home</h4>
+<ul>
+<li>Empty refrigerators and remove spoiled food</li>
+<li>Deep clean kitchens, appliances, and bathrooms</li>
+<li>Clean hard floors, including areas under furniture</li>
+<li>Clean carpets and upholstered furniture</li>
+</ul>
+</div>
+<div>
+<h4>Clean up waste and treat odors</h4>
+<ul>
+<li>Clean up feces, urine, and rodent droppings</li>
+<li>Clean and disinfect affected hard surfaces and suitable furniture</li>
+<li>Treat odors left by waste or spoiled food</li>
+<li>Bag and remove contaminated items identified in the cleanup plan</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="actions why-actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Aseptaclean at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a><a class="btn faq-link" href="#faqs">FAQs</a>
+</div>
+</div>
+</section>
+<section class="photo-band">
+<div class="wrap banner">
+<div>
+<h2>You can start with a few photos</h2>
+<p>If you have pictures of the rooms, send them with the property’s ZIP code. We can talk through what you need and arrange a free walkthrough for a written estimate.</p>
+</div><a class="btn photo-reveal" href="/contact/" aria-label="Send photos using the contact page"><span class="call-label">Send Photos</span><span class="call-number">(408) 785-7588</span></a>
+</div>
+</section>
+<section class="wrap block riskgrid" id="health-risks">
+<div>
+<p class="kicker">Hoarder Cleanup Service</p>
+<h2>How can hoarding affect health and safety at home?</h2>
+<p>A hallway may still have room to walk through, but would there be enough space to get out quickly in a fire? Here are four concerns families can look for.</p>
+<dl>
+<dt>Fire and blocked exits</dt>
+<dd>Papers, clothing, and blankets can catch fire near a heater or stove. A door that only opens partway can make it harder to leave or for firefighters to reach someone inside.</dd>
+<dt>Mice and insects</dt>
+<dd>Spilled food and open packages can attract pests. When belongings cover pantry shelves, chewed packages and droppings are easy to miss.</dd>
+<dt>Falls and everyday health</dt>
+<dd>Loose items on the floor can cause a fall, especially on the way to the bathroom at night. A blocked sink or shower can also make it hard to wash up.</dd>
+<dt>Stress and isolation</dt>
+<dd>Someone who feels uneasy about the state of their home may stop inviting friends or family over. Even a conversation about what to keep can feel overwhelming.</dd>
+</dl>
+<p class="sources"><a href="https://www.usfa.fema.gov/prevention/home-fires/at-risk-audiences/hoarding/">U.S. Fire Administration</a> · <a href="https://www.mayoclinic.org/diseases-conditions/hoarding-disorder/symptoms-causes/syc-20356056">Mayo Clinic</a>
+</p>
+</div><img class="hg-risk-photo" src="/assets/hoarding-service/walkway.webp" alt="A narrow walkway between stacks of household belongings leads to a doorway." width="1350" height="760">
+</section>
+<section class="photo-band" id="first-step">
+<div class="wrap banner">
+<div>
+<h2>Take the First Step Today</h2>
+<p>Tell us which part of the home worries you most. We’ll talk through what you want help with and set up a free walkthrough.</p>
+</div><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Aseptaclean at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</section>
+<section class="wrap block areagrid" id="area">
+<figure class="california-map"><Fragment set:html={countyMap} /><figcaption><i aria-hidden="true"></i>Counties we serve</figcaption>
+</figure>
+<div><span id="hoarding-area" class="hc-anchor" aria-hidden="true"></span>
+<p class="kicker">Our Service Area</p>
+<h2>Where we work</h2>
+<p>Based in Campbell, Aseptaclean serves homes and properties in these five California counties. If you’re arranging cleanup from out of town, tell us where the property is and who can let us in.</p>
+<div class="county-tags"><span>Santa Clara County</span><span>San Mateo County</span><span>Marin County</span><span>Santa Cruz County</span><span>Monterey County</span>
+</div>
+</div>
+</section>
+<section class="wash" id="why-aseptaclean">
+<div class="wrap block">
+<p class="kicker">Why Aseptaclean?</p>
+<h2 class="center">What you can expect from Aseptaclean</h2>
+<div class="whygrid">
+<article>
+<h3>A walkthrough without judgment</h3>
+<p>You can show us the home as it is. You don’t have to tidy up or explain how things got this way. We’ll start with the room you most want to use again.</p>
+</article>
+<article>
+<h3>You decide what stays</h3>
+<p>Tell us what to save, what can go, and what your family wants to sort through privately. If you’ll be away, we agree on whom to call when we find something you may want to keep.</p>
+<p>At a Mountain View apartment, our client gave us instructions from off-site. We set aside laptops, car keys, and mail as we cleared the rooms.</p>
+</article>
+<article>
+<h3>One crew for hauling and deep cleaning</h3>
+<p>If a packed pantry has signs of mice, hauling away its contents is only the first part of the job. Our crew can sort what’s on the shelves, remove approved items, and clean and disinfect the affected hard surfaces.</p>
+</article>
+<article>
+<h3>A written cleanup plan before you book</h3>
+<p>After your free walkthrough, we put the plan in writing. It lists which rooms we’ll clean, what you want us to set aside, what we’ll haul away, and the price for the work. You review and approve the plan before we schedule your cleanup.</p>
+</article>
+</div>
+</div>
+</section>
+<section id="call-about-cleanup" aria-labelledby="hg-call-heading">
+<div class="wrap hg-support">
+<div>
+<h2 id="hg-call-heading">Not sure where to start?</h2>
+<p>Tell us what you’re facing. We’ll answer your questions and explain what a free walkthrough would cover.</p>
+</div><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Aseptaclean at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</section>
+<section id="scheduling-and-credentials" aria-label="Scheduling, owner support, and credentials">
+<div class="wrap hg-why-more">
+<article>
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"></rect>
+<path d="M7 3v4m10-4v4M3 10h18m-13 5 2.5 2.5L16 13">
+</path>
+</svg>
+<h3>Know how long the cleanup will take</h3>
+<p>If you need the home cleared before a sale, an inspection, or a key handoff, tell us the date. At the walkthrough, we look at how much sorting, hauling, and cleaning is needed. Before you book, we’ll tell you how long we expect the work to take and whether we can meet your deadline.</p>
+</article>
+<article>
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-5 4v-4H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z">
+</path>
+<path d="M7 9h10M7 13h6">
+</path>
+</svg>
+<h3>Talk directly with the owner</h3>
+<p>Matthew Ruiz owns Aseptaclean in Campbell. If you’re arranging cleanup for a parent or handling a home from out of town, you can talk with him about the details that matter to your family. That might mean leaving one room untouched or sending photos when the work is done.</p>
+</article>
+<article>
+<svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<path d="m12 2 8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z">
+</path>
+<path d="m8.5 11.5 2.5 2.5 4.5-5">
+</path>
+</svg>
+<h3>Insurance and state registration</h3>
+<p>You can ask to see proof of our general liability insurance before you book. The California Department of Public Health also lists Aseptaclean as a registered Trauma Scene Waste Management Practitioner, No. 933.</p><a href="https://www.cdph.ca.gov/Programs/CEH/DRSEM/CDPH%20Document%20Library/EMB/MedicalWaste/TSW_08262026.pdf#page=43">View our state registration</a>
+</article>
+</div>
+</section>
+<section class="wrap block system">
+<p class="kicker">Our Process</p>
+<h2 class="center">How your cleanup works<span id="first-call" class="hc-anchor" aria-hidden="true"></span><span id="hoarding-process" class="hc-anchor" aria-hidden="true"></span>
+</h2>
+<ol class="four-steps">
+<li>
+<h3>Tell us about the home</h3>
+<p>Tell us where the property is, which rooms are full, and whether you have a deadline.</p>
+</li>
+<li>
+<h3>Walk through the rooms</h3>
+<p>Show us what stays, what can go, and where you need cleaning. We put the work and price in writing.</p>
+</li>
+<li>
+<h3>Approve the plan</h3>
+<p>Review the estimate, choose a date, and tell us how to get in if you’ll be away.</p>
+</li>
+<li>
+<h3>Cleanup and final review</h3>
+<p>We sort, haul, and clean as agreed. Walk through the finished rooms with us or review completion photos from off-site.</p>
+</li>
+</ol>
+<ol class="mobile-step-notes">
+<li>Tell us where the property is, which rooms are full, and whether you have a deadline.</li>
+<li>Show us what stays, what can go, and where you need cleaning. We put the work and price in writing.</li>
+<li>Review the estimate, choose a date, and tell us how to get in if you’ll be away.</li>
+<li>We sort, haul, and clean as agreed. Walk through the finished rooms with us or review completion photos from off-site.</li>
+</ol>
+</section>
+<section class="wash">
+<div class="wrap block faqstack">
+<h2 class="center" id="faqs" tabindex="-1">Frequently asked questions<span id="hoarding-pricing" class="hc-anchor" aria-hidden="true"></span><span id="cost" class="hc-anchor" aria-hidden="true"></span><span id="questions" class="hc-anchor" aria-hidden="true"></span><span id="hoarding-faq" class="hc-anchor" aria-hidden="true"></span>
+</h2>{faqs.map(([question, answer]) => <details><summary>{question}</summary>
+<p>{answer}</p>
+</details>)}</div>
+</section>
+<section id="get-your-space-back" aria-labelledby="get-space-heading">
+<div class="wrap hg-final-banner">
+<div>
+<h2 id="get-space-heading">Get your space back</h2>
+<p>Start with the city and the rooms you’d like help with. If you’re calling for someone else, tell us what they want to keep and whether you’ll be at the property.</p>
+</div>
+<div class="actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</div>
+</section>
+<section id="contact" class="wrap block closeout"><span id="hoarding-contact" class="hc-anchor" aria-hidden="true"></span><HoardingWalkthrough />
+</section></main>
+<Footer />
+<nav class="hg-mobile" aria-label="Quick contact"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Aseptaclean at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a><a class="btn faq-link" href="#walkthrough">Free Walkthrough</a></nav>
+<Analytics />
+</body>
+</html>

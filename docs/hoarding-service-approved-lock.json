@@ -1,0 +1,10 @@
+{
+  "approved_mockup_sha256": "5fdd05ef363fe80e57f6df9b1c89cd44bb1f22e043330afa3f00bb2219831a23",
+  "files": {
+    "src/pages/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/index.astro": "0404ec5d27ccd77c87d0e6d49ccbdf909bfbc9839b8234451cf5be1c7bad269a",
+    "src/styles/hoarding-service-approved.css": "224c1ca1fb93524026e8c877251dc5f27ca9b0d4ca7f8b64971274febfaa7b53",
+    "src/components/hoarding/HoardingWalkthrough.astro": "28f3f4b64bcda6f7ba7730e7eb83a5a97594e8d9602a12702a731b65e5bfb412",
+    "public/assets/hoarding-service/walkway.webp": "b84cdf40d63a3ddcaaa88040fb4ed461f83dd2821dadc9c7557d36055d01065b",
+    "src/styles/rodent-service-approved.css": "37728d7204d5780a37f43dae981efb5b1b290f31c09bb7da985cde4e660c06d9"
+  }
+}

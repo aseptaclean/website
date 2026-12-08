@@ -2958,3 +2958,7 @@ Owner requested FAQ boxes match the live rodent page. Removed homepage-only deta
 ## 2026-12-07 — Approved About page
 
 Matthew approved the new owner biography, five-county introduction, customer expectations, training and registration, and final call section for /about/. The approved mockup supersedes the previous About layout. The page uses the homepage stylesheet and shared navigation, preserves production consent, analytics and structured data, and retains the cookie preferences control. See docs/about-approved-lock.json for the approved source hashes. A production build matched the mockup’s main copy, section geometry and portrait geometry at 1440, 820, 720, 390 and 320 CSS pixels. Verified the phone reveal and mobile menu. Local QA captures: /tmp/asc-about-{1440,820,720,390,320}.jpg.
+
+### December 7, 2026 — approved regional hoarding service page
+
+Publish the owner-approved hoarding service mockup at the existing five-county service URL. The route uses the shared navigation, lead endpoint, consent controls, and the site's hoarding service value. The approval fingerprint and source checksums are in `docs/hoarding-service-approved-lock.json`. Checked the rendered copy against the approved mockup and tested layout at 1440, 820, 720, 390, and 320 CSS pixels, including the form, click-to-call links, and FAQs. The campaign and city-specific routes use their existing templates.
