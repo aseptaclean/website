@@ -5,10 +5,12 @@ import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
 import SeoHead from "@components/SeoHead.astro";
 import RodentWalkthrough from "@components/rodent/RodentWalkthrough.astro";
+import { launchServiceLinks } from "@data/launchArchitecture";
 import { site } from "@data/site";
 import countyMap from "../../assets/aseptaclean/california-service-area.svg?raw";
 import "@styles/rodent-service-approved.css";
 
+const counties = ["Santa Clara","San Mateo","Marin","Santa Cruz","Monterey"];
 const canonicalPath = "/rodent-dropping-cleanup-san-jose/";
 const title = "Rodent Droppings & Animal Feces Cleanup in San Jose and the Bay Area | Aseptaclean";
 const description = "Rodent droppings, urine, and nesting material cleanup for homes, garages, storage units, and accessible attics. Get a written cleanup plan from Aseptaclean.";
@@ -71,7 +73,7 @@ const url = new URL(canonicalPath, site.urls.site).href;
 const schema = [
  { "@type": "Service", serviceType: "Rodent Droppings Cleanup", name: title, description, url,
    provider: { "@id": new URL("/#business", site.urls.site).href },
-   areaServed: ["Santa Clara","San Mateo","Marin","Santa Cruz","Monterey"].map(name=>({"@type":"AdministrativeArea",name:name+" County"})) },
+   areaServed: counties.map(name=>({"@type":"AdministrativeArea",name:name+" County"})) },
  { "@type":"FAQPage",mainEntity:faqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}})) },
  { "@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:site.urls.site},{"@type":"ListItem",position:2,name:"Rodent Droppings Cleanup",item:url}] }
 ];
@@ -172,7 +174,7 @@ const schema = [
 <p class="kicker">Our Service Area</p>
 <h2>Where we work</h2>
 <p>Based in Campbell, Aseptaclean serves homes and properties in these five California counties. If you’re arranging cleanup from out of town, tell us where the property is and who can let us in.</p>
-<div class="county-tags"><span>Santa Clara County</span><span>San Mateo County</span><span>Marin County</span><span>Santa Cruz County</span><span>Monterey County</span>
+<div class="county-tags">{counties.map(name => <span>{name} County</span>)}
 </div>
 </div>
 </section>
@@ -247,11 +249,26 @@ const schema = [
 </div><RodentWalkthrough />
 </section>
 </main>
-<footer class="site-footer">
-<div class="wrap end"><img src="/assets/brand/aseptaclean-footer.webp" alt="Aseptaclean"><span><a href="#area">Service area</a><br>Santa Clara, San Mateo, Marin,<br>Santa Cruz, and Monterey counties</span>
-<div><a href="tel:+14087857588">(408) 785-7588</a><br><span>Open 24 hours a day, 7 days a week</span>
-</div>
-</div>
+<footer class="site-footer ft-design">
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="/" aria-label="Aseptaclean home"><img src="/assets/brand/aseptaclean-footer.webp" alt="Aseptaclean" width="2048" height="684" loading="lazy" /></a>
+        <a class="ft-phone" href={site.business.phoneUri}>{site.business.phone}</a>
+        <span>Open 24 hours a day, 7 days a week</span>
+        <a href={`mailto:${site.business.email}`}>{site.business.email}</a>
+      </div>
+      <nav class="ft-links" aria-label="Footer services">
+        <h2>Cleanup services</h2>
+        {launchServiceLinks.map(service => <a href={service.href} aria-current={service.href === canonicalPath ? "page" : undefined}>{service.label}</a>)}
+      </nav>
+      <div class="ft-places">
+        <h2>Counties we serve</h2>
+        <ul>{counties.map(name => <li>{name} County</li>)}</ul>
+        <a href="/service-areas/">View service areas</a>
+      </div>
+    </div>
+  </div>
 <div class="wrap footer-bottom"><small>© 2026 Aseptaclean, LLC</small>
 <nav aria-label="Footer links"><a href="/about/">About Aseptaclean</a><a href="/contact/">Contact</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/cookie-policy/">Cookie Policy</a><button type="button" class="termly-display-preferences">Cookie Preferences</button>
 </nav>
