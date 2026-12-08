@@ -2951,3 +2951,6 @@ Production wiring replaces preview dialogs with existing public routes (blood/un
 Verified fresh build; responsive DOM at 1440, 820, 390, 320 with no horizontal overflow after repair; nine cards and four steps; hero hover phone reveal; FAQ disclosure; form action `/api/lead`, required controls, consent, Turnstile. Endpoint mock suite passed, including validation, uploads, CRM mapping, email and provider-failure handling. No real customer inquiry or notification was sent. Full-site analytics: 12/13 checks, pre-existing missing GTM on estate assessment and its thank-you; homepage tagging is present and gated. Browser zoom shortcut did not change viewport, so 200% zoom was not independently verified.
 
 Final validation: Astro check reports zero errors and warnings; production build passes; homepage-only analytics guard 13/13; all local homepage links resolve to built routes/assets; locked CSS/content hashes match.
+
+## 2026-12-07 — homepage FAQ size correction
+Owner requested FAQ boxes match the live rodent page. Removed homepage-only details padding, summary font-size, and answer-spacing overrides. Both pages now use the existing `.faqstack` rules: details 12px 16px padding, 16px summary type, 16px vertical summary padding, 7px gaps. Live rodent single-line closed rows measured 82.8px. Approved FAQ wording is unchanged; CSS lock updated.
