@@ -2954,3 +2954,7 @@ Final validation: Astro check reports zero errors and warnings; production build
 
 ## 2026-12-07 — homepage FAQ size correction
 Owner requested FAQ boxes match the live rodent page. Removed homepage-only details padding, summary font-size, and answer-spacing overrides. Both pages now use the existing `.faqstack` rules: details 12px 16px padding, 16px summary type, 16px vertical summary padding, 7px gaps. Live rodent single-line closed rows measured 82.8px. Approved FAQ wording is unchanged; CSS lock updated.
+
+## 2026-12-07 — Approved About page
+
+Matthew approved the new owner biography, five-county introduction, customer expectations, training and registration, and final call section for /about/. The approved mockup supersedes the previous About layout. The page uses the homepage stylesheet and shared navigation, preserves production consent, analytics and structured data, and retains the cookie preferences control. See docs/about-approved-lock.json for the approved source hashes. A production build matched the mockup’s main copy, section geometry and portrait geometry at 1440, 820, 720, 390 and 320 CSS pixels. Verified the phone reveal and mobile menu. Local QA captures: /tmp/asc-about-{1440,820,720,390,320}.jpg.

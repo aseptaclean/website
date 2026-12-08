@@ -1,0 +1,9 @@
+/* About page layout approved December 7, 2026. Loaded after homepage-approved.css. */
+.home-hero.about-opening p{max-width:74ch}
+.owner-copy p{max-width:65ch}
+.about-expect,.about-training{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:7%;align-items:start}
+.about-expect p:first-child,.about-training .commitments{margin-top:0}
+.about-training .commitments{margin-bottom:0}
+.about-training li:last-child{margin-bottom:0}
+.photo-band .about-call a.btn{margin:0}
+@media(max-width:760px){.about-expect,.about-training{grid-template-columns:1fr;gap:22px}}

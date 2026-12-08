@@ -1,0 +1,8 @@
+{
+  "approved_mockup_sha256": "fb139b1fa8e3bf18f4326a3df21a7c00837422b8e79d770ffddf458bb33af390",
+  "files": {
+    "src/content/about/approved.html": "01b805c9eff69b620de4052de45b855118bfc5d2c629e63731a349229ae3c1aa",
+    "src/styles/about-approved.css": "b75a2f9cf48d66a9bd790af4217f8dc45a844957327cbdcb6f334d42e7269494",
+    "src/styles/homepage-approved.css": "0b3a4ab6a2b899b88c67379aa494dbec2697dfe01b4a22130d6ac613f71b7c2b"
+  }
+}
