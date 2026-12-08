@@ -2938,3 +2938,16 @@ The homepage and multiple service templates overrode call-link contrast and logo
 ## 2026-12-07 — Remove the four public disclaimer passages
 
 The owner retired the general contractor and scope disclaimer, the project-record qualification, the cleaning-only notice, and the founder-authority qualification from all public and campaign pages. This supersedes earlier instructions to display those passages.
+
+
+## 2026-12-07 — approved homepage copy and CSS locked for production
+
+Owner explicitly approved the current homepage mockup and requested production publication. This decision supersedes prior homepage composition, hero, color, service-card, process, and CTA rules within `/` only. Exact approved content is installed in `src/content/homepage/`; exact stylesheet is `src/styles/homepage-approved.css`. SHA-256 locks are in `docs/homepage-approved-lock.json`. No wording condensation or new marketing claims were introduced.
+
+Nine alphabetized white service cards use three desktop columns, blue hover surfaces, and inverse buttons. Four horizontal process steps, five counties/map, full-width contact form below details, and phone-reveal CTAs are retained. A 320px fit repair allows long help CTAs to wrap without changing wording. Shared navigation is reused; other pages and shared styling are not changed.
+
+Production wiring replaces preview dialogs with existing public routes (blood/unattended death use the existing trauma page; vehicle routes to contact until a dedicated page exists). The disabled mockup form is replaced with the existing PpcHeroForm lead transport, consent, Turnstile, upload validation, attribution and accepted-response redirect. Backend field names and service enums are preserved; requested display service is also included in the message. Phone/ZIP/details retain backend-required validation; ZIP label reflects the real field contract. Cookie preferences and consent-gated analytics are retained.
+
+Verified fresh build; responsive DOM at 1440, 820, 390, 320 with no horizontal overflow after repair; nine cards and four steps; hero hover phone reveal; FAQ disclosure; form action `/api/lead`, required controls, consent, Turnstile. Endpoint mock suite passed, including validation, uploads, CRM mapping, email and provider-failure handling. No real customer inquiry or notification was sent. Full-site analytics: 12/13 checks, pre-existing missing GTM on estate assessment and its thank-you; homepage tagging is present and gated. Browser zoom shortcut did not change viewport, so 200% zoom was not independently verified.
+
+Final validation: Astro check reports zero errors and warnings; production build passes; homepage-only analytics guard 13/13; all local homepage links resolve to built routes/assets; locked CSS/content hashes match.

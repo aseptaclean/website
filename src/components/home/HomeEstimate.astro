@@ -1,0 +1,56 @@
+---
+import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
+import { assessment, postableSituationValues } from "@data/assessment";
+const choices: [string, string][] = [
+ ["Not sure yet", "Not sure"],
+ ["Rodent Biohazard Cleanup", "Rodent droppings or animal waste"],
+ ["Hoarding Cleanup", "Hoarding or heavy clutter"],
+ ["Crime Scene & Trauma Cleanup", "Crime scene or trauma cleanup"],
+ ["Unattended Death Cleanup", "Crime scene or trauma cleanup"],
+ ["Extreme Cleaning", "Severe property condition"],
+ ["Estate Cleanouts", "Inherited or estate property"],
+ ["Animal Waste Cleanup", "Rodent droppings or animal waste"],
+ ["Blood & Bodily Fluid Cleanup", "Crime scene or trauma cleanup"],
+ ["Vehicle Biohazard Cleanup", "Not sure"]
+];
+for (const [, value] of choices) if (!postableSituationValues.includes(value)) throw new Error("Invalid homepage service mapping");
+---
+<div class="walk" id="home-contact"><span id="contact-form"></span>
+<h3 id="home-form-title">Request a Cleanup Estimate</h3>
+<p>Tell us about the property and the help you need. If you’re unsure where to start, a brief description is enough for the first conversation.</p>
+<PpcHeroForm formId="hero-form" headingId="home-form-title" entryRoute="/#hero-form" situationValue="Not sure" submitLabel="Request an Estimate" thankYouRoute="/thank-you/" tone="light" turnstileSize="compact" photoHelper="" microcopy="">
+<Fragment slot="contact-fields">
+<div class="fieldgrid">
+<label for="home-name">Name<input id="home-name" name="full_name" autocomplete="name" required/></label>
+<label for="home-phone">Phone<input id="home-phone" name="phone" type="tel" autocomplete="tel" required/></label>
+<label for="home-email">Email<input id="home-email" name="email" type="email" autocomplete="email" required/></label>
+<label for="home-zip">Property ZIP Code<input id="home-zip" name="property_zip" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required/></label>
+</div>
+<label for="home-service">What do you need help with?<select id="home-service" required>{choices.map(([label,value])=><option value={value}>{label}</option>)}</select></label>
+<label for="home-message">Tell us about the situation.<textarea id="home-message" rows="4" name="property_detail" required></textarea></label>
+<label for="home-preference">How would you prefer we contact you?<select id="home-preference" name="preferred_contact_method"><option>Call</option><option>Text</option><option>Email</option></select></label>
+<label for="home-photos">Photos (optional)<input id="home-photos" type="file" name="property_media[]" accept={assessment.upload.acceptedTypes} multiple data-ppc-upload data-max-files={assessment.upload.maxFiles} data-max-image-bytes={assessment.upload.maxImageBytes} data-max-video-bytes={assessment.upload.maxVideoBytes} data-max-total-bytes={assessment.upload.maxTotalBytes} data-allowed-extensions={assessment.upload.allowedExtensions.join(",")} data-image-extensions={assessment.upload.imageExtensions.join(",")}/></label>
+<p class="ppc-form__helper">{assessment.upload.visibleLimits}</p><ul class="ppc-form__files" data-ppc-upload-list aria-label="Selected photos" hidden></ul><p class="ppc-form__file-error form-error" data-ppc-upload-error role="alert" hidden></p><p class="ppc-form__upload-status" data-ppc-upload-status aria-live="polite"></p>
+</Fragment>
+</PpcHeroForm>
+</div>
+<script>
+const form=document.querySelector<HTMLFormElement>("#hero-form");
+form?.addEventListener("formdata",event=>{
+ const select=form.querySelector<HTMLSelectElement>("#home-service");
+ if (!select) return;
+ event.formData.set("property_situation",select.value);
+ event.formData.set("property_detail",`${String(event.formData.get("property_detail") ?? "")}\nRequested service: ${select.selectedOptions[0]?.textContent ?? "Not sure yet"}`);
+});
+</script>
+<style is:global>
+#home-contact .ppc-form-shell,#home-contact .ppc-form{width:100%;max-width:none}
+#home-contact .ppc-form{background:transparent;border:0;padding:0;box-shadow:none;display:flex;flex-direction:column;gap:18px;color:#111}
+#home-contact .ppc-form__consent{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5}
+#home-contact .ppc-form__consent input{width:18px;height:18px;margin:3px 0 0;flex:none}
+#home-contact .ppc-form__submit{align-self:flex-start;min-height:48px;border-radius:30px;padding:12px 24px;background:#0081e8;color:#fff;font-weight:700}
+#home-contact .ppc-form__submit span{color:inherit}
+#home-contact .ppc-form__submit:hover{background:#006bbb}
+#home-contact .ppc-form__helper{font-size:14px;margin:0}
+.site-footer .termly-display-preferences{color:white;background:transparent;border:0;font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer}
+</style>
