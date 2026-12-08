@@ -1,0 +1,51 @@
+---
+import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
+---
+<div id="walkthrough" class="walk">
+  <span id="estimate"></span><span id="rodent-form"></span>
+  <h3 id="form-title">Request a walkthrough</h3>
+  <PpcHeroForm
+    formId="rodent-form-panel"
+    headingId="form-title"
+    entryRoute="/rodent-dropping-cleanup-san-jose/#walkthrough"
+    situationValue="Rodent droppings or animal waste"
+    campaignContext="rodent_service"
+    submitLabel="Request a Walkthrough"
+    thankYouRoute="/thank-you/"
+    tone="light"
+    turnstileSize="compact"
+    photoHelper=""
+    microcopy=""
+  >
+    <Fragment slot="contact-fields">
+      <div class="fieldgrid">
+        <label for="rd-first">First name<input id="rd-first" name="first_name" autocomplete="given-name" required /></label>
+        <label for="rd-last">Last name<input id="rd-last" name="last_name" autocomplete="family-name" required /></label>
+        <label for="rd-phone">Phone<input id="rd-phone" name="phone" type="tel" autocomplete="tel" required /></label>
+        <label for="rd-email">Email<input id="rd-email" name="email" type="email" autocomplete="email" required /></label>
+        <label for="rd-zip">ZIP code<input id="rd-zip" name="property_zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required /></label>
+        <label for="rd-service">Service<select id="rd-service"><option selected>Rodent Biohazard Cleanup</option></select></label>
+      </div>
+      <label for="rd-description">Describe your situation<textarea id="rd-description" name="property_detail" rows="5" required></textarea></label>
+    </Fragment>
+  </PpcHeroForm>
+</div>
+<script>
+  document.querySelector<HTMLFormElement>("#rodent-form-panel")?.addEventListener("formdata", (event) => {
+    const data = event.formData;
+    const fullName = ["first_name", "last_name"].map(key => String(data.get(key) ?? "").trim()).join(" ");
+    data.set("full_name", fullName.trim());
+    data.delete("first_name");
+    data.delete("last_name");
+  });
+</script>
+<style is:global>
+  #walkthrough .ppc-form-shell, #walkthrough .ppc-form { width: 100%; max-width: none; }
+  #walkthrough .ppc-form { background: transparent; border: 0; padding: 0; box-shadow: none; }
+  #walkthrough .ppc-form__consent { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; }
+  #walkthrough .ppc-form__consent input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+  #walkthrough .ppc-form__submit { justify-self: start; min-height: 48px; border-radius: 30px; padding: 12px 24px; background: var(--clean); color: white; font-weight: 700; }
+  #walkthrough .ppc-form__submit span { color: white; }
+  #walkthrough .ppc-form__submit:hover { background: #006bbb; }
+  .site-footer .termly-display-preferences { color: white; background: transparent; border: 0; font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
+</style>

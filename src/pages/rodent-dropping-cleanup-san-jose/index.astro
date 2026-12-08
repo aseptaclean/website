@@ -1,4 +1,268 @@
 ---
-import Service from "@components/city/RodentService.astro";
+import Analytics from "@components/Analytics.astro";
+import AnalyticsHead from "@components/AnalyticsHead.astro";
+import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
+import SeoHead from "@components/SeoHead.astro";
+import RodentWalkthrough from "@components/rodent/RodentWalkthrough.astro";
+import { site } from "@data/site";
+import countyMap from "../../assets/aseptaclean/california-service-area.svg?raw";
+import "@styles/rodent-service-approved.css";
+
+const canonicalPath = "/rodent-dropping-cleanup-san-jose/";
+const title = "Rodent Droppings & Animal Feces Cleanup in San Jose and the Bay Area | Aseptaclean";
+const description = "Rodent droppings, urine, and nesting material cleanup for homes, garages, storage units, and accessible attics. Get a written cleanup plan from Aseptaclean.";
+const consent = site.integrations.termly;
+const faqs = [
+  [
+    "What is rodent biohazard cleanup?",
+    "It’s the removal of droppings, urine, nesting material, and soiled debris left by rats or mice, followed by cleaning and disinfection of the affected surfaces. Depending on the property, the work may also include moving furniture, handling stored belongings, and hauling away damaged items."
+  ],
+  [
+    "When should I hire someone for rodent cleanup?",
+    "Professional cleanup is worth considering when the waste covers several areas, is mixed into stored belongings, or can only be reached by emptying shelves or moving furniture. A useful starting question is whether you can see the whole affected area. If the evidence disappears behind stacked boxes or into an attic, show us where you stopped."
+  ],
+  [
+    "What should I do if I think rats or mice are still active?",
+    "Contact a pest-control provider about the activity and tell us what signs you’re seeing. If someone has already inspected the property, their findings can help us discuss the right time to clean."
+  ],
+  [
+    "What happens during the cleanup itself?",
+    "The crew starts with the areas in your written plan. In a garage, for example, that might mean unloading one wall of shelves, setting aside items for review, removing waste and approved debris, then cleaning the shelves and exposed floor. An attic or kitchen will have a different scope. We explain yours before you book."
+  ],
+  [
+    "How long does rodent cleanup take?",
+    "We give you a timeframe after assessing the property. Two garages of the same size can be very different jobs. One may have an open floor and a few shelves. The other may be packed to the door with belongings that need individual decisions."
+  ],
+  [
+    "Will I need to leave my home?",
+    "That depends on which rooms are involved and how we need to get to them. Tell us if the work area includes your only bathroom, kitchen, entrance, or main hallway. We’ll discuss access before the service date so you can plan around it."
+  ],
+  [
+    "How do I keep rodents from coming back?",
+    "If you’re seeing fresh activity, ask your pest-control provider to check how the rodents are getting in and address those openings. Tell us which areas they identify so we can include the affected spaces when we assess the cleanup."
+  ],
+  [
+    "Does insurance cover rodent cleanup?",
+    "Your insurer can tell you whether your policy covers the loss. We can provide a written scope and estimate for you to review with them."
+  ],
+  [
+    "Why choose Aseptaclean for this kind of work?",
+    "You can hire one crew to handle the contents and clean the space underneath. Before work starts, you know who is moving the furniture, which belongings we’ll handle, what needs disposal, and which areas will be cleaned. That’s especially helpful when you’re managing the job for a relative or property owner."
+  ],
+  [
+    "Do I need to empty the garage before you come?",
+    "No. Leave it as it is for the walkthrough. Seeing the shelves, furniture, and path through the garage helps us plan the work. Point out anything valuable or important that may be mixed in with damaged items."
+  ],
+  [
+    "Do I have to throw away everything from an affected room?",
+    "Some items can be cleaned. The material, its condition, and where the waste reached all matter. We’ll tell you what we recommend and why. You approve disposal before items are removed."
+  ],
+  [
+    "Can you assess an attic if another contractor found the droppings?",
+    "Yes. Send us their photos if you have them. We’ll review the attic entrance, where the waste was found, and what we can reach. You don’t need to go up and take another picture."
+  ],
+  [
+    "Can you work while I’m off-site?",
+    "Yes. We need agreed access, an approved scope, and a way to reach whoever can make decisions about belongings. We can send completion photos when the work is done."
+  ]
+];
+const url = new URL(canonicalPath, site.urls.site).href;
+const schema = [
+ { "@type": "Service", serviceType: "Rodent Droppings Cleanup", name: title, description, url,
+   provider: { "@id": new URL("/#business", site.urls.site).href },
+   areaServed: ["Santa Clara","San Mateo","Marin","Santa Cruz","Monterey"].map(name=>({"@type":"AdministrativeArea",name:name+" County"})) },
+ { "@type":"FAQPage",mainEntity:faqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}})) },
+ { "@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:site.urls.site},{"@type":"ListItem",position:2,name:"Rodent Droppings Cleanup",item:url}] }
+];
 ---
-<Service />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  {consent.consentEnabled && <script is:inline id={consent.websiteUuid} src={consent.consentScriptUrl} data-name="termly-embed-banner"></script>}
+  <AnalyticsHead />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="icon" href={site.business.siteIconUrl}/>
+  <SeoHead {title} {description} {canonicalPath} {schema}/>
+</head>
+<body>
+<AnalyticsNoscript />
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<div class="container"><a href="/" aria-label="Aseptaclean home"><img src="/assets/brand/aseptaclean-header.webp" alt="Aseptaclean — Biohazard &amp; Hoarding Cleanup"></a>
+<nav class="shortnav" aria-label="Page sections"><a href="#work">Cleanup services</a><a href="#area">Service area</a>
+</nav>
+<div class="top-contact"><span>South Bay &amp; Peninsula</span><a href="tel:+14087857588">(408) 785-7588</a>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="open-new">
+<div class="wrap opengrid"><img class="opening-photo" src="/assets/rodent-cleanup/garage.webp" alt="Inspection of garage shelving">
+<div class="opening-text">
+<h1>Rodent Droppings Cleanup, Animal Feces Cleanup, and Biohazard Cleaning</h1>
+<p>Serving San Jose, Campbell, Sunnyvale, Mountain View, Palo Alto, Redwood City, and San Mateo, with service across Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties.</p>
+<h2>Experience in contamination control</h2>
+<p>Before founding Aseptaclean, Matthew Ruiz worked in a pharmaceutical manufacturing cleanroom at BioMarin and in general histology and surgical pathology at Stanford Health Care. His work at Stanford included handling biohazardous specimens. Contamination control was part of his work in both settings.</p>
+<p>Aseptaclean removes rodent droppings, urine, nesting material, and soiled debris from homes, garages, storage units, and accessible attics. If furniture or stored belongings block the area, you can leave them where they are for the walkthrough.</p>
+<div class="highlights"><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h11v4h-5l-2 4H9l2-5H8V8z M18 11l2 4 M9 15h5l3 6v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-6z M7 23h5"/> <path d="m24 6 3-1m-3 4h4m-4 3 3 1"/></svg>Cleanup and Disinfection</strong><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15V9a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6 M7 15a2.5 2.5 0 0 0-5 0v5a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-5a2.5 2.5 0 0 0-5 0v3H7z M6 23v2m20-2v2 M10 28h12m-3-2.5L22 28l-3 2.5"/></svg>We Move Furniture</strong><strong><svg aria-hidden="true" focusable="false" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 9-3-5 5 1 2-2 4 1-3 5 M12 10h8 M13 12c-1.5 2.5-8 7.5-8 12 0 3 2.5 5 6 5h10c3.5 0 6-2 6-5 0-4.5-6.5-9.5-8-12 M16 12l-2 4m4-4 2 4 M9 23c0 1.4.8 2.4 2 2.7"/></svg>Removal of Contaminated Items</strong>
+</div>
+<div class="actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</div>
+</div>
+</section>
+<section class="wash" id="work">
+<div class="wrap block">
+<div class="service-grid">
+<div class="service-copy">
+<p class="kicker">Why Hire a Biohazard Cleaning Company?</p>
+<h2>Pest control removes rodents. We decontaminate the space.</h2>
+<p>Some pest control companies offer cleanup after trapping. If you’re comparing estimates, ask what happens when the droppings go beyond the floor. Who will empty the cabinets, clean the belongings inside, or remove insulation where rodents nested?</p>
+<p>Aseptaclean handles the room and what’s in it. We show you which belongings can be cleaned, explain what needs to go, and put the work in a written cleanup plan before you book.</p>
+<div class="list">
+<h3>What our crew can do</h3>
+<ul>
+<li>Remove rodent droppings, urine, and nesting material.</li>
+<li>Move furniture and stored belongings to reach waste underneath and behind them.</li>
+<li>Deep clean affected rooms, including garages and accessible attics.</li>
+<li>Clean and disinfect hard surfaces such as sealed floors, shelves, and cabinets.</li>
+<li>Clean furniture and disinfect personal items when the material allows.</li>
+<li>Clean affected upholstery and carpet.</li>
+<li>Remove contaminated insulation.</li>
+<li>Clean HVAC systems affected by rodent activity.</li>
+<li>Treat odors from rodent urine and waste.</li>
+<li>Haul away contaminated items you approve for disposal.</li>
+</ul>
+</div>
+<div class="actions why-actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a><a class="btn faq-link" href="#faqs">FAQs</a>
+</div>
+</div>
+<div class="service-image"><img src="/assets/rodent-cleanup/belongings.webp" alt="Checking affected stored fabrics">
+</div>
+</div>
+</div>
+</section>
+<section class="wrap block riskgrid">
+<div>
+<p class="kicker">The Risks of Rodent Contamination</p>
+<h2>How can rodent droppings and urine affect your health?</h2>
+<p>Rodents can leave urine and saliva on the same shelves, tools, and boxes where you find droppings. The risk depends on what the rodent carried and how someone comes into contact with the waste. Three concerns are worth knowing about.</p>
+<p>If you find droppings, <strong>leave them undisturbed and avoid dry sweeping or vacuuming.</strong> That can send contaminated particles into the air. You don’t need to pull boxes off the shelves or climb into an attic to take pictures for us.</p>
+<p class="sources"><a href="https://www.cdc.gov/healthy-pets/rodent-control/clean-up.html">CDC cleanup guidance</a> · <a href="https://www.cdc.gov/hantavirus/prevention/index.html">Hantavirus</a> · <a href="https://www.cdc.gov/leptospirosis/about/index.html">Leptospirosis</a> · <a href="https://www.epa.gov/indoor-air-quality-iaq/what-are-biological-pollutants-how-do-they-affect-indoor-air-quality">EPA indoor allergens</a></p>
+</div><dl><dt>Hantavirus</dt><dd>Certain rodents can carry hantavirus. When waste or nesting material from an infected rodent is disturbed, particles carrying the virus can get into the air and be breathed in. Hantavirus can cause serious illness.</dd><dt>Leptospirosis</dt><dd>Infected rats and other animals can spread the bacteria that cause leptospirosis through their urine. The illness can cause fever, headache, and muscle aches. This is one reason urine matters even when the droppings are the first thing you notice.</dd><dt>Allergic reactions</dt><dd>Proteins in rat and mouse urine can trigger allergies in people who are sensitive to them.</dd></dl>
+</section>
+<section class="photo-band">
+<div class="wrap banner">
+<div>
+<h2>Show us what you found</h2>
+<p>Tell us which rooms or belongings are affected. We’ll help you plan the next step.</p>
+</div><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</section>
+<section class="wash">
+<div class="wrap block">
+<p class="kicker">When Is Biohazard Cleanup Needed?</p>
+<h2>Rodent and Animal Feces Contamination</h2>
+<div class="columns">
+<div>
+<p>You open a garage cabinet and find droppings on the shelf. Then you notice torn nesting material in the boxes below it and urine stains on things you planned to bring into the house. At that point, cleaning the shelf still leaves you with a cabinet full of belongings to sort, damaged items to carry out, and a wall and floor you haven’t been able to reach.</p>
+<p>That’s the kind of job Aseptaclean takes on. <strong>Our rodent waste removal and disinfection service can cover both the room and the things stored in it.</strong> We unload the affected shelves, review belongings with you, remove approved waste, and clean the surfaces we uncover. If the problem extends into the pantry, laundry room, or attic, we list the work for each area separately.</p>
+<p>For a homeowner, that might mean getting the garage back in use. For a family emptying a storage unit, it might mean knowing which belongings can come home. For a property manager, it means having one written plan that explains what the crew will do before the owner approves the job.</p>
+</div><figure class="founder"><img src="/assets/rodent-cleanup/matthew-ruiz.webp" alt="Matthew Ruiz, founder of Aseptaclean"><figcaption>Matthew Ruiz, founder of Aseptaclean</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="wrap block areagrid" id="area"><figure class="california-map"><Fragment set:html={countyMap} /><figcaption><i aria-hidden="true"></i>Counties we serve</figcaption></figure>
+<div>
+<p class="kicker">Our Service Area</p>
+<h2>Where we work</h2>
+<p>Based in Campbell, Aseptaclean serves homes and properties in these five California counties. If you’re arranging cleanup from out of town, tell us where the property is and who can let us in.</p>
+<div class="county-tags"><span>Santa Clara County</span><span>San Mateo County</span><span>Marin County</span><span>Santa Cruz County</span><span>Monterey County</span>
+</div>
+</div>
+</section>
+<section class="wash">
+<div class="wrap block">
+<p class="kicker">Why Aseptaclean?</p>
+<h2 class="center">We focus on the details from start to finish</h2>
+<div class="whygrid">
+<article>
+<h3>Cleanup that accounts for what’s in the room</h3>
+<p>At a local storage unit we assessed, droppings had collected along the right wall and in a back corner near open boxes. The unit held collectibles and stuffed animals. Before the owner could decide how to empty it, they needed to know which belongings might be saved.</p>
+<p>That’s why we ask what’s stored in the space and what you hope to keep.</p>
+</article>
+<article>
+<h3>Clear decisions about disposal</h3>
+<p>Some belongings can be cleaned. Others are too damaged or soiled to keep. We explain what we find and review proposed disposal with you. If there are family papers, tools, or boxes that belong to someone else, tell us who needs to make the decision.</p>
+</article>
+<article>
+<h3>A written cleanup plan</h3>
+<p>Before you book, you’ll know which rooms we’ll work in, what needs to be moved, which surfaces and belongings we’ll clean, and what we propose to remove.</p>
+</article>
+<article>
+<h3>Scheduling around the property</h3>
+<p>If you need to return a storage unit key, give a contractor access to the attic, or have a rental ready by a certain date, tell us on the first call. Once we’ve seen the work, we can tell you what we can reasonably finish by then.</p>
+</article>
+<article>
+<h3>Updates when you can’t be there</h3>
+<p>You can arrange the cleanup from off-site. We agree on access, disposal instructions, and who can answer questions during the job. We can provide completion photos so you can see the areas we worked on.</p>
+</article>
+</div>
+</div>
+</section>
+<section class="wrap block system">
+<p class="kicker">Our Process</p>
+<h2 class="center">How your cleanup works</h2><ol class="four-steps">
+<li>
+<h3>Tell us what you found</h3>
+<p>Give us the property ZIP code and tell us which rooms or belongings are affected.</p></li>
+<li>
+<h3>Walk through the space</h3>
+<p>We check access, review the belongings, and write down what needs cleaning or removal.</p></li>
+<li>
+<h3>Approve the plan</h3>
+<p>You review the work and proposed disposal. We agree on a service date and arrange access.</p></li>
+<li>
+<h3>Cleanup and final review</h3>
+<p>We carry out the agreed work and walk you through the finished areas. If you’re off-site, we can send completion photos.</p></li></ol><ol class="mobile-step-notes">
+<li>Give us the property ZIP code and tell us which rooms or belongings are affected.</li>
+<li>We check access, review the belongings, and write down what needs cleaning or removal.</li>
+<li>You review the work and proposed disposal. We agree on a service date and arrange access.</li>
+<li>We carry out the agreed work and walk you through the finished areas. If you’re off-site, we can send completion photos.</li></ol>
+</section>
+<section class="photo-band send-photos" aria-labelledby="send-photos-heading">
+<div class="wrap banner">
+<div>
+<h2 id="send-photos-heading">Have photos of the affected area?</h2>
+<p>Send the photos you already have and tell us where you found the droppings. You can leave furniture and boxes where they are.</p>
+</div>
+<div class="photo-options"><a class="btn photo-reveal" href="/contact/" aria-label="Send Photos using the upload form. Aseptaclean phone: (408) 785-7588"><span class="call-label" aria-hidden="true">Send Photos</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</div>
+</section>
+<section class="wash">
+<div class="wrap block faqstack">
+<h2 class="center" id="faqs" tabindex="-1">Frequently asked questions</h2>{faqs.map(([q,a]) => <details><summary>{q}</summary>
+<p>{a}</p></details>)}</div>
+</section>
+<section id="contact" class="wrap block closeout">
+<h2>Give us a call</h2>
+<p>Tell us where you found the droppings and what you need the space ready for. If you’re standing at the garage door wondering whether you have to empty the whole thing before someone will help, <strong>you can call us with everything still in place.</strong></p>
+<div class="actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div><RodentWalkthrough />
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap end"><img src="/assets/brand/aseptaclean-footer.webp" alt="Aseptaclean"><span><a href="#area">Service area</a><br>Santa Clara, San Mateo, Marin,<br>Santa Cruz, and Monterey counties</span>
+<div><a href="tel:+14087857588">(408) 785-7588</a><br><span>Open 24 hours a day, 7 days a week</span>
+</div>
+</div>
+<div class="wrap footer-bottom"><small>© 2026 Aseptaclean, LLC</small>
+<nav aria-label="Footer links"><a href="/about/">About Aseptaclean</a><a href="/contact/">Contact</a><a href="/terms/">Terms and Conditions</a><a href="/privacy/">Privacy Policy</a><a href="/cookie-policy/">Cookie Policy</a><button type="button" class="termly-display-preferences">Cookie Preferences</button>
+</nav>
+</div>
+</footer>
+<Analytics />
+</body>
+</html>

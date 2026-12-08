@@ -245,6 +245,7 @@ const uploadHelp = `${photoHelper} ${assessment.upload.visibleLimits}`;
       <ul></ul>
     </div>
 
+    <slot name="contact-fields">
     <div class="ppc-form__grid">
       <div class="ppc-form__field">
         <label for={`${formId}-name`}>{useShortCampaignFields ? "Name" : "Full Name"}</label>
@@ -446,6 +447,7 @@ const uploadHelp = `${photoHelper} ${assessment.upload.visibleLimits}`;
       </div>
       </PpcOptionalFields>
     </div>
+    </slot>
 
     {/* Verbatim from src/data/site.ts. 10DLC-relevant consent language — never reworded, never
         retyped at a call site, never shrunk below 14px to win fold space. The appendix applies

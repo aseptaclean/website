@@ -104,3 +104,7 @@
 # No destination query string: Pages preserves incoming tracking parameters.
 /estate-cleanout                              /estate-cleanout-san-jose/assessment/  301
 /estate-cleanout/                             /estate-cleanout-san-jose/assessment/  301
+
+# Retired rodent campaign. Keep existing ads and bookmarks on the public service page.
+/rodent-dropping-cleanup-san-jose/assessment /rodent-dropping-cleanup-san-jose/ 301
+/rodent-dropping-cleanup-san-jose/assessment/ /rodent-dropping-cleanup-san-jose/ 301
