@@ -1,4 +1,5 @@
 ---
+import themeUrl from "@styles/site-theme.css?url";
 import Footer from "@components/Footer.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
@@ -102,8 +103,9 @@ const isHome = Astro.url.pathname === "/";
       schema={hiddenFromLaunch ? undefined : schema}
       structuredDataEnabled={!hiddenFromLaunch}
     />
+    <link rel="stylesheet" href={themeUrl} />
   </head>
-  <body id={contactKit ? "ac-contact-page" : detailedKit ? "ac-detailed" : extremeKit ? "ac-extreme" : traumaKit ? "ac-trauma" : hoardingKit ? "ac-hoarding" : estateKit ? "ac-estate" : homeKit ? "ac-home-locked-mockup" : undefined} class:list={{ "has-mobile-cta": showMobileCta, "landing-brand": landingBrand, "ac-site": true, "ac-home": isHome }}>
+  <body data-site-theme id={contactKit ? "ac-contact-page" : detailedKit ? "ac-detailed" : extremeKit ? "ac-extreme" : traumaKit ? "ac-trauma" : hoardingKit ? "ac-hoarding" : estateKit ? "ac-estate" : homeKit ? "ac-home-locked-mockup" : undefined} class:list={{ "has-mobile-cta": showMobileCta, "landing-brand": landingBrand, "ac-site": true, "ac-home": isHome }}>
     {/* ac-site (on this <body>) — docs/ASEPTACLEAN-DESIGN-SPEC.md §7/§12.4: the read-only DOM
         measurement helper requires a `.ac-site` root to exist. Added as a marker class alongside
         the site's existing layout classes rather than loading the spec's parallel CSS block
@@ -122,11 +124,11 @@ const isHome = Astro.url.pathname === "/";
         LocalBusiness JSON-LD, and the service descriptor is the homepage hero eyebrow.
         StatusRibbon.astro is retained, unreferenced, rather than deleted — no route outside this
         redesign imports it, but it is the only carrier of that descriptor pattern. */}
-    <slot name="header"><PublicNavigation /></slot>
+    <PublicNavigation />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <slot name="footer"><Footer homepage={isHome} landingBrand={landingBrand} /></slot>
+    <Footer id={hoardingKit ? "regional-footer" : "footer"} />
     {showMobileCta && <MobileCTA formHref={mobileCtaFormHref} />}
     <Analytics />
   </body>

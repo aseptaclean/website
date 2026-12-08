@@ -1,6 +1,5 @@
 ---
 import "@styles/public-landing-brand.css";
-import LandingBrand from "@components/ac/LandingBrand.astro";
 // Page-specific owner-approved kit installed from detailed-deep-approved-fragment.html.
 // The canonical route and metadata remain the existing route's values; shared production
 // navigation, consent, analytics and lead handling replace only the mockup's demo behavior.
@@ -11,7 +10,6 @@ import detailedFaucet from '../../assets/aseptaclean/public-pages/detailed-deep-
 import detailedSofa from '../../assets/aseptaclean/public-pages/detailed-deep-service/03-detailed-service-protect-sofa.webp';
 import detailedTrack from '../../assets/aseptaclean/public-pages/detailed-deep-service/04-detailed-service-shower-track-review.webp';
 import AcCompactForm from "@components/ac/AcCompactForm.astro";
-import PublicNavigation from "@components/PublicNavigation.astro";
 import DetailedIcon from "@components/detailed/DetailedIcon.astro";
 import { site } from "@data/site";
 import "@styles/detailed-deep-service-kit.css";
@@ -36,16 +34,7 @@ const schema = [
 ---
 
 <BaseLayout landingBrand title="Detailed Deep Cleaning in San Jose | Aseptaclean" description="Detailed deep cleaning for homes that need more than a standard cleaning checklist — heavy kitchen and bathroom buildup, neglected detail, move-in and move-out resets." canonicalPath="/deep-cleaning-san-jose/" schema={schema} mobileCtaFormHref="#detailed-contact" detailedKit>
-  <PublicNavigation slot="header" />
-  <footer slot="footer">
-    <div class="wrap"><div class="footergrid">
-      <div><a class="brand" href="/" aria-label="Aseptaclean — home"><LandingBrand footer /></a><p>Specialty property cleanup.<br />A clear path forward.</p><p><a href={site.business.phoneUri}>Call {site.business.phone}</a></p><p>{site.business.hours}</p></div>
-      <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Detailed Deep Cleaning</h3><div class="footlinks"><a href="#detailed-scope">Cleaning Services</a><a href="#detailed-belongings">Surfaces &amp; Belongings</a><a href="#detailed-process">Our Process</a><a href="#detailed-faq">Common Questions</a></div></div>
-      <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Get in Touch</h3><div class="footlinks"><a href="#detailed-contact">Request an Assessment</a><a href="#detailed-area">Service Area</a><a href={site.business.phoneUri}>Call {site.business.phone}</a></div></div>
-      <div><h3 class="ac-type-detailed-h3 ac-type-detailed-footer">Serving</h3><div class="footlinks"><a href="#detailed-area">South Bay</a><a href="#detailed-area">Peninsula</a></div></div>
-    </div><div class="legal"><span>© 2026 Aseptaclean. All rights reserved.</span><div class="legal-links"><a href={site.urls.privacyPolicy}>Privacy Policy</a><a href={site.urls.terms}>Terms &amp; Conditions</a><a href={site.urls.cookiePolicy}>Cookie Policy</a><button class="termly-display-preferences" type="button">Cookie Preferences</button></div></div></div>
 
-  </footer>
 
   <section class="hero" id="detailed-top" data-section="hero"><AssignedPhoto src={detailedHero} alt="Professional mopping the floor of a residential kitchen." kind="hero" position="center 58%" /><div class="wrap"><div class="hero-copy"><p class="eyebrow">Detailed Deep Cleaning · South Bay &amp; Peninsula</p><h1 class="ac-type-detailed-h1"><span class="hero-heading-line">Detailed Deep Cleaning.</span><span class="hero-heading-line">Care in Every Detail.</span></h1><p class="body">Kitchen grease, bathroom buildup, and dust along the baseboards deserve more attention. We clean the rooms and surfaces you identify, with the tasks and price confirmed before work begins.</p><div class="actions"><a class="action light" href="#detailed-contact">Request an Assessment <DetailedIcon name="arrow-up-right" /></a><a class="action outline" href={site.business.phoneUri}>Call {site.business.phone}</a></div></div></div></section>
   <div class="wrap"><div class="trust"><div><DetailedIcon name="clipboard-check" /><div><strong>Respectful Service</strong><span>Discuss surfaces and special items</span></div></div><div><DetailedIcon name="user-round-check" /><div><strong>Written Plan &amp; Price</strong><span>Know which tasks are included</span></div></div><div><DetailedIcon name="house" /><div><strong>Documented Work</strong><span>Records included in your scope</span></div></div></div></div>

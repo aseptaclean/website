@@ -1,6 +1,8 @@
 ---
+import themeUrl from "@styles/site-theme.css?url";
 import PublicNavigation from "@components/PublicNavigation.astro";
 import MobileCTA from "@components/MobileCTA.astro";
+import Footer from "@components/Footer.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
@@ -88,70 +90,18 @@ const schema = landing
     <link rel="icon" href={site.business.siteIconUrl} />
     <link rel="stylesheet" href={brand + "/style.css"} />
     <SeoHead {title} {description} {canonicalPath} {schema} />
+    <link rel="stylesheet" href={themeUrl} />
   </head>
-  <body>
+  <body data-site-theme>
     <AnalyticsNoscript />
     <a class="skip" href="#main">
       Skip to content
     </a>
-    {landing ? <header class="topbar">
-      <div class="container">
-        <a href={landing ? "#main" : "/"} aria-label="Aseptaclean">
-          <img
-            src={brand + "/assets/aseptaclean-header.webp"}
-            alt="AseptaClean — Biohazard &amp; Hoarding Cleanup"
-          />
-        </a>
-        <div class="top-contact">
-          {!landing && (
-            <nav class="top-links" aria-label="Page sections">
-              <a href="#work">Cleanup</a>
-              <a href="#cost">Cost</a>
-              <a href="#questions">FAQs</a>
-            </nav>
-          )}
-          <a href={site.business.phoneUri}>{site.business.phone}</a>
-        </div>
-      </div>
-    </header> : <PublicNavigation />}
+    <PublicNavigation />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-main">
-          <img
-            src={brand + "/assets/aseptaclean-footer.webp"}
-            alt="AseptaClean — Biohazard &amp; Hoarding Cleanup"
-          />
-          <div>
-            <h2>Rodent cleanup</h2>
-            <nav>
-              <a href="#work">What we clean</a>
-              <a href="#cost">Cleanup cost</a>
-              <a href="#estimate">Free walkthrough</a>
-            </nav>
-          </div>
-          <div class="footer-contact">
-            <h2>Contact</h2>
-            <a href={site.business.phoneUri}>{site.business.phone}</a>
-            <p>{site.business.hours}</p>
-            <p>{cityPage ? cityPage.city + ", " + cityPage.county + " County" : "Santa Clara & San Mateo Counties"}</p>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <small>© {new Date().getFullYear()} Aseptaclean, LLC</small>
-          <nav aria-label="Legal and preferences">
-            <a href={site.urls.privacyPolicy}>Privacy Policy</a>
-            <a href={site.urls.terms}>Terms &amp; Conditions</a>
-            <a href={site.urls.cookiePolicy}>Cookie Policy</a>
-            <button type="button" class="termly-display-preferences">
-              Cookie Preferences
-            </button>
-          </nav>
-        </div>
-      </div>
-    </footer>
+    <Footer />
     <MobileCTA formHref="#estimate" />
     <Analytics />
   </body>

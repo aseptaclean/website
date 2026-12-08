@@ -1,4 +1,7 @@
 ---
+import themeUrl from "@styles/site-theme.css?url";
+import PublicNavigation from "@components/PublicNavigation.astro";
+import Footer from "@components/Footer.astro";
 import MobileCTA from "@components/MobileCTA.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
@@ -7,8 +10,8 @@ import { site } from "@data/site";
 import lockedHtml from "../../reference/hoarding-landing-dec-01/index.html?raw";
 
 const head = lockedHtml.match(/<head>([\s\S]*?)<\/head>/)?.[1];
-const body = lockedHtml.match(/<body id="hoarding-campaign">([\s\S]*?)<\/body>/)?.[1];
-if (!head || !body) throw new Error("Invalid locked hoarding landing page");
+const main = lockedHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0];
+if (!head || !main) throw new Error("Invalid locked hoarding landing page");
 const termlyConsent = site.integrations.termly;
 ---
 
@@ -26,13 +29,14 @@ const termlyConsent = site.integrations.termly;
     )}
     <AnalyticsHead />
     <Fragment set:html={head.replace('<meta charset="utf-8">', '')} />
+    <link rel="stylesheet" href={themeUrl} />
   </head>
-  <body id="hoarding-campaign">
+  <body id="hoarding-campaign" data-site-theme>
     <AnalyticsNoscript />
-    <Fragment set:html={body.replace('</nav></div></div></footer>', '<button type="button" class="termly-display-preferences">Cookie Preferences</button></nav></div></div></footer>')} />
-    <style is:inline>
-      .footer-bottom .termly-display-preferences { border: 0; padding: 0; color: inherit; background: transparent; font: inherit; font-size: .88rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-    </style>
+    <a class="skip" href="#main">Skip to content</a>
+    <PublicNavigation />
+    <Fragment set:html={main} />
+    <Footer />
     <MobileCTA formHref={new URL(site.offer.contactFormUrl, site.urls.site).href} />
     <Analytics />
     <script is:inline>

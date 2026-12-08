@@ -1,0 +1,215 @@
+/* Used only by pages adopting the homepage and rodent service design. */
+@font-face {
+  font-family: "Aseptaclean Inter";
+  src: url("/assets/rodent-cleanup/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+body[data-site-theme] {
+  --brand-action: #0081e8;
+  --brand-hover: #006bbb;
+  --brand-line: #cfdfe5;
+  --brand-wash: #f0f6f9;
+  font-family: "Aseptaclean Inter", Arial, sans-serif;
+}
+
+/* Older page kits set palette variables on the body or individual sections.
+   Set their equivalents on main so the three reference routes stay independent. */
+[data-site-theme] main {
+  --ac-color-navy-900: #022d67;
+  --ac-color-ink-900: #000;
+  --ac-color-ink-700: #000;
+  --ac-color-bg-soft: var(--brand-wash);
+  --ac-color-line: var(--brand-line);
+  --ac-font-display: "Aseptaclean Inter", Arial, sans-serif;
+  --ac-font-sans: var(--ac-font-display);
+  --landing-ink: #000;
+  --landing-copy: #171717;
+  --landing-blue: #022d67;
+  --landing-line: var(--brand-line);
+  --landing-tint: var(--brand-wash);
+  --ink: #000;
+  --navy: #022d67;
+  --warm: var(--brand-wash);
+  --tint: var(--brand-wash);
+  font-family: var(--ac-font-sans);
+}
+
+body[data-site-theme] main:is(#main-content, #main) :is(h1, h2, h3) {
+  font-family: var(--ac-font-display);
+  text-wrap: balance;
+}
+body[data-site-theme] main:is(#main-content, #main) h1 {
+  font-size: clamp(2.1rem, 3.3vw, 3.375rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  font-weight: 800;
+}
+body[data-site-theme] main:is(#main-content, #main) :is(.section, .hc-pad, .block) {
+  padding-block: clamp(42px, 5.3vw, 80px);
+}
+
+body[data-site-theme] main:is(#main-content, #main) :is(.action, .button, .btn, .aw-btn, .hc-btn, .lp-button, .receipt-action, .acx-actions__primary, button[type="submit"]) {
+  border-radius: 5px;
+  border-color: var(--brand-action);
+  background: var(--brand-action);
+  color: #fff;
+}
+body[data-site-theme] main:is(#main-content, #main) :is(.action, .button, .btn, .aw-btn, .hc-btn, .lp-button, .receipt-action, .acx-actions__primary, button[type="submit"]):is(:hover, :focus-visible) {
+  background: var(--brand-hover);
+  border-color: var(--brand-hover);
+  color: #fff;
+}
+body[data-site-theme] main:is(#main-content, #main) :is(.action.outline, .btn--o, .btn.alt) {
+  background: #101112;
+  border-color: #101112;
+  color: #fff;
+}
+
+body[data-site-theme] main:is(#main-content, #main) :is(.hc-faq, .faq, .ac-faq, .faq-list, .aw-faq, .ac-faq-accordion, .lp-faq) details {
+  background: #fff;
+  color: #000;
+  border: 1px solid var(--brand-line);
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin: 0 0 7px;
+}
+body[data-site-theme] main:is(#main-content, #main) :is(.hc-faq, .faq, .ac-faq, .faq-list, .aw-faq, .ac-faq-accordion, .lp-faq) details > summary {
+  padding: 0;
+  min-height: 0;
+  color: #000;
+  font: 650 1rem/1.55 "Aseptaclean Inter", Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* Keep generic header, nav, anchor and disclosure rules in old service kits
+   from changing the shared PublicNavigation component. */
+:is(body[data-site-theme], body#ac-hoarding) > header.ac-public-nav {
+  position: relative;
+  inset: auto;
+  padding: 0;
+  background: #fff;
+  z-index: 50;
+}
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav nav {
+  margin: 0;
+  font: inherit;
+}
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav .desk {
+  gap: clamp(28px, 3.25vw, 46px);
+}
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav summary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  padding-block: 16px;
+  font-weight: 650;
+}
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav summary::after { content: "+"; }
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav details[open] > summary::after { content: "−"; }
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav details { border-bottom: 1px solid #d7e4eb; }
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav .phone { font-weight: 650; }
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav a { cursor: pointer; }
+:is(body[data-site-theme], body#ac-hoarding) > .ac-public-nav .phone { color: white; }
+[data-site-theme] .mbar[data-ac-mobile-cta] .mbar__call { background: var(--brand-action); }
+
+/* The footer uses its own id so service-specific heading and link styles cannot
+   change its colors, dimensions or column layout. */
+body[data-site-theme] > footer:is(#footer, #regional-footer) {
+  box-sizing: border-box;
+  background: #101112;
+  color: white;
+  padding: 50px 0 0;
+  margin: 0;
+  text-align: left;
+  font: 400 1rem/1.55 "Aseptaclean Inter", Arial, sans-serif;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) *, body[data-site-theme] > footer:is(#footer, #regional-footer) *::before { box-sizing: border-box; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) :is(.ft-inner, .footer-bottom) {
+  width: min(1170px, 91%);
+  max-width: none;
+  margin: auto;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .8fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+  padding: 52px 0 42px;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) :is(.ft-brand, .ft-links, .ft-places) {
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-brand > a:first-child { width: min(370px, 100%); }
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: -16px 0 12px;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) h2 {
+  margin: 0 0 9px;
+  font: 700 1.125rem/1.08 "Aseptaclean Inter", Arial, sans-serif;
+  letter-spacing: normal;
+  color: white;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) :is(a, li, span, nav) {
+  color: white;
+  font: 400 1rem/1.5 "Aseptaclean Inter", Arial, sans-serif;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) a { text-decoration: underline; text-underline-offset: 4px; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-links a { text-decoration: none; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-phone { font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) ul { list-style: none; padding: 0; margin: 0 0 6px; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) li { padding: 2px 0; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) .footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  border-top: 1px solid #50667a;
+  padding: 19px 0 26px;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) .footer-bottom nav {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px 22px;
+  margin: 0;
+}
+body[data-site-theme] > footer:is(#footer, #regional-footer) small { font-size: .9rem; color: #dae5ee; }
+body[data-site-theme] > footer:is(#footer, #regional-footer) button {
+  border: 0;
+  padding: 0;
+  color: white;
+  background: transparent;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+@media (max-width: 800px) {
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-brand { grid-column: 1 / -1; }
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-brand img { margin: 0; }
+}
+@media (max-width: 560px) {
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .ft-top { grid-template-columns: minmax(0, 1fr); gap: 27px; padding: 28px 0; }
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .footer-bottom { flex-direction: column; align-items: flex-start; gap: 12px; }
+  body[data-site-theme] > footer:is(#footer, #regional-footer) .footer-bottom nav { gap: 12px 20px; }
+}

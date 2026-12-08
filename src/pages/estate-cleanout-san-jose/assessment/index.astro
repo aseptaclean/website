@@ -4,7 +4,6 @@ import PpcLayout from "@layouts/PpcLayout.astro";
 import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
 import { srcsetWidths } from "@components/imageWidths";
 import inheritedHome from "../../../assets/aseptaclean/approved-landings/inherited-home.png";
-import { site } from "@data/site";
 import { ppcEstate } from "@data/ppcEstate";
 import "@styles/approved-landing.css";
 
@@ -12,7 +11,6 @@ const roles = ["Family member", "Executor / personal representative", "Trustee /
 ---
 
 <PpcLayout title="Inherited Home Cleanouts | Aseptaclean" description="Inherited home cleanouts, hoarding and contamination cleanup in the South Bay and Peninsula." canonicalPath={ppcEstate.route} stickyHeroSelector="#top" stickyFormHref="#contact" stickySecondaryLabel="Request a callback" showStickyBar={false} useMobileContactBar>
-  <Fragment slot="header"><header class="approved-landing-header"><div class="lp-container lp-header"><a href="#top" class="lp-logo" aria-label="Aseptaclean home"><img src={site.business.logoUrl} width="900" height="215" alt="Aseptaclean" /></a><a class="lp-call" href={site.business.phoneUri} aria-label={`Call Aseptaclean at ${site.business.phone}`}>{site.business.phone}</a></div></header></Fragment>
 
   <div class="approved-landing lp-estate" id="top">
     <section class="lp-hero"><div class="lp-container"><p class="lp-eyebrow">South Bay &amp; Peninsula</p><h1>Inherited home.<br />Overwhelming cleanup.</h1><p class="lp-lead">We clear packed homes and handle contamination—so you can move forward without doing it all yourself.</p><a class="lp-button lp-button--light" href="#contact">Request a callback <span aria-hidden="true">→</span></a><p class="lp-reassurance">Start with a conversation. No sorting required.</p></div></section>
@@ -26,7 +24,6 @@ const roles = ["Family member", "Executor / personal representative", "Trustee /
     <section class="lp-process"><div class="lp-container"><h2>Your decisions come first.</h2><p>We agree on what stays, what goes, and what needs more family review before work begins.</p><ol><li><span>01</span><div><h3>Talk through the home</h3><p>Tell us about the property and your goals.</p></div></li><li><span>02</span><div><h3>Review the scope and price</h3><p>We walk through the plan and answer your questions.</p></div></li><li><span>03</span><div><h3>Approve the cleanup plan</h3><p>We get your go-ahead before any work begins.</p></div></li></ol></div></section>
     <section class="lp-contact lp-container" id="contact"><h2 id="estate-approved-contact-title">Let’s talk about the home.</h2><p>Tell us how to reach you.</p><PpcHeroForm formId="estate-approved-lead-form" headingId="estate-approved-contact-title" entryRoute={`${ppcEstate.route}#contact`} situationValue="Inherited or estate property" campaignContext="estate_assessment" approvedLanding roleOptions={roles} namePlaceholder="Name" phonePlaceholder="Phone" optionalDisclosureLabel="Email, role & details (optional)" detailLabel="Additional information" detailRequired={false} photoHelper="Photos are uploaded securely with your inquiry." microcopy="Submitting does not authorize work." submitLabel="Request a callback →" thankYouRoute={ppcEstate.thankYou.route} tone="light" turnstileSize="compact" /></section>
   </div>
-  <Fragment slot="footer"><footer class="approved-landing-footer"><div class="lp-container lp-footer"><strong>Aseptaclean, LLC</strong><p>South Bay &amp; Peninsula · {site.business.hours}</p></div></footer></Fragment>
 </PpcLayout>
 
 <script>

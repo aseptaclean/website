@@ -1,27 +1,15 @@
 ---
-// PPC CAMPAIGN LAYOUT — the shared document shell with the two exceptions the Hoarding PPC
-// brief authorises, and nothing else.
-//
-// Identical to BaseLayout.astro in every respect that matters: the same <head> order, the same
-// Termly consent loader, the same self-hosted Inter preload, the same SeoHead (canonical, robots,
-// Open Graph), the same skip link, the same Analytics component, the same global stylesheet.
-//
-// TWO DIFFERENCES, both fenced by docs/page-briefs/PPC-HOARDING-SAN-JOSE.md:
-//   1. Header/Footer are the compact PPC variants — logo + call, and brand/contact/legal. The
-//      public site's navigation, Services dropdown and four-column service directory are
-//      deliberately absent from this route. An audit must not restore them.
-//   2. The sitewide MobileCTA bar is replaced by PpcStickyBar, which is hero-aware, keyboard-
-//      aware and consent-aware as the brief's "MOBILE STICKY CTA" section requires.
-//
+import themeUrl from "@styles/site-theme.css?url";
+// Campaigns share the public header and footer and retain their own sticky contact behavior.
 // INDEXING: shared allow-list plus an optional page-level noindex override.
 // Owner-approved assessment landing pages are indexable as of 2026-09-15;
 // thank-you pages stay excluded and explicitly noindex.
+import Footer from "@components/Footer.astro";
 import Analytics from "@components/Analytics.astro";
 import AnalyticsHead from "@components/AnalyticsHead.astro";
 import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
 import SeoHead from "@components/SeoHead.astro";
-import PpcHeader from "@components/ppc/PpcHeader.astro";
-import PpcFooter from "@components/ppc/PpcFooter.astro";
+import PublicNavigation from "@components/PublicNavigation.astro";
 import MobileCTA from "@components/MobileCTA.astro";
 import PpcStickyBar from "@components/ppc/PpcStickyBar.astro";
 import { site } from "@data/site";
@@ -108,15 +96,16 @@ const effectiveNoindex = noindex || hiddenFromLaunch;
       noindex={effectiveNoindex}
       structuredDataEnabled={!hiddenFromLaunch}
     />
+    <link rel="stylesheet" href={themeUrl} />
   </head>
-  <body class="ac-ppc" id={rodentLandingKit ? "ac-rodent-editorial" : estateLandingKit ? "ac-inherited-estate" : undefined}>
+  <body data-site-theme class="ac-ppc" id={rodentLandingKit ? "ac-rodent-editorial" : estateLandingKit ? "ac-inherited-estate" : undefined}>
     <AnalyticsNoscript />
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <slot name="header"><PpcHeader /></slot>
+    <PublicNavigation />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
-    <slot name="footer"><PpcFooter /></slot>
+    <Footer />
     {useMobileContactBar && <MobileCTA formHref={stickyFormHref} />}
     {showStickyBar && !useMobileContactBar && (
       <PpcStickyBar

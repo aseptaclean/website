@@ -3,7 +3,6 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import { site } from "@data/site";
 
 const phoneHref = site.business.phoneUri;
-const currentYear = new Date().getFullYear();
 ---
 
 <BaseLayout
@@ -13,15 +12,6 @@ const currentYear = new Date().getFullYear();
   noindex={true}
   showMobileCta={false}
 >
-  <header slot="header" class="receipt-header">
-    <div class="receipt-wrap receipt-header__inner">
-      <a class="receipt-brand" href="/" aria-label="Aseptaclean home">
-        <span>{site.business.name}</span>
-        <small>Specialty Property Cleanup</small>
-      </a>
-      {phoneHref && <a class="receipt-phone" href={phoneHref}>{site.business.phone}</a>}
-    </div>
-  </header>
 
   <div id="ac-submission-receipt">
     <section class="receipt-main" aria-live="polite">
@@ -90,12 +80,6 @@ const currentYear = new Date().getFullYear();
     </section>
   </div>
 
-  <footer slot="footer" class="receipt-footer">
-    <div class="receipt-wrap receipt-footer__inner">
-      <span>© {currentYear} {site.business.name}</span>
-      <a href="/">Return to Aseptaclean ↗</a>
-    </div>
-  </footer>
 </BaseLayout>
 
 <script>
