@@ -1,0 +1,266 @@
+/* Public page bodies. The header and footer have their own shared components.
+   Dimensions and colors follow the live rodent service and homepage CSS. */
+body[data-site-theme] main[id]:is(#main-content, #main) {
+  --public-surface: #f4f8fa;
+  --public-rule: #dbe7ec;
+  --public-width: min(1170px, 91%);
+  --public-heading: clamp(1.85rem, 3.1vw, 3rem);
+  --public-font: "Aseptaclean Inter", Inter, Arial, sans-serif;
+
+  /* Apply the reference colors to text on light article surfaces. Dark
+     photo captions and callouts retain their dedicated foreground colors. */
+  --landing-ink: #000;
+  --landing-copy: #171717;
+  --ac-color-ink-600: #252525;
+  --ac-color-warm-white: var(--public-surface);
+  --ac-color-blue-ghost: var(--public-surface);
+
+  & :is(.ac-ph, .ac-pgh, .cty-hero, .aw-hero, .contact-open-heading, .opening, .hc-opening, .hero) {
+    background: var(--public-surface);
+    border-block: 1px solid var(--public-rule);
+    color: #000;
+  }
+  & :is(.ac-ph__bg, .cty-hero__bg, .ac-ph > .ac-marks, .ac-pgh > .ac-marks) { display: none; }
+  & :is(.ac-ph, .ac-pgh, .cty-hero__copy, .aw-hero, .pc-hero, .mo-hero) :is(h1, p, li, a:not(.btn, .aw-btn, .pc-btn, .mo-btn)) {
+    color: #000;
+  }
+  & :is(.ac-ph, .ac-pgh) > .ac-shell,
+  & .cty-hero__in {
+    width: var(--public-width);
+    padding-block: clamp(34px, 4.5vw, 64px);
+  }
+  & :is(.area-directory .hero, .contact-open-heading) h1 {
+    color: #000;
+    font: 800 clamp(2.1rem, 3.3vw, 3.375rem)/1.08 var(--public-font);
+    letter-spacing: -.045em;
+  }
+  & #service-copy .hc-opening { background: var(--public-surface); }
+  & .aw-hero { padding-block: clamp(42px, 5.3vw, 80px); }
+  & .aw-hero__shell {
+    width: var(--public-width);
+    text-align: center;
+  }
+  & .aw-hero__content { max-width: 780px; margin-inline: auto; }
+  & .aw-hero__content :is(h1, p) { margin-inline: auto; }
+  & .aw-hero__actions { justify-content: center; }
+
+  /* Retain the original photos and copy, using the reference split hero
+     in place of the former full-bleed dark overlay. */
+  & :is(.pc-hero, .mo-hero) {
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    align-items: center;
+    gap: 5%;
+    min-height: 0;
+    padding: 34px max(4.5%, calc((100% - 1170px) / 2));
+    background: var(--public-surface);
+    border-block: 1px solid var(--public-rule);
+  }
+  & :is(.pc-hero__overlay, .mo-hero__overlay) { display: none; }
+  & :is(.pc-hero__media, .mo-hero__media) {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+  & :is(.pc-hero__media, .mo-hero__media) img {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1.2;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  & :is(.pc-hero__shell, .mo-hero__shell) {
+    grid-area: 1 / 2;
+    display: block;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  & :is(.pc-hero__content, .mo-hero__content) { max-width: none; }
+  & :is(.pc-hero, .mo-hero) h1 { max-width: none; }
+  & :is(.cty-hero__next, .cty-hero__pledge, .ac-ph .pledge) { border-color: var(--brand-action); }
+
+  /* Legacy service kits used the viewport as their hero height and overlaid
+     their photographs. Let the two columns size to their contents. */
+  & .hero:has(> .assigned-photo--hero) {
+    display: grid;
+    grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+    align-items: center;
+    gap: 5%;
+    min-height: 0;
+    padding: 34px max(4.5%, calc((100% - 1170px) / 2));
+  }
+  & .hero:has(> .assigned-photo--hero) > .assigned-photo--hero {
+    grid-area: 1 / 1;
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1.2;
+    opacity: 1;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+  & .hero:has(> .assigned-photo--hero) > .wrap {
+    grid-area: 1 / 2;
+    display: block;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  & .hero .hero-copy { max-width: none; }
+  & .hero .hero-copy h1 {
+    max-width: 24ch;
+    font: 800 clamp(2.1rem, 3.3vw, 3.375rem)/1.08 var(--public-font);
+    letter-spacing: -.045em;
+  }
+  & .hero .hero-copy :is(.hero-heading-line, .ac-heading-line) { white-space: normal; }
+
+  & :is(.section-top, .wide-heading, .full-section-heading, .hc-wrap, .ac-sec__head, .faq-heading, .directory-wrap) > h2,
+  & :is(.ac-type-h2-home-feature, .service-faq__title, .contact-open-form > h2) {
+    font: 700 var(--public-heading)/1.08 var(--public-font);
+    letter-spacing: -.045em;
+  }
+  & :is(.eyebrow, .geo, .cty-hero__eyebrow, .aw-hero__eyebrow, .pc-hero__eyebrow, .mo-hero__eyebrow, .hc-overline, .overline) {
+    font: 700 1rem/1.32 var(--public-font);
+    letter-spacing: .015em;
+    text-transform: none;
+  }
+  & :is(.hero, .section, .hc-opening, .contact-open-heading, .ac-ph, .cty-hero, .aw-hero, .pc-hero, .mo-hero) :is(.eyebrow, .geo, [class$="__eyebrow"]) { color: #006bbb; }
+
+  & :is(.section > .wrap, .directory-wrap, .ac-shell, .contact-open-heading > .wrap, .contact-open-body > .wrap) {
+    max-width: min(1170px, 91%);
+    margin-inline: auto;
+  }
+  & :is(.scope-item, .cty-ftile, .ac-card, .cty-panel, .contact-open-form) {
+    border: 1px solid var(--public-rule);
+    border-radius: 7px;
+    background: white;
+  }
+  & :is(.contact-open-form, .cty-panel) {
+    padding: clamp(18px, 3vw, 36px);
+    border-color: #bdd4dc;
+  }
+  & .cty-panel { overflow: visible; }
+  & :is(.cty-panel, .contact-open-form, .walkthrough-form) :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), textarea, select) {
+    font: 400 1rem/1.5 var(--public-font);
+    border: 1px solid #b2c7d0;
+    border-radius: 4px;
+    background: white;
+    color: #000;
+  }
+  & :is(.city-detail, .city-owner, .scope-item, .aw-qa, .pc-qa, .mo-qa),
+  & #service-copy .hc-cards article {
+    background: white;
+    border: 1px solid var(--brand-line);
+    border-radius: 7px;
+    padding: clamp(18px, 2.2vw, 32px);
+  }
+  & :is(.aw-reframe, .aw-scope, .aw-material, .aw-fit, .aw-faq, .pc-recognize, .pc-goal, .pc-clear, .pc-faq, .mo-handoff, .mo-scope, .mo-faq,
+         .cty-planning, .cty-featured, .service-faq, .directory-wrap, .city-detail, .city-owner, .contact-open-body)
+         :is(h2, h3, p:not(.ac-label)) { color: #000; }
+  & :is(.ac-formsec, .request__card, .cty-panel) { border-color: #bdd4dc; }
+  & .ac-formsec {
+    background: var(--public-surface);
+    color: #000;
+  }
+  & .ac-formsec :is(h2, .ac-label, .ac-formsec__lede, .request__next p, .request__next a) { color: #000; }
+  & .ac-formsec .ac-callout { background: white; border: 1px solid var(--brand-line); }
+  & .ac-formsec .ac-callout :is(p, strong, b, a, span) { color: #000; }
+  & .request__card { border: 1px solid var(--brand-line); border-radius: 7px; }
+  & :is(.aw-close, .pc-close, .mo-close, .ac-final, .band) {
+    background: #0081e8;
+    color: white;
+  }
+  & :is(.aw-close, .pc-close, .mo-close, .ac-final, .band) :is(h2, p, a) { color: white; }
+
+  /* Disclosures match the rodent FAQ in both the summary and outer box.
+     Keep non-FAQ disclosures (form fields and navigation) independent. */
+  & :is(.faq-list, .ac-faq, .hc-faq, .faq) details,
+  & #service-copy .hc-faq details,
+  & .directory-wrap details {
+    padding: 12px 16px;
+    margin: 0 0 7px;
+    background: white;
+    border: 1px solid #cfdfe5;
+    border-radius: 4px;
+  }
+  & :is(.faq-list, .ac-faq, .hc-faq, .faq) details > summary,
+  & #service-copy .hc-faq details > summary,
+  & .directory-wrap details > summary {
+    display: flex;
+    justify-content: flex-start;
+    align-items: baseline;
+    gap: .75rem;
+    min-height: 0;
+    padding: 16px 0;
+    color: #000;
+    font: 650 1rem/1.55 var(--public-font);
+    list-style: none;
+  }
+  & :is(.faq-list, .ac-faq, .hc-faq, .faq, .directory-wrap) summary::after {
+    content: "+";
+    order: -1;
+    flex: 0 0 1em;
+    font: 700 1rem/1.55 var(--public-font);
+    position: static;
+    color: var(--brand-action);
+    text-align: center;
+  }
+  & :is(.faq-list, .ac-faq, .hc-faq, .faq, .directory-wrap) details[open] > summary::after { content: "−"; }
+  & .faq-list__pm { display: none; }
+  & .directory-wrap details { margin-block: 12px; }
+
+  & :is(.legal__inner, .data-request) h1 { color: #000; }
+  & :is(.legal__title, .data-request__header) {
+    padding-bottom: 18px;
+    border-bottom: 2px solid var(--brand-action);
+  }
+  & :is(.legal__fallback, .data-request__status) {
+    background: var(--public-surface);
+    border: 1px solid var(--public-rule);
+    border-radius: 5px;
+  }
+}
+
+/* These controls occur inside kits with competing ID-qualified button rules.
+   Lock only their visual treatment; sizing containers, visibility, and form
+   states continue to be controlled by each component. */
+body[data-site-theme] main :is(a.action, a.btn, a.hc-btn, a.pc-btn, a.mo-btn, a.aw-btn, button[type="submit"]):not(:disabled) {
+  --public-button: #0081e8;
+  background-color: var(--public-button) !important;
+  color: white !important;
+  border: 1px solid var(--public-button) !important;
+  border-radius: 30px !important;
+  padding: 13px 24px;
+  font: 700 1rem/1.55 "Aseptaclean Inter", Inter, Arial, sans-serif !important;
+  text-decoration: none;
+}
+body[data-site-theme] main :is(a.action.outline, a.btn--o, .band a.action, .ac-final a.btn, .pc-close a.pc-btn, .mo-close a.mo-btn, .aw-close a.aw-btn):not(:disabled) {
+  --public-button: #101112;
+}
+body[data-site-theme] main :is(a.action, a.btn, a.hc-btn, a.pc-btn, a.mo-btn, a.aw-btn, button[type="submit"]):not(:disabled):is(:hover, :focus-visible) {
+  --public-button: #006bbb;
+}
+
+@media (max-width: 850px) {
+  body[data-site-theme] main[id]:is(#main-content, #main) {
+    & :is(.pc-hero, .mo-hero, .hero:has(> .assigned-photo--hero)) {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: stretch;
+      text-align: center;
+    }
+    & :is(.pc-hero__media, .mo-hero__media, .hero > .assigned-photo--hero) { order: 1; }
+    & :is(.pc-hero__media, .mo-hero__media) img,
+    & .hero:has(> .assigned-photo--hero) > .assigned-photo--hero { max-height: 330px; }
+    & :is(.pc-hero__actions, .mo-hero__actions, .hero .actions) { justify-content: center; }
+    & :is(.pc-hero, .mo-hero, .hero) :is(h1, p) { margin-inline: auto; }
+  }
+}
