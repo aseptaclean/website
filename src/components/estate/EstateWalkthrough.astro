@@ -1,0 +1,50 @@
+---
+import PpcHeroForm from "@components/ppc/PpcHeroForm.astro";
+---
+<div id="walkthrough" class="walk">
+  <span id="estimate"></span><span id="estate-form"></span>
+  <h2 id="form-title">Request a walkthrough</h2>
+  <PpcHeroForm
+    formId="estate-form-panel"
+    headingId="form-title"
+    entryRoute="/estate-cleanout-san-jose/#walkthrough"
+    situationValue="Inherited or estate property"
+    submitLabel="Request a Walkthrough"
+    thankYouRoute="/thank-you/"
+    tone="light"
+    turnstileSize="compact"
+    photoHelper=""
+    microcopy=""
+  >
+    <Fragment slot="contact-fields">
+      <div class="fieldgrid">
+        <label for="ec-first">First name<input id="ec-first" name="first_name" autocomplete="given-name" required /></label>
+        <label for="ec-last">Last name<input id="ec-last" name="last_name" autocomplete="family-name" required /></label>
+        <label for="ec-phone">Phone<input id="ec-phone" name="phone" type="tel" autocomplete="tel" required /></label>
+        <label for="ec-email">Email<input id="ec-email" name="email" type="email" autocomplete="email" required /></label>
+        <label for="ec-zip">ZIP code<input id="ec-zip" name="property_zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}" required /></label>
+        <label for="ec-service">Service<select id="ec-service"><option selected>Estate Cleanout</option></select></label>
+      </div>
+      <label for="ec-description">Describe your situation<textarea id="ec-description" name="property_detail" rows="5" required></textarea></label>
+    </Fragment>
+  </PpcHeroForm>
+</div>
+<script>
+  document.querySelector<HTMLFormElement>("#estate-form-panel")?.addEventListener("formdata", (event) => {
+    const data = event.formData;
+    const fullName = ["first_name", "last_name"].map(key => String(data.get(key) ?? "").trim()).join(" ");
+    data.set("full_name", fullName.trim());
+    data.delete("first_name");
+    data.delete("last_name");
+  });
+</script>
+<style is:global>
+  #walkthrough .ppc-form-shell, #walkthrough .ppc-form { width: 100%; max-width: none; }
+  #walkthrough .ppc-form { background: transparent; border: 0; padding: 0; box-shadow: none; }
+  #walkthrough .ppc-form__consent { display: flex; align-items: flex-start; gap: 10px; font-size: .9rem; }
+  #walkthrough .ppc-form__consent input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+  #walkthrough .ppc-form__submit { justify-self: start; min-height: 48px; border-radius: 30px; padding: 12px 24px; background: var(--clean); color: white; font-weight: 700; }
+  #walkthrough .ppc-form__submit span { color: white; }
+  #walkthrough .ppc-form__submit:hover { background: #006bbb; }
+  .site-footer .termly-display-preferences { color: white; background: transparent; border: 0; font: inherit; font-size: .88rem; text-decoration: underline; cursor: pointer; }
+</style>

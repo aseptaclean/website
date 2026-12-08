@@ -1,0 +1,13 @@
+{
+  "approved_mockup_sha256": "cfc5c5f37b1ceb4095037c1cdf9c33340bcbc9fccc039d2b67173e89c369600e",
+  "files": {
+    "src/pages/estate-cleanout-san-jose/index.astro": "c0e219fd97b5bd09ac2ec5d7d271bb84c0fee789c23a9b2dceb59ec9c0ae0996",
+    "src/styles/estate-service-approved.css": "22ac6c7aa86a1ddcea27aedcba08874eaea4fad001738a3543bb23b91fa93a08",
+    "src/components/estate/EstateWalkthrough.astro": "74026625681fcff22e430fb88b542c744188f8e41e103921ca9d81354819a880",
+    "src/styles/rodent-service-approved.css": "37728d7204d5780a37f43dae981efb5b1b290f31c09bb7da985cde4e660c06d9",
+    "public/assets/estate-cleanout/estate-walkthrough.webp": "4b9a3959480d2922e4dc3fa92b0cb8795d2596218789d5c24545b9c5bc7bc5e8",
+    "public/assets/estate-cleanout/sorting-areas.webp": "8d96bd8bec2469207edc3bcd66e48f0755c6c5ebba5acb9f29b6fd95a2711cf2",
+    "public/assets/estate-cleanout/sorting-family-papers.webp": "289e186e7f2ed9dde320ac03b7da9a197a017fddd3e2840824aa724d87ea74b8"
+  },
+  "editorial_followup": "Create the standalone comparison guide after estate page approval: Do I Need Junk Removal, an Estate Cleanout, or Hoarding Cleanup?"
+}

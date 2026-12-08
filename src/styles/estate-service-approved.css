@@ -1,0 +1,24 @@
+/* Locked estate layout. Shared rules are in rodent-service-approved.css. */
+#work .service-copy{text-align:left}
+#work .actions{justify-content:flex-start}
+#work .estate-inclusions{padding-left:1.2em;margin:1.25rem 0}
+#work .estate-inclusions li+li{margin-top:.8em}
+@media(max-width:680px){#work .estate-image-slot:empty{display:none}
+}
+
+@media (min-width:681px){#belongings .service-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.23fr)}
+#belongings .service-image{grid-area:1/1}
+#belongings .service-copy{grid-area:1/2}
+}
+
+@media (width > 680px){#start .opengrid{grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr)}
+#start .opening-text{grid-area:1/1}
+#start .opening-photo{grid-area:1/2}
+}
+
+#virtual-estimate :is(h2,p,a.btn),#virtual-estimate a.btn:is(:hover,:focus-visible,:visited,:active){color:#fff}
+
+#virtual-estimate .banner{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#virtual-estimate .banner .btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:max-content;white-space:nowrap;margin:0}
+#contact #walkthrough{margin-top:0}
+.estate-anchor { position: absolute; pointer-events: none; }

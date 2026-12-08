@@ -1,6 +1,221 @@
 ---
-import Service from "@components/city/EstateService.astro";
-import { cityServices } from "@data/cityServices";
-const page = cityServices.find(p => p.path === Astro.url.pathname)!;
+import PublicNavigation from "@components/PublicNavigation.astro";
+import Footer from "@components/Footer.astro";
+import Analytics from "@components/Analytics.astro";
+import AnalyticsHead from "@components/AnalyticsHead.astro";
+import AnalyticsNoscript from "@components/AnalyticsNoscript.astro";
+import SeoHead from "@components/SeoHead.astro";
+import EstateWalkthrough from "@components/estate/EstateWalkthrough.astro";
+import { site } from "@data/site";
+import countyMap from "../../assets/aseptaclean/california-service-area.svg?raw";
+import "@styles/rodent-service-approved.css";
+import "@styles/estate-service-approved.css";
+
+const title = "Whole-Home, Property, and Estate Cleanout Services | Aseptaclean";
+const canonicalPath = "/estate-cleanout-san-jose/";
+const description = "Estate cleanout services in Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties. Get a written plan for sorting, hauling, and cleaning.";
+const consent = site.integrations.termly;
+const counties = ["Santa Clara", "San Mateo", "Marin", "Santa Cruz", "Monterey"];
+const faqs = [
+  [
+    "Do we need to sort or bag anything before the walkthrough?",
+    "No. Seeing the home as it is helps us estimate the work. If you’ve already marked furniture or set aside belongings, show us where they are."
+  ],
+  [
+    "Can you work with an executor, trustee, or family member?",
+    "Yes. Before we schedule, we confirm who can authorize the work and make decisions about the belongings. That gives the crew one person to contact if instructions change."
+  ],
+  [
+    "What if we’re looking for something but don’t know where it is?",
+    "Describe it and tell us where it might be. It could be a folder of insurance papers, a set of keys, or a photo album. We’ll note it in the sorting instructions and let you know if we find it."
+  ],
+  [
+    "Can you finish before we meet the realtor or hand over the keys?",
+    "Tell us the date when you call and which rooms need to be ready. Once we’ve seen the home, we can tell you what we can finish in that time."
+  ],
+  [
+    "Can we get photos or a list of belongings?",
+    "Yes. We can photograph selected items, prepare a list of the belongings you identify, or send completion photos. Let us know what records you need so we can include them in the estimate."
+  ],
+  [
+    "Do you appraise or sell estate items?",
+    "We can set aside pieces you’d like an appraiser, estate-sale company, or family member to look at. Their value and any sale arrangements are handled separately."
+  ],
+  [
+    "Is cleaning included after the furniture is gone?",
+    "It can be. If you want the refrigerator emptied and cleaned, the cabinets wiped inside, or the bathrooms and floors cleaned before you hand over the keys, tell us during the walkthrough. We’ll list that work in your estimate so you know what condition to expect."
+  ]
+];
+const url = new URL(canonicalPath, site.urls.site).href;
+const schema = [
+ { "@type": "Service", serviceType: "Estate Cleanout", name: title, description, url,
+   provider: { "@id": new URL("/#business", site.urls.site).href },
+   areaServed: counties.map(name=>({"@type":"AdministrativeArea",name:name+" County"})) },
+ { "@type":"FAQPage",mainEntity:faqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}})) },
+ { "@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:site.urls.site},{"@type":"ListItem",position:2,name:"Estate Cleanout",item:url}] }
+];
 ---
-<Service {page} />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  {consent.consentEnabled && <script is:inline id={consent.websiteUuid} src={consent.consentScriptUrl} data-name="termly-embed-banner"></script>}
+  <AnalyticsHead />
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <link rel="icon" href={site.business.siteIconUrl}/>
+  <SeoHead {title} {description} {canonicalPath} {schema}/>
+</head>
+<body>
+<AnalyticsNoscript />
+<a class="skip" href="#main">Skip to content</a>
+<PublicNavigation />
+<main id="main">
+<section class="open-new" id="start"><span id="estate-top" class="estate-anchor" aria-hidden="true"></span>
+<div class="wrap opengrid"><img class="opening-photo" src="/assets/estate-cleanout/estate-walkthrough.webp" alt="Reviewing belongings in a furnished study">
+<div class="opening-text">
+<h1>Whole-Home, Property, and Estate Cleanout Services</h1>
+<p>Serving Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties.</p>
+<h2>Get the whole property cleared and cleaned</h2>
+<p>Whether you’re clearing a family home after a loss, preparing a house for sale, or getting a rental ready to turn over, you can start with the property as it is. Tell us what needs to stay. Our crew sorts the belongings, hauls away what you approve, and deep cleans the rooms you choose.</p>
+<p>If you live out of town, we can arrange access, set aside papers and keepsakes, and send photos of the finished rooms.</p>
+<div class="highlights"><strong>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path><path d="M14 2v6h6M8 12h7M8 16l2 2 4-4"></path>
+</svg>Written cleanup plan before work starts</strong><strong>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4.7a3.5 3.5 0 0 1 0 6.6M18 13.6a5 5 0 0 1 4 4.9V20"></path>
+</svg>One crew to sort, haul, and clean</strong><strong>
+<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-5.5 4v-4.2A3 3 0 0 1 2 14V6a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3Z"></path><path d="M7 8h9M7 12h6"></path>
+</svg>Updates while you’re away</strong>
+</div>
+<div class="actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call for a Free Assessment at (408) 785-7588"><span class="call-label" aria-hidden="true">Call for a Free Assessment</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
+</div>
+</div>
+</div>
+</section>
+<section class="wash" id="belongings"><span id="estate-belongings" class="estate-anchor" aria-hidden="true"></span>
+<div class="wrap block">
+<div class="service-grid">
+<div class="service-copy">
+<h2>Hoarding Cleaning Company</h2>
+<p>An estate cleanout can be more involved when belongings fill entire rooms or block access to the kitchen and bathrooms. <a href="/#services">Aseptaclean</a> is a Campbell-based hoarding cleaning company serving Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties. Our crew sorts household contents, removes unwanted furniture and debris, and deep cleans the rooms we clear. If we find rodent droppings or spoiled food, we’ll explain what cleanup those areas need.</p>
+<ul>
+<li><strong>Fast Service.</strong> If the house needs to be cleared before a sale or a return of keys, tell us the date. After the walkthrough, we’ll tell you when we can start and how long the cleanout should take.</li>
+<li><strong>Trained and Insured.</strong> Aseptaclean carries general liability insurance. Owner Matthew Ruiz has completed training in hoarding cleanup and biohazard remediation.</li>
+<li><strong>Compassionate Service.</strong> Family papers, photos, and keepsakes can be mixed in with items headed for disposal. Tell us what to look for and who to call when something needs a family decision.</li>
+<li><strong>Complete Cleanup, One Written Price.</strong> Your estate cleanout estimate lists the sorting, furniture removal, hauling, disposal, and deep cleaning you approve. If we find an area that needs extra work, you review the added cost first.</li>
+<li><strong>Locally Owned and Operated.</strong> You can speak directly with Matthew about the property. If you’re handling an estate from out of town, he can arrange access and completion photos with you.</li>
+</ul><a href="/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/">Explore our hoarding cleanup services</a>
+</div>
+<div class="service-image"><img class="" src="/assets/estate-cleanout/sorting-areas.webp" alt="Separate areas for belongings to keep, donate, review, and discard">
+</div>
+</div>
+</div>
+</section>
+<section class="wrap block" id="work"><span id="estate-scope" class="estate-anchor" aria-hidden="true"></span>
+<div class="service-grid">
+<div class="service-copy">
+<h2>What does an estate cleanout include?</h2>
+<p>Some families have already taken the belongings they want and need help clearing the rest. Others need someone to go through a furnished home room by room. We’ll build the estimate around what your family has already done and what you’d like us to take over.</p>
+<ul class="estate-inclusions">
+<li><strong>Sort through belongings.</strong> We can work through drawers, closets, cabinets, and storage areas using your instructions.</li>
+<li><strong>Set aside important items.</strong> Tell us which papers, photos, keys, keepsakes, or pieces of furniture you’d like us to look for.</li>
+<li><strong>Clear the house and garage.</strong> We load and haul away the furniture, household items, and debris you approve for removal.</li>
+<li><strong>Separate items for donation.</strong> We can set those pieces aside and confirm any pickup or drop-off arrangements with you before work begins.</li>
+<li><strong>Clean after the rooms are cleared.</strong> This can include kitchen cabinets and counters, bathrooms, shelves, and floors. Your estimate will list the rooms and surfaces we’ll clean.</li>
+</ul>
+<div class="actions why-actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a><a class="btn faq-link" href="#faqs">Read FAQs</a>
+</div>
+</div>
+<div class="service-image estate-image-slot"><img src="/assets/estate-cleanout/sorting-family-papers.webp" width="1300" height="867" alt="Gloved hands sorting family photographs, letters, and folders on a dining table.">
+</div>
+</div>
+</section>
+<section id="why-aseptaclean" class="wash">
+<div class="wrap block">
+<h2 class="center">Why Choose Aseptaclean for an Estate Cleanout?</h2>
+<p>When you’re responsible for clearing an estate, you need to know who will be in the home, what they’ll remove, and what the job will cost. Aseptaclean helps families, executors, and property owners across Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties.</p>
+<div class="whygrid">
+<article>
+<h3>Privacy for your family</h3>
+<p>Before we start, you tell us who can receive updates and photos. We won’t share photos that identify your family or the property publicly without your permission.</p>
+</article>
+<article>
+<h3>Clear costs and records for the estate</h3>
+<p>Your written estimate lists the sorting, hauling, disposal, and cleaning you approve. If you need to show a sibling or executor what was done, we can include completion photos and a written summary.</p>
+</article>
+<article>
+<h3>An insured, owner-operated company</h3>
+<p>Aseptaclean carries general liability insurance. Matthew Ruiz, the owner, is directly involved in the walkthrough, the written plan, and the work at the property.</p>
+</article>
+<article>
+<h3>Scheduling around your deadline</h3>
+<p>If the realtor needs the house cleared by Friday, tell us on the first call. At the walkthrough, we’ll explain what we can finish by then and which rooms we can tackle first.</p>
+</article>
+<article>
+<h3>Training for difficult cleanouts</h3>
+<p>Matthew has completed hoarding and biohazard cleanup training. If clearing a room uncovers rodent waste or heavily soiled belongings, we’ll show you what we found and explain the cleanup options before you decide.</p>
+</article>
+</div>
+<p>You can hand over the keys with clear instructions about which papers to look for, which furniture stays, and who to call if something unexpected turns up. We’ll follow that plan and review the finished rooms with you, in person or by phone.</p>
+</div>
+</section>
+<section class="wash" id="process"><span id="estate-process" class="estate-anchor" aria-hidden="true"></span>
+<div class="wrap block system">
+<h2 class="center">How your estate cleanout works</h2>
+<ol class="four-steps">
+<li>
+<h3>Tell us about the home.</h3>
+<p>Give us the city, what you need help with, and any date you’re working toward.</p>
+</li>
+<li>
+<h3>Walk us through your priorities.</h3>
+<p>We look at the rooms, talk through what should stay or go, and check what needs cleaning. If you’re out of town, we’ll arrange access with you.</p>
+</li>
+<li>
+<h3>Review your written estimate.</h3>
+<p>You’ll see what we’ll sort, remove, and clean, what it will cost, and how long we expect the work to take.</p>
+</li>
+<li>
+<h3>Review the finished rooms.</h3>
+<p>We’ll show you what was cleared and cleaned and where we left the belongings you asked us to keep. You can review the work in person or arrange a photo review from off-site.</p>
+</li>
+</ol>
+<ol class="mobile-step-notes">
+<li>Give us the city, what you need help with, and any date you’re working toward.</li>
+<li>We look at the rooms, talk through what should stay or go, and check what needs cleaning. If you’re out of town, we’ll arrange access with you.</li>
+<li>You’ll see what we’ll sort, remove, and clean, what it will cost, and how long we expect the work to take.</li>
+<li>We’ll show you what was cleared and cleaned and where we left the belongings you asked us to keep. You can review the work in person or arrange a photo review from off-site.</li>
+</ol>
+</div>
+</section>
+<section class="photo-band" id="virtual-estimate" aria-labelledby="virtual-estimate-heading">
+<div class="wrap banner">
+<div>
+<h2 id="virtual-estimate-heading">Get a free estate cleanout estimate from home</h2>
+<p>Call us with the photos you have. We’ll talk through what stays, what needs hauling, and which rooms you’d like cleaned.</p>
+</div><a class="btn" href="tel:+14087857588" aria-label="Call Us at (408) 785-7588">Call Us</a>
+</div>
+</section>
+<section class="wrap block areagrid" id="area">
+<figure class="california-map"><Fragment set:html={countyMap} /><figcaption><i aria-hidden="true"></i>Counties we serve</figcaption>
+</figure>
+<div>
+<h2>Where we work</h2>
+<p>Aseptaclean is based in Campbell. We provide estate cleanout services in San Jose and across Santa Clara, San Mateo, Marin, Santa Cruz, and Monterey counties.</p>
+<p>If you’re arranging the cleanout from somewhere else, give us the city or ZIP code for the home you need cleared.</p>
+<div class="actions why-actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a><a class="btn faq-link" href="/service-areas/">View Service Areas</a>
+</div>
+</div>
+</section>
+<section class="wash" id="questions">
+<div class="wrap block faqstack">
+<h2 class="center" id="faqs">Frequently asked questions<span id="estate-faq" class="estate-anchor" aria-hidden="true"></span>
+</h2>{faqs.map(([q, a]) => <details><summary>{q}</summary>
+<p>{a}</p>
+</details>)}</div>
+</section>
+<section class="wrap block closeout" id="contact"><span id="estate-form-title" class="estate-anchor" aria-hidden="true"></span><span id="estate-contact" class="estate-anchor" aria-hidden="true"></span><EstateWalkthrough />
+</section></main>
+<Footer />
+<Analytics />
+</body>
+</html>
