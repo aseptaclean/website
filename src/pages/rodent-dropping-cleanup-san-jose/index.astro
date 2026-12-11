@@ -87,6 +87,10 @@ const schema = [
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <link rel="icon" href={site.business.siteIconUrl}/>
   <SeoHead {title} {description} {canonicalPath} {schema}/>
+<style>
+  .rodent-quick-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 1rem; }
+  .rodent-quick-links a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+</style>
 </head>
 <body>
 <AnalyticsNoscript />
@@ -105,6 +109,12 @@ const schema = [
 </div>
 <div class="actions"><a class="btn call-reveal" href="tel:+14087857588" aria-label="Call Now at (408) 785-7588"><span class="call-label" aria-hidden="true">Call Now</span><span class="call-number" aria-hidden="true">(408) 785-7588</span></a>
 </div>
+<nav class="rodent-quick-links" aria-label="Rodent cleanup links">
+  <a href="/contact/">Send Cleanup Photos</a>
+  <a href="#faqs">Rodent Cleanup FAQs</a>
+  <a href="/about/">Meet the Owner</a>
+  <a href="/service-areas/">Check Your Service Area</a>
+</nav>
 </div>
 </div>
 </section>
