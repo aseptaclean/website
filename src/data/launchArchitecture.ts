@@ -16,7 +16,7 @@ import { cityServices } from './cityServices';
 // `isLaunchPublicPath` and was absent from the header dropdown, the footer Services column, and
 // `sitemap.xml` — all three now include it via this one entry, and the page becomes indexable as
 // a side effect of joining `launchPrimaryPaths` below.
-export const launchServiceLinks = [
+export const serviceLinks = [
   { label: "Hoarding Cleanup", navLabel: "Hoarding Cleanup", href: "/hoarding-cleanup-santa-clara-san-mateo-marin-santa-cruz-monterey-counties/" },
   { label: "Extreme Cleaning", navLabel: "Extreme Cleaning", href: "/extreme-cleaning-san-jose/" },
   {
@@ -40,6 +40,10 @@ export const launchServiceLinks = [
     href: "/estate-cleanout-san-jose/"
   }
 ] as const;
+
+// The shared trauma route is a draft while its service pages are being finished.
+export const isServiceVisible = (route?: string) => route !== "/crime-scene-trauma-cleanup-san-jose/";
+export const launchServiceLinks = serviceLinks.filter(service => isServiceVisible(service.href));
 
 // docs/SITEMAP-MASTER.md "Navigation": Services / About / Contact, with Services carrying its own
 // dropdown toggle. The six service links do not join this list.

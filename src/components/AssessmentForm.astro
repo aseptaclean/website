@@ -9,6 +9,7 @@
 // offer outside the main service taxonomy (doc 30 §33) and keeps its own longer residence-
 // baseline block, hidden by default and revealed by the same client-side branch this form has
 // used since before this rebuild. Nothing about that offer's fields or requirements changed.
+import { isServiceVisible } from "@data/launchArchitecture";
 import { assessment } from "@data/assessment";
 import { legal, site } from "@data/site";
 
@@ -86,7 +87,7 @@ const endpointAvailable = Boolean(
         <legend>What are you dealing with?</legend>
         <p class="form-field__hint">Select the option that sounds closest.</p>
         <div class="choice-grid" data-situation-choices>
-          {assessment.situations.map((situation) => (
+          {assessment.situations.filter(s => isServiceVisible(s.route)).map((situation) => (
             <label class="choice-control">
               <input type="radio" name="property_situation" value={situation.value} required />
               <span>{situation.label}</span>

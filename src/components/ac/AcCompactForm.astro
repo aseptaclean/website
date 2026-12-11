@@ -18,6 +18,7 @@
 // The submit/validation/error/Turnstile script below is QuickHandoffForm's working contract,
 // extended with the two extra required inputs (property_zip, property_situation).
 import { homeKitServices } from "@data/homeKit";
+import { isServiceVisible } from "@data/launchArchitecture";
 import { assessment } from "@data/assessment";
 import { legal, site } from "@data/site";
 
@@ -194,7 +195,6 @@ const endpointAvailable = Boolean(
           ["Inherited or estate property", "Estate cleanout"],
           ["Hoarding or heavy clutter", "Hoarding cleanup"],
           ["Rodent droppings or animal waste", "Rodent or animal waste cleanup"],
-          ["Crime scene or trauma cleanup", "Trauma or crime scene cleanup"],
           ["Severe property condition", "Extreme cleaning"],
           ["Detailed deep cleaning", "Detailed deep cleaning"],
           ["Not sure", "Other / not sure"]
@@ -207,7 +207,7 @@ const endpointAvailable = Boolean(
         ) : (
           <Fragment>
             <option value="" selected={!preselectValue} disabled={!preselectValue}>Select an option</option>
-            {assessment.situations.map(situation => <option value={situation.value} selected={situation.value === preselectValue}>{situation.label}</option>)}
+            {assessment.situations.filter(s => isServiceVisible(s.route)).map(situation => <option value={situation.value} selected={situation.value === preselectValue}>{situation.label}</option>)}
           </Fragment>
         )}
       </Fragment>}

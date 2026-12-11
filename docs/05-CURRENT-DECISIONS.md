@@ -2962,3 +2962,13 @@ Matthew approved the new owner biography, five-county introduction, customer exp
 ### December 7, 2026 — approved regional hoarding service page
 
 Publish the owner-approved hoarding service mockup at the existing five-county service URL. The route uses the shared navigation, lead endpoint, consent controls, and the site's hoarding service value. The approval fingerprint and source checksums are in `docs/hoarding-service-approved-lock.json`. Checked the rendered copy against the approved mockup and tested layout at 1440, 820, 720, 390, and 320 CSS pixels, including the form, click-to-call links, and FAQs. The campaign and city-specific routes use their existing templates.
+
+## 2026-12-11 — Temporarily hide four service listings
+
+The owner paused Blood & Bodily Fluid Cleanup, Crime Scene & Trauma Cleanup,
+Unattended Death Cleanup, and Vehicle Biohazard Cleanup until their pages are
+ready. The first three homepage cards shared the crime scene route. The vehicle
+card linked to the contact section. Keep the trauma page source as an Astro
+draft (`_index.astro`). Omit the listings from public navigation, service cards,
+footers, estimate choices and sitemap. The lead endpoint still accepts its
+existing values. Use this commit to restore the prior listings and route when approved.

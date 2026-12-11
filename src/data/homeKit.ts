@@ -1,5 +1,5 @@
 // Homepage kit v1.2: exact copy from 01-APPROVED-COPY.md; URLs/values from existing data.
-import { launchServiceLinks } from "./launchArchitecture";
+import { serviceLinks, isServiceVisible } from "./launchArchitecture";
 import { assessment, campaignSituations } from "./assessment";
 import homeHoarding from "../assets/aseptaclean/public-pages/home/04-home-service-hoarding.webp";
 import homeDetailed from "../assets/aseptaclean/public-pages/home/06-home-service-detailed-cleaning.webp";
@@ -30,7 +30,7 @@ const assignedAlts = [
   "Gnawed storage carton and rodent droppings on shelving.",
   "Black-gloved hands handling family keepsakes and albums.",
 ];
-export const homeKitServices = launchServiceLinks.map((service, index) => ({
+export const homeKitServices = serviceLinks.map((service, index) => ({
   ...service,
   description: descriptions[index],
   photo: `p${index + 3}`,
@@ -40,4 +40,4 @@ export const homeKitServices = launchServiceLinks.map((service, index) => ({
     index === 5
       ? campaignSituations[0].value
       : assessment.situations[index]!.value,
-}));
+})).filter(service => isServiceVisible(service.href));

@@ -5,13 +5,9 @@ const choices: [string, string][] = [
  ["Not sure yet", "Not sure"],
  ["Rodent Biohazard Cleanup", "Rodent droppings or animal waste"],
  ["Hoarding Cleanup", "Hoarding or heavy clutter"],
- ["Crime Scene & Trauma Cleanup", "Crime scene or trauma cleanup"],
- ["Unattended Death Cleanup", "Crime scene or trauma cleanup"],
  ["Extreme Cleaning", "Severe property condition"],
  ["Estate Cleanouts", "Inherited or estate property"],
  ["Animal Waste Cleanup", "Rodent droppings or animal waste"],
- ["Blood & Bodily Fluid Cleanup", "Crime scene or trauma cleanup"],
- ["Vehicle Biohazard Cleanup", "Not sure"]
 ];
 for (const [, value] of choices) if (!postableSituationValues.includes(value)) throw new Error("Invalid homepage service mapping");
 ---
